@@ -2,38 +2,37 @@
 
 ## Product intent & audience
 
-- App Growth & ASO analytics dashboard for tracking app store acquisition funnels (Google Play / App Store).
-- Audience: internal product/management stakeholders monitoring growth KPIs.
-- Focuses on app store funnel: Product Page View → App Download → App Sign-up.
-- Separate sections exist for Check-up Link sign-ups, Web sign-ups, source breakdown tables, ASO keyword performance — app funnel excludes Web and Check-up Link.
+- App Growth & ASO analytics dashboard tracking app store acquisition (Google Play / App Store) for internal product/management stakeholders.
+- Funnel: Product Page View → App Download → App Sign-up (Android + iOS only; Web and Check-up Link excluded from app funnel).
+- Separate existing sections: New Member Trend / Sign-up Performance (all channels: Web, iOS, Android, Check-up Link), source breakdown tables, ASO keyword performance, plus Paid Marketing, CRM, SEO, Social Media, GEO areas (out of scope for acquisition updates).
 
 ## Brand personality & voice
 
-- Professional, data-driven analytics tone.
-- Turkish language used for UI labels, insights, and data summaries (e.g., "vs Eyl", "Toplam", platform insights).
-- Insights are concise, executive-ready, and highlight platform-specific dynamics.
+- Professional, data-driven analytics tone; Turkish UI labels and insights ("vs Eki", "Toplam").
+- Insights concise, executive-ready, highlight platform-specific dynamics and positive organic-discovery signals (Explore/Search share).
 
 ## Visual design & UX direction
 
 - Vite + React + Tailwind CSS + Lucide React icons (no extra UI packages).
-- Dashboard layout with tabs: Toplam / Android / iOS.
-- Funnel stages display percentage badges on the right (MoM volume growth, labeled "↑ %X vs Eyl" or "+X% MoM") — distinct from funnel conversion-rate labels shown at the bottom.
-- Turkish number formatting: comma as decimal separator, dot as thousands separator (e.g., 16.708, %34,7, +14,17 pp).
-- One-decimal precision for badges and conversion-rate changes.
-- Components: FunnelChart, ProductPageFunnelDashboard, data hooks pulling from DB.
-- KPI cards, charts, tables for funnel metrics; platform-aware insight boxes that change per selected tab.
+- Dashboard tabs: Toplam / Android / iOS; funnel stages show MoM volume-growth badges on the right (e.g. "↑ %X vs Eki"), distinct from conversion-rate labels at funnel arrows.
+- Turkish number formatting: comma decimal, dot thousands (18.185, %27,94, −3,33 pp); one-decimal precision for badges/changes.
+- Components: FunnelChart, ProductPageFunnelDashboard, SourceBreakdown, AppGrowthDashboard, data hooks (`useGrowthData.ts`) pulling from DB.
+- KPI cards, charts, tables; platform-aware insight boxes change per selected tab.
 
 ## Decisions, constraints & rationale
 
-- October 2026 is the latest selected month; September 2026 is the comparison baseline.
-- MoM volume growth badges ≠ funnel conversion rates — these concepts must not be mixed; distinction made explicit in UI.
-- DB is source of truth for funnel values; hardcoded PPV values in hook match DB (iOS 10003/5333, Android 6705/7073).
-- September totals: PPV 12.406 / downloads 3.303 / sign-ups 459. October totals: PPV 16.708 / downloads 5.234 / sign-ups 1.002.
-- When updating existing sections, never duplicate cards/charts/tabs or create new parallel components — update in place.
-- Sign-up in app funnel = Android + iOS only; Web and Check-up Link excluded.
+- November 2026 is now the latest/default month; October 2026 is the comparison baseline ("vs Eyl" labels replaced with "vs Eki").
+- MoM volume-growth badges ≠ conversion rates — concepts must stay distinct in UI.
+- Corrected final October values (old ones were wrong): Android PPV 6.705 / DL 2.706 / SU 307; iOS PPV 10.019 / DL 2.524 / SU 695; total PPV 16.724 / DL 5.230 / SU 1.002; all sign-ups 3.394. October source splits: Android Ads 2.217 / Browse 132 / Not attributed 357; iOS Ads 2.272 / Search 179 / Browse 73.
+- November final values: Android 8.143 / 2.522 / 259; iOS 10.042 / 2.558 / 620; total 18.185 / 5.080 / 879 (PPV→DL 27,94%, DL→SU 17,30%, end-to-end 4,83%). All sign-ups 3.171: Check-up Link 2.071, iOS 620, Web 221, Android 259. App share of sign-ups fell 29,5% → 27,7%.
+- Source mix November: Android Ads 77,5% / Explore 9,3% / Not attributed 13,2%; iOS Ads 86,0% / Search 11,2% / Browse 2,7%.
+- Funnel now spans Ocak–Kasım 2026; DB range is Aralık 2025 – Kasım 2026.
+- When updating existing sections, never duplicate cards/charts/tabs or create parallel components — update in place (incl. existing New Member Trend section).
+- Do not touch Keyword Performance, Paid Marketing, CRM, SEO, Social Media, GEO sections.
+- TrendChart contains a fixed month annotation ("Ekim 2026 verileri final...") that needed manual updating when the latest month changed.
 
 ## Open questions & assumptions
 
-- Data is assumed persisted in DB with monthly granularity; future months may require same update pattern.
-- PPV values appear hardcoded in hook while downloads/sign-ups come from DB — may need consolidation.
-- Unclear whether funnel component is reusable across other product areas or specific to App Growth & ASO only.
+- PPV values appear hardcoded in the hook while downloads/sign-ups come from DB — may need consolidation.
+- DB is source of truth; future months follow the same insert + hook + component update pattern.
+- Unclear whether funnel component is reusable beyond App Growth & ASO.
