@@ -40,7 +40,7 @@ function MomBadge({ curr, prev }: { curr: number; prev: number | undefined }) {
              'bg-red-100 text-red-600'
     }`}>
       {pos ? <TrendingUp size={9} /> : zero ? <Minus size={9} /> : <TrendingDown size={9} />}
-      {pos ? '↑' : zero ? '' : '↓'} %{deltaStr} vs Eyl
+      {pos ? '↑' : zero ? '' : '↓'} %{deltaStr} vs Eki
     </span>
   );
 }
@@ -145,17 +145,17 @@ function ConversionSummary({ platform, prev, signupAvailable }: { platform: Funn
 
 const PLATFORM_INSIGHTS: Record<Tab, string[]> = {
   total: [
-    'Ekim’de app acquisition funnelı hem hacim hem üyeliğe dönüşüm açısından güçlendi. Product Page View %35, download %58 ve app sign-up %118 arttı.',
-    'Android büyümesi ağırlıklı olarak conversion improvement kaynaklıyken iOS büyümesi store traffic artışıyla gerçekleşti.',
-    'Toplam PPV → Sign-up dönüşümü %3,7’den %6,0’a yükseldi.',
+    'Kasım’de app acquisition funnelı hacim olarak Ekim seviyesinin biraz üzerinde gerçekleşti: Product Page View %8,8 arttı, download %2,9 ve app sign-up %12,3 geriledi.',
+    'Android’de trafik artışına rağmen conversion zayıflarken, iOS hacmi Ekim seviyesinde kaldı.',
+    'Toplam PPV → Sign-up dönüşümü %6,0’dan %4,8’e geriledi.',
   ],
   android: [
-    'Android’de Product Page View %5,2 azalmasına rağmen download %45,9 ve sign-up %117,7 arttı. Ekim performansındaki ana iyileşme trafik hacminden değil, store conversion efficiency artışından geldi.',
-    'PPV → Download dönüşümü %26,25’ten %40,42’ye yükselerek +14,17 puan iyileşti. Download → Sign-up dönüşümü de %7,59’dan %11,33’e çıktı.',
+    'Android’de Product Page View %21,4 artmasına rağmen download %6,8 ve sign-up %15,6 azaldı. Kasım performansındaki ana gerileme store conversion efficiency kaybından geldi.',
+    'PPV → Download dönüşümü %40,42’den %30,97’ye gerileyerek -9,45 puan kaybetti. Download → Sign-up dönüşümü de %11,33’ten %10,27’ye indi.',
   ],
   ios: [
-    'iOS’ta Ekim büyümesi ağırlıklı olarak artan store trafiğinden geldi. Product Page View %87,6 ve download %74,6 büyürken PPV → Download dönüşümü hafif geriledi. Buna karşılık Download → Sign-up dönüşümü %21,99’dan %27,54’e yükseldi.',
-    'PPV → Download %27,11’den %25,23’e -1,88 puan gerilerken Download → Sign-up %21,99’dan %27,54’e +5,55 puan yükseldi.',
+    'iOS’ta Kasım hacmi Ekim seviyesinde kaldı. Product Page View %0,2 ve download %1,3 artarken sign-up %10,8 geriledi. PPV → Download %25,23’ten %25,47’ye hafif yükseldi.',
+    'Download → Sign-up dönüşümü %27,54’ten %24,24’e -3,30 puan geriledi.',
   ],
 };
 
@@ -182,7 +182,7 @@ export default function FunnelChart({ data, prevData, signupAvailable }: FunnelC
         </div>
         <div>
           <p className="text-sm font-semibold text-gray-800">Product Page View → App Download → Sign-up Funnel</p>
-          <p className="text-xs text-gray-400">Ekim 2026 · Final · Platform bazlı dönüşüm analizi · Eylül ile karşılaştırmalı</p>
+          <p className="text-xs text-gray-400">Kasım 2026 · Final · Platform bazlı dönüşüm analizi · Ekim ile karşılaştırmalı</p>
         </div>
       </div>
 
@@ -190,7 +190,7 @@ export default function FunnelChart({ data, prevData, signupAvailable }: FunnelC
         Funnel yalnızca App Store ve Google Play acquisition verilerini kapsar. Web ve Check-up Link üyelikleri dahil değildir.
       </p>
       <p className="text-[11px] text-gray-400 mb-4 ml-10 leading-relaxed">
-        Sağdaki rozetler aylık hacim büyümesini (vs Eylül), alttaki dönüşüm oranları funnel conversion-rate değişimini gösterir.
+        Sağdaki rozetler aylık hacim büyümesini (vs Ekim), alttaki dönüşüm oranları funnel conversion-rate değişimini gösterir.
       </p>
 
       {/* Platform tabs */}

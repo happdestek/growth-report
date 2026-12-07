@@ -3,8 +3,8 @@ import { Lightbulb, Apple, Bot, Smartphone, TrendingUp, TrendingDown, Minus } fr
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim'];
-const MONTH_ABBR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki'];
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım'];
+const MONTH_ABBR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'];
 
 type FunnelRow = { ppv: number; dl: number; su: number | null };
 type PlatformKey = 'total' | 'android' | 'ios';
@@ -22,7 +22,8 @@ const DATA: Record<PlatformKey, FunnelRow[]> = {
     { ppv: 28844, dl: 3124, su: 443  },
     { ppv: 18213, dl: 2861, su: 314  },
     { ppv: 12406, dl: 3303, su: 459  },
-    { ppv: 16708, dl: 5234, su: 1002 },
+    { ppv: 16724, dl: 5230, su: 1002 },
+    { ppv: 18185, dl: 5080, su: 879  },
   ],
   android: [
     { ppv: 15637, dl: 1338, su: 121  },
@@ -34,7 +35,8 @@ const DATA: Record<PlatformKey, FunnelRow[]> = {
     { ppv: 15654, dl: 2443, su: 202  },
     { ppv: 11433, dl: 2222, su: 162  },
     { ppv: 7073,  dl: 1857, su: 141  },
-    { ppv: 6705,  dl: 2710, su: 307  },
+    { ppv: 6705,  dl: 2706, su: 307  },
+    { ppv: 8143,  dl: 2522, su: 259  },
   ],
   ios: [
     { ppv: 20461, dl: 226,  su: 226  },
@@ -46,7 +48,8 @@ const DATA: Record<PlatformKey, FunnelRow[]> = {
     { ppv: 13190, dl: 681,  su: 241  },
     { ppv: 6780,  dl: 639,  su: 152  },
     { ppv: 5333,  dl: 1446, su: 318  },
-    { ppv: 10003, dl: 2524, su: 695  },
+    { ppv: 10019, dl: 2524, su: 695  },
+    { ppv: 10042, dl: 2558, su: 620  },
   ],
 };
 
@@ -60,15 +63,15 @@ const HEX = '#2563EB';
 
 const INSIGHTS: Record<PlatformKey, { p1: string; p2: string }> = {
   total: {
-    p1: "Ekim ayında mobil store funnelında 16.708 Product Page View'den 5.234 download ve 1.002 sign-up elde edildi. Eylül'e göre Product Page View %35, download %58 ve app sign-up %118 arttı. Uçtan uca PPV → Sign-up dönüşümü %3,7'den %6,0'a yükseldi.",
-    p2: "Platform bazında Android'de büyümenin ana kaynağı conversion efficiency olurken, iOS'ta artan store trafiği büyümeyi taşıdı.",
+    p1: "Kasım ayında mobil store funnelında 18.185 Product Page View'den 5.080 download ve 879 sign-up elde edildi. Ekim'e göre Product Page View %8,8 artarken download %2,9 ve app sign-up %12,3 azaldı. Uçtan uca PPV → Sign-up dönüşümü %6,0'dan %4,8'e geriledi.",
+    p2: "Platform bazında Android'de trafik artışına rağmen conversion zayıflarken, iOS'ta hacim benchmarks seviyesinde kaldı.",
   },
   android: {
-    p1: "Android'de Product Page View %5 azalmasına rağmen download %46 ve sign-up %118 büyüdü. Ekim'deki ana iyileşme store conversion efficiency'den geldi.",
+    p1: "Android'de Product Page View %21,4 artmasına rağmen download %6,8 ve sign-up %15,6 azaldı. PPV → Download dönüşümü %40,4'ten %31,0'a geriledi.",
     p2: '',
   },
   ios: {
-    p1: "iOS'ta Ekim büyümesi ağırlıklı olarak store traffic artışından geldi. PPV %88 ve download %75 büyürken Download → Sign-up dönüşümü de güçlendi.",
+    p1: "iOS'ta Kasım'da Product Page View ve download hacmi Ekim seviyesinde kaldı; download %1,3 artarken sign-up %10,8 azaldı.",
     p2: '',
   },
 };
@@ -211,7 +214,7 @@ export default function ProductPageFunnelDashboard() {
         </div>
         <div>
           <h2 className="text-base font-bold text-gray-900">Happ Health — App İçi Hizmet Funnel</h2>
-          <p className="text-xs text-gray-400">Ocak–Ekim 2026</p>
+          <p className="text-xs text-gray-400">Ocak–Kasım 2026</p>
         </div>
       </div>
 

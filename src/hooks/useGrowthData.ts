@@ -69,6 +69,8 @@ export function useGrowthData(filters: GrowthFilters) {
     const sepEnd = '2026-09-30';
     const octStart = '2026-10-01';
     const octEnd   = '2026-10-31';
+    const novStart = '2026-11-01';
+    const novEnd   = '2026-11-30';
 
     const [
       { data: currMonthData },
@@ -84,6 +86,8 @@ export function useGrowthData(filters: GrowthFilters) {
       { data: sourcesSep },
       { data: octMonthData },
       { data: sourcesOct },
+      { data: novMonthData },
+      { data: sourcesNov },
       { data: insightRow },
       { data: newMembersData },
     ] = await Promise.all([
@@ -100,6 +104,8 @@ export function useGrowthData(filters: GrowthFilters) {
       supabase.from('growth_source_breakdown').select('platform, channel, count').gte('date', sepStart).lte('date', sepEnd),
       supabase.from('growth_daily_metrics').select('*').gte('date', octStart).lte('date', octEnd).order('date'),
       supabase.from('growth_source_breakdown').select('platform, channel, count').gte('date', octStart).lte('date', octEnd),
+      supabase.from('growth_daily_metrics').select('*').gte('date', novStart).lte('date', novEnd).order('date'),
+      supabase.from('growth_source_breakdown').select('platform, channel, count').gte('date', novStart).lte('date', novEnd),
       supabase.from('growth_insights').select('*').eq('period_start', curr.start).maybeSingle(),
       supabase.from('growth_new_members_monthly').select('*').order('month_start'),
     ]);
@@ -110,6 +116,7 @@ export function useGrowthData(filters: GrowthFilters) {
     const threeAgoRows = threeAgoData ?? [];
     const sepRows = sepMonthData ?? [];
     const octRows = octMonthData ?? [];
+    const novRows = novMonthData ?? [];
 
     setMonthlyKpis({
       currentMonth: sumRows(currRows),
@@ -129,6 +136,7 @@ export function useGrowthData(filters: GrowthFilters) {
       toTableRow(currRows, curr.name, curr.start),
       toTableRow(sepRows, 'September', '2026-09-01'),
       toTableRow(octRows, 'October', '2026-10-01'),
+      toTableRow(novRows, 'November', '2026-11-01'),
     ]);
 
     const toDownloadMonth = (rows: DailyMetric[], name: string): DownloadMonth => ({
@@ -143,6 +151,7 @@ export function useGrowthData(filters: GrowthFilters) {
       toDownloadMonth(currRows, curr.name),
       toDownloadMonth(sepRows, 'September'),
       toDownloadMonth(octRows, 'October'),
+      toDownloadMonth(novRows, 'November'),
     ]);
 
     let filtered = dailyData ?? [];
@@ -181,16 +190,19 @@ export function useGrowthData(filters: GrowthFilters) {
       { name: curr.name, data: sources ?? [] },
       { name: 'September', data: sourcesSep ?? [] },
       { name: 'October',   data: sourcesOct ?? [] },
+      { name: 'November',  data: sourcesNov ?? [] },
     ];
     const monthNames = monthlySourceMonths.map(m => m.name);
 
     const partialLabels: Record<string, string> = {
       September: 'Eylül 2026',
       October:   'Ekim 2026 · Final',
+      November:  'Kasım 2026 · Final',
     };
     const androidPartialLabels: Record<string, string> = {
       September: 'Eylül 2026',
       October:   'Ekim 2026 · Final',
+      November:  'Kasım 2026 · Final',
     };
 
     const buildBreakdown = (platform: 'ios' | 'android'): MonthlySourceBreakdown => {
@@ -209,20 +221,20 @@ export function useGrowthData(filters: GrowthFilters) {
     const newMembersRows = newMembersData ?? [];
     setNewMembers(newMembersRows);
 
-    if (octRows.length > 0) {
-      const iosDownloads = octRows.reduce((s, d) => s + d.ios_downloads, 0);
-      const androidDownloads = octRows.reduce((s, d) => s + d.android_downloads, 0);
+    if (novRows.length > 0) {
+      const iosDownloads = novRows.reduce((s, d) => s + d.ios_downloads, 0);
+      const androidDownloads = novRows.reduce((s, d) => s + d.android_downloads, 0);
       const totalAppDL = iosDownloads + androidDownloads;
-      const octMemberRow = newMembersRows.find(r => r.month_start === '2026-10-01');
-      const iosSignups = octMemberRow ? octMemberRow.ios : 0;
-      const androidSignups = octMemberRow ? octMemberRow.android : 0;
+      const novMemberRow = newMembersRows.find(r => r.month_start === '2026-11-01');
+      const iosSignups = novMemberRow ? novMemberRow.ios : 0;
+      const androidSignups = novMemberRow ? novMemberRow.android : 0;
       const totalSignups = iosSignups + androidSignups;
       const appSignups = totalSignups;
       const activations = Math.round(appSignups * 0.64);
-      const currSignupAvailable = !!octMemberRow;
+      const currSignupAvailable = !!novMemberRow;
 
-      const iosPPV = 10003;
-      const androidPPV = 6705;
+      const iosPPV = 10042;
+      const androidPPV = 8143;
 
       setFunnelData({
         downloads: totalAppDL,
@@ -235,23 +247,27 @@ export function useGrowthData(filters: GrowthFilters) {
       setSignupAvailable(currSignupAvailable);
     }
 
-    if (sepRows.length > 0) {
-      const prevIosDownloads = sepRows.reduce((s, d) => s + d.ios_downloads, 0);
-      const prevAndroidDownloads = sepRows.reduce((s, d) => s + d.android_downloads, 0);
-      const prevTotalDL = prevIosDownloads + prevAndroidDownloads;
-      const sepMemberRow = newMembersRows.find(r => r.month_start === '2026-09-01');
-      const prevIosSignups = sepMemberRow ? sepMemberRow.ios : 0;
-      const prevAndroidSignups = sepMemberRow ? sepMemberRow.android : 0;
-      const prevTotalSignups = prevIosSignups + prevAndroidSignups;
-      const prevIosPPV = 5333;
-      const prevAndroidPPV = 7073;
+    if (octRows.length > 0) {
+      const iosDownloads = octRows.reduce((s, d) => s + d.ios_downloads, 0);
+      const androidDownloads = octRows.reduce((s, d) => s + d.android_downloads, 0);
+      const totalAppDL = iosDownloads + androidDownloads;
+      const octMemberRow = newMembersRows.find(r => r.month_start === '2026-10-01');
+      const iosSignups = octMemberRow ? octMemberRow.ios : 0;
+      const androidSignups = octMemberRow ? octMemberRow.android : 0;
+      const totalSignups = iosSignups + androidSignups;
+      const appSignups = totalSignups;
+      const activations = Math.round(appSignups * 0.64);
+
+      const iosPPV = 10019;
+      const androidPPV = 6705;
+
       setPrevFunnelData({
-        downloads: prevTotalDL,
-        registrations: prevTotalSignups,
-        activations: Math.round(prevTotalSignups * 0.64),
-        total: { productPageViews: prevIosPPV + prevAndroidPPV, downloads: prevTotalDL, signups: prevTotalSignups },
-        ios: { productPageViews: prevIosPPV, downloads: prevIosDownloads, signups: prevIosSignups },
-        android: { productPageViews: prevAndroidPPV, downloads: prevAndroidDownloads, signups: prevAndroidSignups },
+        downloads: totalAppDL,
+        registrations: appSignups,
+        activations,
+        total: { productPageViews: iosPPV + androidPPV, downloads: totalAppDL, signups: totalSignups },
+        ios: { productPageViews: iosPPV, downloads: iosDownloads, signups: iosSignups },
+        android: { productPageViews: androidPPV, downloads: androidDownloads, signups: androidSignups },
       });
     }
 

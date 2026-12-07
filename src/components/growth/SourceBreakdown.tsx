@@ -49,18 +49,22 @@ const PLATFORM_INSIGHTS: Record<string, { september: string[]; augustContext: st
   android: {
     september: [
       'Eylül Android verisi 7.073 Product Page View ve 1.857 download ile tamamlandı; PPV → Download dönüşümü %26,25 oldu. Ads & Referrals 1.320 download ile %71,1, Browse / Explore 267 download ile %14,4, Not attributed 270 download ile %14,5 pay aldı; Search %0,0 seviyesinde kaldı.',
-      'Ekim’de Android tarafında 6.705 Product Page View’den 2.710 download elde edildi. Ads & Referrals 2.219 download ile %81,9, Browse / Explore 132 download ile %4,9, Not attributed 359 download ile %13,2 pay aldı; Search %0,0 oldu.',
+      'Ekim’de Android tarafında 6.705 Product Page View’den 2.706 download elde edildi. Ads & Referrals 2.217 download ile %81,9, Browse / Explore 132 download ile %4,9, Not attributed 357 download ile %13,2 pay aldı; Search %0,0 oldu.',
+      'Kasım’de Android tarafında 8.143 Product Page View olmasına rağmen download 2.522’ye geriledi. Product Page View %21,4 artarken download %6,8 azaldı; PPV → Download dönüşümü %40,36’dan %30,97’ye geriledi.',
+      'Kasım’de Ads & Referrals 1.954 download ile %77,5, Browse / Explore 235 download ile %9,3, Not attributed 333 download ile %13,2 pay aldı; Search %0,0 oldu. Browse / Explore’un %4,9’dan %9,3’e yükselmesi olumlu tek gelişim oldu.',
       'Ekim’de Android acquisition belirgin biçimde Paid & Direct ağırlıklı hale geldi. Ads & Referrals payı %71,1’den %81,9’a yükselirken Browse / Explore payı %14,4’ten %4,9’a geriledi. Not attributed payı ise %13,2 seviyesinde kaldı.',
     ],
-    augustContext: 'Mayıs–Ağustos döneminde Browse / Explore payı %10,6’dan %27,6’ya kadar yükselirken, Eylül ve özellikle Ekim’de bu eğilim tersine döndü. Ekim’de Browse / Explore %4,9’a gerilerken Ads & Referrals %81,9’a çıktı. Bu nedenle Ekim download büyümesi güçlü olmakla birlikte büyümenin ana sürücüsü organik Play Store discovery değil, paid/direct acquisition oldu.',
+    augustContext: 'Mayıs–Ağustos döneminde Browse / Explore payı %10,6’dan %27,6’ya kadar yükselirken, Eylül–Kasım arasında bu eğilim tersine döndü. Kasım’da Browse / Explore %9,3’e yükselse de Ads & Referrals %77,5 ile baskın kanal olmaya devam etti. Bu nedenle Kasım download hacmi Paid & Direct acquisition ağırlıklı gerçekleşti; organik Play Store discovery ikincil kaldı.',
   },
   ios: {
     september: [
       'Eylül ayı 1.446 download ve 5.333 Product Page View ile tamamlandı; PPV → Download oranı %27,11 oldu. Ads & Referrals 1.276 download ile toplam hacmin %88,2\'sini oluştururken Search %9,5, Browse / Explore ise %2,2 pay aldı.',
-      'Ekim ayında iOS tarafında 10.003 Product Page View ve 2.524 download elde edildi. Product Page View hacmi Eylül\'e göre %87,6, download hacmi ise %74,6 arttı.',
+      'Ekim ayında iOS tarafında 10.019 Product Page View ve 2.524 download elde edildi. Product Page View hacmi Eylül\'e göre %87,9, download hacmi ise %74,6 arttı.',
+      'Kasım ayında iOS tarafında 10.042 Product Page View ve 2.558 download elde edildi. Product Page View hacmi Ekim\'e göre %0,2, download hacmi ise %1,3 arttı; PPV → Download dönüşümü %25,23’ten %25,47’ye yükseldi.',
+      'Kasım’de Ads & Referrals 2.200 download ile %86,0, Search 287 download ile %11,2, Browse / Explore 70 download ile %2,7 pay aldı. Search payının %7,1’den %11,2’ye yükselmesi olumlu gelişim olurken hacim büyümesi sınırlı kaldı.',
       'PPV → Download dönüşümü %27,11\'den %25,23\'e sınırlı gerilese de Ekim iOS acquisition hacmi belirgin şekilde büyüdü.',
     ],
-    augustContext: 'iOS Ekim performansı güçlü hacim büyümesiyle kapandı. Product Page View yaklaşık %88 artarken download %75 büyüyerek 2.524\'e ulaştı. Store conversion %25,23 ile Eylül\'ün 1,88 puan altında kalsa da artan trafik güçlü biçimde download hacmine yansıdı.',
+    augustContext: 'iOS Ekim–Kasım performansı hacim olarak Ekim seviyesinde kaldı. Kasım’da download 2.558’e ulaşırken store conversion %25,47 ile Ekim’ün hafif üzerinde gerçekleşti. Artan Search payı olumlu ancak büyümenin taşıyıcısı yine Ads & Referrals oldu.',
   },
 };
 
@@ -106,7 +110,7 @@ export default function SourceBreakdownChart({ data }: SourceBreakdownProps) {
         <div className="mb-4 flex items-start gap-2 bg-amber-50 border border-amber-100 rounded-xl px-4 py-2.5">
           <AlertCircle size={13} className="text-amber-500 mt-0.5 shrink-0" />
           <p className="text-[11px] text-amber-700 leading-relaxed">
-            Eylül ve Ekim 2026 verileri final tam ay verileridir.
+            Eylül, Ekim ve Kasım 2026 verileri final tam ay verileridir.
           </p>
         </div>
       )}

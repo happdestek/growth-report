@@ -120,7 +120,7 @@ export default function TrendChart({ data }: TrendChartProps) {
       {lastIsPartial && (
         <div className="mb-3 flex items-center gap-1.5 text-[10px] text-amber-600 bg-amber-50 border border-amber-100 rounded-lg px-3 py-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-          Ekim 2026 verileri final tam ay verileridir.
+          Kasım 2026 verileri final tam ay verileridir.
         </div>
       )}
 

@@ -22,19 +22,19 @@ function AnalystNote() {
         <Info size={14} className="text-slate-300" />
       </div>
       <div className="flex flex-col gap-1.5">
-        <p className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Eylül–Ekim 2026 — Yeni Üye & Sign-up Final</p>
+        <p className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Ekim–Kasım 2026 — Yeni Üye & Sign-up Final</p>
         <ul className="text-sm text-slate-400 flex flex-col gap-2">
           <li className="flex gap-2">
             <span className="text-slate-500 shrink-0">•</span>
-            Ekim ayında toplam sign-up 2.936'dan 3.394'e yükselerek Eylül'e göre %15,6 büyüdü. Büyümenin ana sürücüsü app kanalları oldu; iOS sign-up 318'den 695'e, Android sign-up ise 141'den 307'ye yükseldi.
+            Kasım ayında toplam sign-up 3.394'ten 3.171'e gerileyerek Ekim'e göre %6,6 azaldı. Büyümenin ana freni app kanalları oldu; iOS sign-up 695'ten 620'ye, Android sign-up ise 307'den 259'a geriledi.
           </li>
           <li className="flex gap-2">
             <span className="text-slate-500 shrink-0">•</span>
-            iOS + Android toplam sign-up hacmi 459'dan 1.002'ye çıkarak yaklaşık %118 büyüdü. App kanallarının toplam üyelik içindeki payı %15,6'dan %29,5'e yükselirken Check-up Link'in payı %64,9 seviyesinde gerçekleşti.
+            iOS + Android toplam sign-up hacmi 1.002'den 879'a çıkarak yaklaşık %12,3 geriledi. App kanallarının toplam üyelik içindeki payı %29,5'ten %27,7'ye düşerken Check-up Link'in payı %65,3 seviyesine yükseldi.
           </li>
           <li className="flex gap-2">
             <span className="text-slate-500 shrink-0">•</span>
-            Ekim'de acquisition büyümesi yalnızca download tarafında kalmadı; app kaynaklı kullanıcı kazanımı sign-up'a da güçlü şekilde yansıdı. iOS ve Android birlikte Eylül'e göre iki kattan fazla sign-up üretirken toplam yeni üyelik %15,6 arttı.
+            Kasım'da acquisition büyümesi yalnızca web tarafında sürdü; web üyeliği Ekim'deki 190'dan 221'e yükselerek %16,3 arttı. Check-up Link 2.071 ile toplam üyeliğin ana kaynağı olmaya devam etti.
           </li>
         </ul>
       </div>
