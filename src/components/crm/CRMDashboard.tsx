@@ -278,9 +278,9 @@ export default function CRMDashboard() {
                 <tbody className="divide-y divide-gray-50">
                   {[
                     { ay: 'Aralık 2026', kampanya: 1, gonderim: '6.595', opens: '694', clicks: '6', openRate: '%10,5', avgCtr: '%0,1', note: '1–6 Aralık 2026 · MTD' },
-                    { ay: 'Kasım 2026', kampanya: 7, gonderim: '43.147', opens: '4.749', clicks: '39', openRate: '%11,01', avgCtr: '%0,09', note: 'FINAL' },
-                    { ay: 'Ekim 2026', kampanya: 8, gonderim: '46.549', opens: '5.175', clicks: '49', openRate: '%11,12', avgCtr: '%0,11', note: 'FINAL' },
-                    { ay: 'Eylül 2026', kampanya: 3, gonderim: '16.045', opens: '1.725', clicks: '20', openRate: '%10,75', avgCtr: '%0,12', note: 'FINAL' },
+                    { ay: 'Kasım 2026', kampanya: 7, gonderim: '43.147', opens: '4.749', clicks: '39', openRate: '%11,01', avgCtr: '%0,09', note: null },
+                    { ay: 'Ekim 2026', kampanya: 8, gonderim: '46.549', opens: '5.175', clicks: '49', openRate: '%11,12', avgCtr: '%0,11', note: null },
+                    { ay: 'Eylül 2026', kampanya: 3, gonderim: '16.045', opens: '1.725', clicks: '20', openRate: '%10,75', avgCtr: '%0,12', note: null },
                     { ay: 'Ağustos 2026', kampanya: 8,  gonderim: '40.785', openRate: '%10,7', avgCtr: '%0,1',  note: null },
                     { ay: 'Temmuz 2026',  kampanya: 7,  gonderim: '33.681', openRate: '%11,6', avgCtr: '%0,2',  note: null },
                     { ay: 'Haziran 2026', kampanya: 6,  gonderim: '26.942', openRate: '%10,1', avgCtr: '%0,18', note: null },
