@@ -265,46 +265,6 @@ export default function PaidMarketingDashboard() {
             </div>
           </div>
 
-          {/* Google Ads Görünürlük */}
-          <div className="mt-4 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="px-5 py-3 border-b border-gray-100">
-              <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Google Ads Görünürlük</p>
-              <p className="text-[10px] text-gray-400 mt-0.5">Kasım 2026 · Gösterim payı ve kayıp kırılımı</p>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs">
-                <thead>
-                  <tr className="bg-gray-50 border-b border-gray-100">
-                    <th className="text-left px-4 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kampanya</th>
-                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Harcama</th>
-                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Tık</th>
-                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Search IS</th>
-                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kayıp IS (Sıralama)</th>
-                    <th className="text-right px-4 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kayıp IS (Bütçe)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {[
-                    { k: 'Check-Up', spend: '₺12.165', clicks: '1.794', is: '<%10', rank: '%80,6', budget: '%10,0' },
-                    { k: 'Anında Doktor', spend: '₺11.958', clicks: '1.101', is: '%32,0', rank: '%0', budget: '%68,0' },
-                    { k: 'Nöbetçi Eczane İstanbul', spend: '₺9.121', clicks: '18.812', is: '%11,1', rank: '%28,5', budget: '%60,4' },
-                    { k: 'Nöbetçi Eczane Ankara', spend: '₺4.560', clicks: '14.749', is: '<%10', rank: '%66,5', budget: '%24,5' },
-                    { k: 'Marka (Happ)', spend: '₺911', clicks: '242', is: '%31,4', rank: '%66,8', budget: '%1,8' },
-                  ].map(r => (
-                    <tr key={r.k} className="hover:bg-gray-50/60 transition-colors">
-                      <td className="px-4 py-2.5 font-medium text-gray-700">{r.k}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-gray-600">{r.spend}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-gray-600">{r.clicks}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-gray-600">{r.is}</td>
-                      <td className="px-3 py-2.5 text-right"><span className="font-semibold tabular-nums text-red-600">{r.rank}</span></td>
-                      <td className="px-4 py-2.5 text-right"><span className="font-semibold tabular-nums text-amber-600">{r.budget}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="px-5 py-2.5 text-[10px] text-gray-400 leading-relaxed border-t border-gray-50">Kırmızı = sıralama kaybı (kalite/teklif sorunu), turuncu = bütçe kaybı (bütçe artışıyla açılır).</p>
-          </div>
         </section>
 
         {/* Meta Ads */}
