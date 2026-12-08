@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Eye, Play, Users, Clock, ThumbsUp, MessageCircle, Share2, TrendingUp, TrendingDown, Lightbulb, Instagram, Youtube, Linkedin, Bookmark, Send } from 'lucide-react';
 
-type MonthKey = 'june' | 'july' | 'august' | 'september' | 'october';
+type MonthKey = 'june' | 'july' | 'august' | 'september' | 'october' | 'november';
 
 const MONTHS: { key: MonthKey; label: string }[] = [
   { key: 'june', label: 'Haziran 2026' },
@@ -9,6 +9,7 @@ const MONTHS: { key: MonthKey; label: string }[] = [
   { key: 'august', label: 'Ağustos 2026' },
   { key: 'september', label: 'Eylül 2026' },
   { key: 'october', label: 'Ekim 2026' },
+  { key: 'november', label: 'Kasım 2026' },
 ];
 
 interface KPICardProps {
@@ -1234,8 +1235,268 @@ function OctoberContent() {
   );
 }
 
+const NOVEMBER_FOLLOWERS = [
+  { platform: 'Instagram', icon: <Instagram size={14} />, iconBg: 'bg-rose-100', iconColor: 'text-rose-600', previous: '21.056', current: '22.754', change: '+1.698 / +%8,1', changeType: 'up' as const },
+  { platform: 'YouTube', icon: <Youtube size={14} />, iconBg: 'bg-red-100', iconColor: 'text-red-600', previous: '33.198', current: '33.157', change: '-41 / -%0,1', changeType: 'down' as const },
+  { platform: 'LinkedIn', icon: <Linkedin size={14} />, iconBg: 'bg-blue-100', iconColor: 'text-blue-700', previous: '1.732', current: '1.735', change: '+3 / +%0,2', changeType: 'up' as const },
+  { platform: 'TikTok', icon: <Play size={14} />, iconBg: 'bg-gray-200', iconColor: 'text-gray-700', previous: '1.906', current: '1.900', change: '-6 / -%0,3', changeType: 'down' as const },
+  { platform: 'X / Twitter', icon: <Send size={14} />, iconBg: 'bg-gray-200', iconColor: 'text-gray-700', previous: '—', current: '—', change: '—', changeType: 'neutral' as const },
+];
+
+function NovemberInstagramBlock() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+      <div className="px-5 py-4 flex items-center gap-3 bg-rose-50/60">
+        <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-rose-100"><span className="text-rose-600"><Instagram size={17} /></span></div>
+        <h3 className="font-bold text-base text-rose-700">Instagram</h3>
+        <span className="ml-auto text-[10px] font-semibold text-rose-500 bg-rose-100 px-2.5 py-0.5 rounded-full">1–30 Kasım</span>
+      </div>
+      <div className="px-5 pt-1 pb-2">
+        <StatRow label="Meta Total Views" value="780.853" icon={<Eye size={13} />} />
+        <StatRow label="Instagram Views" value="759.313" icon={<Instagram size={13} />} />
+        <StatRow label="Facebook Views" value="21.540" icon={<Eye size={13} />} />
+        <StatRow label="Reach" value="377,6K" change="-%20,7" changeType="down" icon={<Users size={13} />} />
+        <StatRow label="Content Interactions" value="4,4K" change="+%2,3" changeType="up" icon={<ThumbsUp size={13} />} />
+        <StatRow label="Instagram Total Followers" value="22.754" icon={<Users size={13} />} />
+        <StatRow label="Instagram Net Followers" value="+1.863" changeType="up" icon={<TrendingUp size={13} />} />
+        <StatRow label="Content" value="5 Posts / 32 Stories / 9 Reels" icon={<Eye size={13} />} />
+      </div>
+      <div className="mx-5 mb-3 rounded-xl border border-rose-100 overflow-hidden">
+        <div className="bg-rose-50 px-3 py-2"><p className="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Views · Organic / Paid</p></div>
+        <div className="px-3 py-2.5 flex flex-col gap-1.5">
+          <StatRow label="Toplam Instagram Views" value="759.313" />
+          <StatRow label="Organic" value="63.146" change="-%81,6" changeType="down" />
+          <StatRow label="Ads" value="696.167" change="+%27,0" changeType="up" />
+        </div>
+      </div>
+      <div className="mx-5 mb-3 rounded-xl border border-rose-100 overflow-hidden">
+        <div className="bg-rose-50 px-3 py-2"><p className="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Format Performansı · Kasım</p></div>
+        <div className="px-3 py-2.5 flex flex-col gap-1.5">
+          <StatRow label="Reels Views" value="70K" />
+          <StatRow label="Post Views" value="5,9K" />
+          <StatRow label="Story Views" value="4,9K" />
+          <StatRow label="Live Views" value="0" />
+          <StatRow label="Reels Interactions" value="1,4K" />
+          <StatRow label="Post Interactions" value="50" />
+          <StatRow label="Story Interactions" value="31" />
+        </div>
+      </div>
+      <div className="mx-5 mb-3 rounded-xl border border-rose-100 overflow-hidden">
+        <div className="bg-rose-50 px-3 py-2"><p className="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Kitle · Kasım</p></div>
+        <div className="px-3 py-2.5 flex flex-col gap-1.5">
+          <StatRow label="Kadın / Erkek" value="%71,9 / %28,1" />
+          <StatRow label="45–54 yaş" value="%29,1" />
+          <StatRow label="55–64 yaş" value="%27,6" />
+          <StatRow label="35–44 yaş" value="%17,5" />
+          <StatRow label="65+ yaş" value="%16,9" />
+          <StatRow label="25–34 yaş" value="%8,0" />
+        </div>
+      </div>
+      <TopContentTable title="Kasım Top Content · Görüntüleme" items={[
+        { title: 'Vücudumuz yediğimiz besinleri nasıl...', value: '11.917' },
+        { title: 'Bir öğretmen, yalnızca ders anlatmaz...', value: '8.977' },
+        { title: 'Horlama sadece rahatsız edici bir...', value: '6.150' },
+        { title: 'Kulaklarımızı temizlerken doğru...', value: '4.962' },
+        { title: 'Diyabet konusunda farkındalık...', value: '3.462' },
+      ]} />
+      <TopContentTable title="Kasım Top Content · Etkileşim" items={[
+        { title: 'Vücudumuz yediğimiz besinleri nasıl...', value: '388' },
+        { title: 'Bir öğretmen, yalnızca ders anlatmaz...', value: '278' },
+        { title: 'Neden bazı ilişkilerde kaybetmek...', value: '194' },
+        { title: 'Horlama sadece rahatsız edici...', value: '173' },
+        { title: 'Kulaklarımızı temizlerken...', value: '78' },
+      ]} />
+      <TopContentTable title="Kasım Top Content · Beğeni / Kaydetme" items={[
+        { title: 'Horlama...', value: 'Likes 135' },
+        { title: 'Bir öğretmen...', value: 'Likes 91 · Saves 20' },
+        { title: 'Neden bazı ilişkilerde...', value: 'Likes 87' },
+        { title: 'Vücudumuz yediğimiz besinleri...', value: 'Saves 16' },
+        { title: 'Kulaklarımızı temizlerken...', value: 'Saves 12' },
+      ]} />
+      <InsightBox>
+        <p className="text-[11px] text-blue-700 leading-relaxed">Kasım Instagram görünürlüğü ağırlıklı olarak reklam destekli gerçekleşti. Organik görüntüleme gerilerken paid görüntüleme görünürlüğün ana kaynağı oldu; Meta toplam 780.853 görüntülemenin 759.313’ü Instagram, 21.540’ı Facebook kaynaklı.</p>
+        <p className="text-[11px] text-blue-600 leading-relaxed">Reels, Kasım ayında hem görüntüleme hem etkileşim açısından Instagram’ın ana içerik formatı olmaya devam etti: 70K görüntüleme ve 1,4K etkileşim. İçerik üretimi Reels/video ağırlıklı devam etti; 9 Reels, 5 post ve 32 story yayınlandı (2 Motion Video · 3 AI Video · 5 Production Video).</p>
+        <p className="text-[11px] text-blue-600 leading-relaxed">Kasım’da sağlık bilgisi içeren Reels içerikleri görüntüleme ve etkileşimde öne çıkarken, Öğretmenler Günü içeriği özellikle kaydetme davranışında güçlü performans gösterdi.</p>
+        <p className="text-[11px] text-blue-600 leading-relaxed">Instagram kitlesi ağırlıklı olarak kadın ve 45 yaş üzeri kullanıcılardan oluşuyor. 45–64 yaş grubu toplam kitlenin en güçlü segmenti.</p>
+        <p className="text-[11px] text-blue-600 leading-relaxed">Net followers +1.863 ile ay sonu takipçi farkı (+1.698) ayrı raporlama sinyalleridir; birbirine zorla eşitlenmez.</p>
+      </InsightBox>
+    </div>
+  );
+}
+
+function NovemberContent() {
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h2 className="text-base font-bold text-gray-900 mb-0.5">Social Media Performance</h2>
+        <p className="text-xs text-gray-400">Kasım 2026 — Platform bazlı görünürlük, etkileşim ve büyüme · Raporlama dönemleri platforma göre farklıdır</p>
+      </div>
+
+      <FollowerSummaryCard
+        rows={NOVEMBER_FOLLOWERS}
+        previousLabel="Eki"
+        currentLabel="Kas"
+        summary="Kasım ayında takipçi büyümesinin ana kaynağı Instagram oldu. Instagram topluluğu 21.056’dan 22.754’e çıkarak aylık %8,1 büyüdü. YouTube ve TikTok toplam takipçi sayıları hafif gerilerken LinkedIn yatay seyretti."
+      />
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
+        <KPICard label="Instagram Reach" value="377,6K" change="-%20,7" changeType="down" icon={<Instagram size={17} />} iconBg="bg-rose-50" iconColor="text-rose-500" />
+        <KPICard label="Instagram Interactions" value="4,4K" change="+%2,3" changeType="up" icon={<ThumbsUp size={17} />} iconBg="bg-rose-50" iconColor="text-rose-500" />
+        <KPICard label="TikTok Views" value="19,1K" change="-%82,9" changeType="down" icon={<Play size={17} />} iconBg="bg-gray-100" iconColor="text-gray-700" />
+        <KPICard label="YouTube Views" value="77.354" change="-%38,4" changeType="down" icon={<Youtube size={17} />} iconBg="bg-red-50" iconColor="text-red-500" />
+        <KPICard label="LinkedIn Impressions" value="1.818" change="-%78,3" changeType="down" icon={<Linkedin size={17} />} iconBg="bg-blue-50" iconColor="text-blue-700" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <NovemberInstagramBlock />
+        <PlatformBlock
+          title="TikTok"
+          platformIcon={<Play size={17} />}
+          headerBg="bg-gray-50"
+          headerText="text-gray-700"
+          badgeBg="bg-gray-200"
+          badgeText="text-gray-700"
+          stats={[
+            { label: 'Video Views', value: '19,1K', change: '-%82,9', changeType: 'down', icon: <Play size={13} /> },
+            { label: 'Profile Views', value: '61', change: '-%64,3', changeType: 'down', icon: <Eye size={13} /> },
+            { label: 'Likes', value: '126', change: '-%70,7', changeType: 'down', icon: <ThumbsUp size={13} /> },
+            { label: 'Comments', value: '2', change: '-%50,0', changeType: 'down', icon: <MessageCircle size={13} /> },
+            { label: 'Shares', value: '22', change: '-%72,5', changeType: 'down', icon: <Share2 size={13} /> },
+            { label: 'Total Followers', value: '1.900', icon: <Users size={13} /> },
+            { label: 'Net Followers', value: '-4', changeType: 'down', icon: <TrendingUp size={13} /> },
+          ]}
+          insight={<>
+            <p className="text-[11px] text-blue-700 leading-relaxed">Raporlama dönemi: 5 Kasım – 2 Aralık 2026. TikTok performansı Kasım raporlama döneminde belirgin şekilde zayıfladı. Video görüntülemeleri, beğeniler ve paylaşımlarda güçlü düşüş görülürken toplam takipçi sayısı 1.900 seviyesinde kaldı.</p>
+            <p className="text-[11px] text-blue-600 leading-relaxed">Aralık içerik planında TikTok için hook, ilk 3 saniye, video süresi ve konu seçimi yeniden test edilmeli. Aktiflik: Pzt 00:00–01:00 · Sal 00:00–01:00 · Çar 21:00–22:00 · Per 00:00–01:00 · Cum 00:00–01:00 · Cmt 22:00–23:00 · Paz 20:00–21:00.</p>
+          </>}
+        />
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+          <div className="px-5 py-4 flex items-center gap-3 bg-red-50/60">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-red-100"><span className="text-red-600"><Youtube size={17} /></span></div>
+            <h3 className="font-bold text-base text-red-700">YouTube</h3>
+            <span className="ml-auto text-[10px] font-semibold text-red-500 bg-red-100 px-2.5 py-0.5 rounded-full">Kasım 2026</span>
+          </div>
+          <div className="px-5 pt-1 pb-2">
+            <StatRow label="Views" value="77.354" change="-%38,4" changeType="down" icon={<Eye size={13} />} />
+            <StatRow label="Watch Time" value="306,5 saat" change="-%62,8" changeType="down" icon={<Clock size={13} />} />
+            <StatRow label="Subscriber Change" value="-37" changeType="down" icon={<TrendingDown size={13} />} />
+            <StatRow label="Total Subscribers" value="33.157" icon={<Users size={13} />} />
+            <StatRow label="Thumbnail Impressions" value="59.099" icon={<Eye size={13} />} />
+          </div>
+          <div className="mx-5 mb-3 rounded-xl border border-red-100 overflow-hidden">
+            <div className="bg-red-50 px-3 py-2"><p className="text-[10px] font-bold text-red-600 uppercase tracking-wider">Shorts vs Long-form · Kasım</p></div>
+            <div className="px-3 py-2.5 flex flex-col gap-1.5">
+              <StatRow label="Shorts" value="70.079 · %90,6" />
+              <StatRow label="Long-form" value="7.278 · %9,4" change="-%72,6" changeType="down" />
+              <StatRow label="Long-form Impression CTR" value="%4,62" />
+            </div>
+          </div>
+          <div className="mx-5 mb-3 rounded-xl border border-red-100 overflow-hidden">
+            <div className="bg-red-50 px-3 py-2"><p className="text-[10px] font-bold text-red-600 uppercase tracking-wider">Trafik Kaynakları · Kasım</p></div>
+            <div className="divide-y divide-gray-50">
+              {[
+                { source: 'Ads', views: '55.683', share: '~%72', change: '-%42,6' },
+                { source: 'Shorts Feed', views: '9.747', share: '+%0,1', change: '+%0,1' },
+                { source: 'YouTube Search', views: '8.914', share: '+%0,8', change: '+%0,8' },
+              ].map(t => (
+                <div key={t.source} className="flex items-center justify-between px-3 py-2.5 gap-3">
+                  <span className="text-xs text-gray-500">{t.source}</span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-xs font-semibold text-gray-800 tabular-nums">{t.views}</span>
+                    <span className="text-[9px] font-semibold text-gray-400 tabular-nums">{t.share}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <TopContentTable title="Kasım Top Videos" items={[
+            { title: 'Şah Damarı Ultrasonu: İnme/Felç Riskini Gösterir mi?', value: '35.746 · 74,8 sa' },
+            { title: 'Doğum Korkusunu Azaltan Yöntem: Suda Doğum', value: '12.587 · 25,1 sa' },
+            { title: 'MS ve Bağırsak İlişkisi: Yeni Bulgular ve Araştırmalar...', value: '4.000 · 15,7 sa' },
+            { title: 'Evde Sağlık Hizmetleri! Happ Sağlık nedir?', value: '2.015' },
+            { title: 'Kulak temizleme alışkanlığınız egzamayı tetikliyor olabilir', value: '1.762' },
+          ]} />
+          <InsightBox>
+            <p className="text-[11px] text-blue-700 leading-relaxed">Kasım YouTube performansı büyük ölçüde Shorts tarafından taşındı; görüntülemelerin %90,6’sı Shorts içeriklerinden geldi. Uzun video izlenmelerindeki güçlü düşüş toplam watch time performansını aşağı çekti.</p>
+            <p className="text-[11px] text-blue-600 leading-relaxed">YouTube’daki toplam düşüşün önemli bölümü reklam trafiğindeki %42,6 gerilemeden kaynaklandı. Buna karşın Shorts akışı ve YouTube Search organik trafik tarafında stabil kaldı. Uzun video CTR’ının %4,62’ye yükselmesi başlık ve thumbnail tarafında olumlu bir sinyal.</p>
+            <p className="text-[11px] text-blue-600 leading-relaxed">Kasım YouTube performansında sağlık eğitimi ve uzmanlık temalı içerikler öne çıktı. Şah Damarı Ultrasonu videosu tek başına toplam görüntülemenin yaklaşık %46’sını oluşturdu.</p>
+          </InsightBox>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="px-5 py-4 flex items-center gap-3 bg-blue-50/60 border-b border-blue-100">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-blue-100"><span className="text-blue-700"><Linkedin size={17} /></span></div>
+          <h3 className="font-bold text-base text-blue-700">LinkedIn</h3>
+          <span className="ml-auto text-[10px] font-semibold text-blue-500 bg-blue-100 px-2.5 py-0.5 rounded-full">01/11 – 01/12/2026</span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-gray-50">
+          {[
+            { label: 'Total Followers', value: '1.735', icon: <Users size={13} /> },
+            { label: 'New Followers', value: '8', change: '-%55,6', down: true, icon: <TrendingUp size={13} /> },
+            { label: 'Views / Impressions', value: '1.818', change: '-%78,3', down: true, icon: <Eye size={13} /> },
+            { label: 'Reactions', value: '41', change: '-%57,7', down: true, icon: <ThumbsUp size={13} /> },
+          ].map(stat => <div key={stat.label} className="flex flex-col items-center justify-center gap-1.5 px-4 py-4"><span className="text-blue-400">{stat.icon}</span><p className="text-lg font-bold text-gray-800 tabular-nums">{stat.value}</p><p className="text-[10px] text-gray-400 font-medium">{stat.label}</p>{stat.change && <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full ${stat.down ? 'text-red-500 bg-red-50' : 'text-emerald-600 bg-emerald-50'}`}>{stat.change}</span>}</div>)}
+        </div>
+        <div className="mx-5 mb-3 rounded-xl border border-blue-100 overflow-hidden">
+          <div className="bg-blue-50 px-3 py-2"><p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Kasım Top Post</p></div>
+          <div className="px-3 py-2.5 flex flex-col gap-1.5">
+            <p className="text-[11px] text-gray-600 leading-snug">"Business of Apps Berlin etkinliğinde Happ Health / MLPCARE olarak yerimizi aldık."</p>
+            <StatRow label="Views" value="1.344" />
+            <StatRow label="Clicks" value="1.095" />
+            <StatRow label="CTR" value="%81,47" />
+            <StatRow label="Reactions" value="30" />
+            <StatRow label="Engagement Rate" value="%83,71" />
+          </div>
+        </div>
+        <InsightBox>
+          <p className="text-[11px] text-blue-700 leading-relaxed">LinkedIn’de Kasım görünürlük ve etkileşim hacmi önceki döneme göre gerilerken toplam takipçi sayısı 1.735 seviyesine ulaştı. Business of Apps Berlin paylaşımı Kasım LinkedIn performansında açık ara öne çıkan içerik oldu; bu metrikler tüm hesaba genellenmez.</p>
+        </InsightBox>
+      </div>
+
+      <PlatformBlock title="X / Twitter" platformIcon={<Send size={17} />} headerBg="bg-gray-50" headerText="text-gray-700" badgeBg="bg-gray-200" badgeText="text-gray-700" stats={[{ label: 'Followers', value: '—', icon: <Users size={13} /> }, { label: 'Change', value: '—', icon: <TrendingUp size={13} /> }]} insight="Twitter / X için Kasım verisi sağlanmadı; değerler uydurulmadı." />
+
+      <div className="flex gap-3 items-start bg-slate-800 rounded-2xl px-5 py-4">
+        <div className="w-8 h-8 bg-white/10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"><Lightbulb size={15} className="text-white" /></div>
+        <div>
+          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider mb-1">Yönetim Özeti</p>
+          <p className="text-sm text-white/90 leading-relaxed">Kasım ayında sosyal medya performansında en güçlü büyüme Instagram takipçi kazanımında gerçekleşti. Instagram ayı 22.754 takipçiyle kapatarak Ekim’e göre %8,1 büyüdü. Görüntüleme tarafında Instagram/Meta hacmi gerilerken paid görünürlük ağırlığı arttı. Reels, platformun ana etkileşim formatı olmaya devam etti.</p>
+          <p className="text-xs text-white/60 leading-relaxed mt-1.5">YouTube’da toplam izlenme düşüşünün önemli kısmı reklam trafiği ve uzun video performansındaki gerilemeden kaynaklandı; Shorts ve YouTube Search organik trafik tarafında daha stabil kaldı. TikTok Kasım döneminde görüntüleme ve engagement açısından en zayıf kanal olurken LinkedIn de düşük hacimli bir ay geçirdi.</p>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="flex items-center gap-2 mb-4"><Lightbulb size={15} className="text-amber-500" /><h3 className="text-sm font-bold text-gray-800">Kasım Ana Çıkarımlar</h3></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {[
+            'Instagram takipçi büyümesi güçlü: 21.056 → 22.754 (+%8,1).',
+            'Instagram’da Reels ana performans formatı; ancak organik görünürlük tarafı güçlendirilmeli.',
+            'YouTube toplam hacmi düşse de Shorts ve Search organik trafik kaynakları stabil.',
+            'TikTok’ta hook, format ve konu stratejisi yeniden test edilmeli.',
+          ].map((item, i) => <div key={i} className="flex items-start gap-2.5 rounded-xl border border-gray-100 p-3"><span className="w-5 h-5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-bold flex items-center justify-center shrink-0">{i + 1}</span><p className="text-[11px] text-gray-600 leading-relaxed">{item}</p></div>)}
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div className="flex items-center gap-2 mb-4"><TrendingUp size={15} className="text-blue-500" /><h3 className="text-sm font-bold text-gray-800">Sonraki Aksiyonlar</h3></div>
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {[
+            'Instagram’da en yüksek etkileşim üreten sağlık bilgisi / uzman içeriklerinden yeni Reels varyasyonları üret.',
+            'Paid görünürlüğe bağımlılığı azaltmak için organik Reels formatlarını test et.',
+            'YouTube Shorts üretimini korurken long-form içeriklerde konu, thumbnail ve retention optimizasyonu yap.',
+            'TikTok’ta ilk 3 saniye hook, video süresi ve native TikTok formatlarını yeniden test et.',
+            'LinkedIn’de etkinlik, teknoloji, kurumsal iş birliği ve ürün geliştirme içeriklerini önceliklendir.',
+          ].map((action, i) => <li key={i} className="text-[11px] text-gray-600 leading-relaxed flex items-start gap-2"><span className="w-5 h-5 rounded-full bg-slate-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0">{i + 1}</span><span>{action}</span></li>)}
+        </ol>
+      </div>
+
+      <div className="flex gap-2.5 items-start bg-gray-50 border border-gray-100 rounded-xl px-4 py-3"><span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider shrink-0 mt-0.5">Yöntem</span><p className="text-[10px] text-gray-400 leading-relaxed">Instagram: 1–30 Kasım. YouTube: Kasım 2026. LinkedIn: 1 Kasım – 1 Aralık 2026. TikTok: 5 Kasım – 2 Aralık 2026. Platform raporlama dönemleri birebir aynı olmadığı için karşılaştırmalar yön göstericidir. Instagram Insights net followers (+1.863) ile ay sonu takipçi farkı (+1.698) ayrı raporlama sinyalleridir.</p></div>
+    </div>
+  );
+}
+
 export default function SocialMediaDashboard() {
-  const [activeMonth, setActiveMonth] = useState<MonthKey>('october');
+  const [activeMonth, setActiveMonth] = useState<MonthKey>('november');
 
   return (
     <div className="flex flex-col gap-6">
@@ -1245,6 +1506,7 @@ export default function SocialMediaDashboard() {
       {activeMonth === 'august' && <AugustContent />}
       {activeMonth === 'september' && <SeptemberContent />}
       {activeMonth === 'october' && <OctoberContent />}
+      {activeMonth === 'november' && <NovemberContent />}
     </div>
   );
 }
