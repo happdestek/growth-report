@@ -2,79 +2,114 @@ import type { ReactNode } from 'react';
 import { AlertTriangle, ArrowRight, BarChart2, CheckCircle2, ClipboardList, Clock, Info, Layers, Search, Sparkles, Target, TrendingDown, TrendingUp } from 'lucide-react';
 
 const SUMMARY = [
-  { label: 'Ekim 2026 · 1–24', value: '47,3K', note: 'Generative AI Impressions', accent: 'gray' },
-  { label: 'Kasım 2026 · 1–24', value: '58,8K', note: 'Generative AI Impressions', accent: 'emerald' },
+  { label: 'EKİM 2026', value: '61,1K', note: 'Generative AI Impressions', accent: 'gray' },
+  { label: 'KASIM 2026', value: '72,3K', note: 'Generative AI Impressions', accent: 'emerald', badge: 'EN SON' },
+];
+
+const KPI_ROW = [
+  { label: 'AI Tıklama', value: '2,14K', prev: 'Ekim 2,84K', delta: '-%24,6', tone: 'red' },
+  { label: 'AI CTR', value: '%3,0', prev: 'Ekim %4,6', delta: '-1,6 puan', tone: 'red' },
+  { label: 'AI Tık Payı (toplam organik tık içinde)', value: '%15,2', prev: 'Ekim %14,0', delta: '+1,2 puan', tone: 'green' },
+  { label: 'Web Ort. Konum', value: '10,5', prev: 'Ekim 10,0', delta: '+0,5', tone: 'red' },
+];
+
+const BANDS = [
+  { label: 'Ekim → Kasım · AI gösterim (ham)', detail: '61,1K → 72,3K · +11,2K', value: '+%18,3', tone: 'green' },
+  { label: 'Ekim → Kasım · 11 Kasım anomalisi hariç', detail: '60,9K → 58,4K · -2,5K', value: '-%4,1', tone: 'amber' },
+  { label: 'Ekim → Kasım · AI tıklama', detail: '2,84K → 2,14K · -700', value: '-%24,6', tone: 'red' },
+];
+
+const WEEKLY_CLICKS = [
+  ['1–7 Kas', 563],
+  ['8–14 Kas', 554],
+  ['15–21 Kas', 486],
+  ['22–28 Kas', 391],
+  ['29–30 Kas (2 gün)', 145],
+] as const;
+
+const WEEKLY_IMPRESSIONS = [
+  { label: '1–7 Kas', value: 13357 },
+  { label: '8–14 Kas', value: 27635, highlight: true, note: 'anomali hariç 13.876' },
+  { label: '15–21 Kas', value: 14199 },
+  { label: '22–28 Kas', value: 13025 },
+  { label: '29–30 Kas (2 gün)', value: 4074 },
+];
+
+const CATEGORY_TABLE: { group: string; click: string; dClick: string; imp: string; dImp: string; ctr: string; pos: string }[] = [
+  { group: 'AR Nöbetçi Eczane', click: '1.780 → 1.270', dClick: '-%29', imp: '13,2K → 11,0K', dImp: '-%17', ctr: '%13,5 → %11,6', pos: '6,1 → 6,0' },
+  { group: '/tr Blog', click: '187 → 216', dClick: '+%16', imp: '16,6K → 26,0K', dImp: '+%57', ctr: '%1,1 → %0,8', pos: '12,9 → 12,8' },
+  { group: 'RU Nöbetçi Eczane', click: '236 → 185', dClick: '-%22', imp: '3,1K → 2,2K', dImp: '-%29', ctr: '%7,5 → %8,3', pos: '6,3 → 6,1' },
+  { group: 'Online Doktor', click: '145 → 168', dClick: '+%16', imp: '4,7K → 6,0K', dImp: '+%27', ctr: '%3,1 → %2,8', pos: '9,8 → 10,0' },
+  { group: 'TR Nöbetçi Eczane', click: '306 → 128', dClick: '-%58', imp: '13,7K → 7,3K', dImp: '-%47', ctr: '%2,2 → %1,8', pos: '9,6 → 9,8' },
+  { group: 'EN Duty Pharmacy', click: '82 → 65', dClick: '-%21', imp: '5,2K → 2,3K', dImp: '-%56', ctr: '%1,6 → %2,8', pos: '—' },
+  { group: 'Check-Up', click: '44 → 45', dClick: '+%2', imp: '1,7K → 2,5K', dImp: '+%47', ctr: '%2,6 → %1,8', pos: '11,8 → 12,6' },
+  { group: 'Evde Sağlık', click: '24 → 24', dClick: '0', imp: '1.060 → 932', dImp: '-%12', ctr: '%2,3 → %2,6', pos: '11,8 → 13,5' },
+  { group: 'Ana sayfalar', click: '13 → 12', dClick: '-%8', imp: '1,41K → 1,02K', dImp: '-%28', ctr: '%0,9 → %1,2', pos: '4,2 → 5,6' },
+  { group: '/hakkimizda', click: '5 → 6', dClick: '+1', imp: '154 → 153', dImp: '0', ctr: '%3,2 → %3,9', pos: '3,5 → 4,0' },
+  { group: 'Psikolojik testler', click: '0', dClick: '—', imp: '0', dImp: '—', ctr: '—', pos: '—' },
 ];
 
 const CONTENT_GROWTH = [
-  ['Göz rengi değiştirme ameliyatı mümkün mü', '67 → 1.421', '+%2.021'],
-  ['Açılmış ilaçların kullanım süreleri', '1.045 → 1.484', '+%42'],
-  ['B12, D vitamini ve demir ilişkisi', '415 → 841', '+%103'],
-  ['Akciğer tutulması nasıl geçer', '528 → 939', '+%78'],
-  ['Zayıflama iğnesi ve alkol', '302 → 645', '+%114'],
-  ['Sempatik ne demek', 'yeni → 553', 'yeni'],
-  ['Çamaşır suyu zehirlenmesi', '180 → 424', '+%136'],
-  ['Ghosting nedir', 'yeni → 335', 'yeni'],
+  ['Göz rengi değiştirme ameliyatı mümkün mü', '122 → 1.535', '+1.413'],
+  ['Açılmış ilaçların kullanım süreleri', '1.323 → 2.035', '23 tık'],
+  ['B12, D vitamini ve demir ilişkisi', '598 → 1.172', '+%96'],
+  ['Akciğer tutulması nasıl geçer', '745 → 1.245', '17 tık'],
+  ['Nikotin zehirlenmesi', '1.126 → 1.574', '14 tık'],
+  ['Regl döneminde check-up', '263 → 588', '+%124'],
+  ['Sempatik ne demek', '0 → 626', 'YENİ'],
 ];
 
 const CONTENT_DECLINE = [
-  ['/tr Ana Sayfa', '1.091 → 637', '-%42'],
-  ['/duty-pharmacy/ar (AR hub)', '1.581 → 1.212', '-%23'],
-  ['Kan grubu', '444 → 117', '-%74'],
-  ['Zayıflama iğnesi ne zaman etki eder', '542 → 235', '-%57'],
-  ['Renkli reçete sistemi', '708 → 456', '-%36'],
-  ['/duty-pharmacy/ru/antalya', '457 → 250', '-%45'],
-  ['/duty-pharmacy/ar/bursa', '401 → 203', '-%49'],
-  ['/duty-pharmacy/en/istanbul', '345 → 151', '-%56'],
-];
-
-const CATEGORY_ROWS = [
-  ['/tr/blog/ (Türkçe blog)', '12,6K', '19,7K', '+%56', 'AI görünürlüğünün ana motoru; toplamın üçte biri'],
-  ['/duty-pharmacy/ (AR/RU/EN)', '16,5K', '12,2K', '-%26', 'Organik düşüşle paralel'],
-  ['/nobetci-eczane/ (TR)', '10,9K', '5,7K', '-%47', 'Organik kayıpla aynı oran'],
-  ['Ana sayfalar (/tr, /en, /ru, /ar)', '1,2K', '746', '-%36', '/tr 1.091 → 637; /en 60 → 108'],
-  ['/hakkimizda (GEO pilot)', '123', '109', '-%11', '6 Kasım canlı; etki Aralık’ta ölçülecek'],
-  ['/en/blog/ (anomali hariç)', '511', '~0,7K', '+%40', 'Ham veri tekil anomaliden etkileniyor'],
-];
-
-const BLOCKERS = [
-  ['Search Console Generative AI ayarı', 'Kontrol bekliyor', "'Search generative AI' ayarının include durumda olduğu doğrulanmalı."],
-  ['Kanonik marka / tüzel kişi', 'Yönetim kararı bekliyor', 'Organization yapısında kullanılacak kanonik marka ve tüzel kişi adı netleştirilmeli.'],
-  ['YouTube OAuth', 'Yetki bekliyor', 'Video içeriklerin GEO içerik planına alınabilmesi için kanal API yetkisi gerekiyor.'],
-  ['Bilgi doğrulaması', 'Operasyon teyidi bekliyor', 'Canlıda kullanılan bazı kurumsal ve operasyonel bilgilerin kaynakları doğrulanmalı.'],
-  ['Tekil sorgu anomalisi', 'YENİ · Teknik kontrol', '11 Kasım’daki tek günlük anomali için Güvenlik sorunları ve URL denetimi kontrolleri yapılmalı; KPI hesabında ayrı tutulmalı.'],
-  ['Kurumsal sayfaların AI’da gerilemesi', 'YENİ · İzleme', '/tr ana sayfa AI gösterimi 1.091 → 637. Organization şeması ve marka tanımı ana şablona taşınmalı.'],
-];
-
-const COMPLETED_ACTIONS = [
-  ['/hakkimizda GEO uygulaması — TR/EN/RU/AR, AboutPage + FAQ (8) + Breadcrumb, 6 Kas canlı', 'Doğrulandı'],
-  ['Organization + MedicalOrganization şeması tüm şablonlara (legalName, MLPCare bağı, 7 alternateName, 5 sameAs)', 'Tamamlandı'],
-  ['Kanonik marka / tüzel kişi kararı — şemada yayında', 'Uygulandı'],
-  ['Tarih altyapısı (datePublished/dateModified + görünür tarih) — blog ve nöbetçi eczane sayfaları', 'Tamamlandı'],
-  ['Psikolojik test sayfaları SEO/GEO uyumlu hale getirildi — her sayfaya soru-cevap + açıklama metni (canlı: MedicalWebPage + FAQPage 6 soru + Breadcrumb + ItemList)', 'Yapıldı'],
-  ['Evde Sağlık il/ilçe sayfaları açıldı; SEO uyumu gözden geçiriliyor', 'Gözden geçiriliyor'],
-  ['llms.txt yayında (şirket kimliği, MERSİS, 4 dil, hizmet özeti)', 'Ekim tarihli'],
-  ["Blog içerik agent'ı üretimde — Kasım'da AI'da görünen yeni yazılar (sempatik ne demek, ghosting, damaksız protez)", 'Devam ediyor'],
-  ['Search Console Generative AI raporu ve haftalık Semrush + GSC kelime takibi düzeni kuruldu', 'Aktif'],
-];
-
-const NEXT_ACTIONS = [
-  '11 Kasım anomalisini kapat: Güvenlik sorunları + URL denetimi; sonucu rapora not düş',
-  'Hizmet sayfası şablonuna (check-up, evde sağlık, online doktor, psikolog, diyetisyen) datePublished / dateModified + görünür güncelleme tarihi',
-  'Ana sayfa gövdesine /hakkimizda linki + "Medical Park ve Liv Hospital grubunun dijital sağlık platformu" cümlesi; meta description\'a grup bağı',
-  "Psikolojik testler hub düzeltmeleri: title sonundaki 'yazıcam' artığını kaldır; test linklerinin /tr/psikolojik-testler/ yerine gerçek test URL'lerine gitmesi; ItemList'e tüm testleri ekle",
-  "Evde Sağlık il/ilçe sayfaları: /tr/evde-saglik hub'ından iç link, evde-saglik-sitemap.xml'e ekleme, Service + areaServed şeması (şu an hub'dan link ve sitemap kaydı yok)",
-  "llms.txt'i Kasım sürümüne güncelle (last-updated, /hakkimizda FAQ, psikolojik testler ve evde sağlık il/ilçe linkleri)",
-  ['GEO hazırlık skorunu ve teknik kalem listesini (4 kısmi / 21 başlamadı) canlı duruma göre yeniden hesapla'],
-  ['AI görünürlüğü yüksek blog konularından üretimi ölçekle; her yazıya tanım cümlesi + FAQ bloğu'],
-  ["Aralık'tan itibaren /hakkimizda, ana sayfa, hizmet ve psikolojik test sayfaları için haftalık AI gösterim takibi"],
-  ['Bekleyen dış bağımlılıklar: YouTube OAuth yetkisi · operasyonel bilgi doğrulaması (Açık Konular 3–4).'],
+  ['/duty-pharmacy/ar (AR hub)', '1.848 → 1.607', 'tık 103 → 72'],
+  ['/duty-pharmacy/ar/bursa', '578 → 301', 'tık 80 → 29'],
+  ['/duty-pharmacy/ar/istanbul', '796 → 550', 'tık 77 → 47'],
+  ['/duty-pharmacy/ru/antalya', '650 → 306', '-%53'],
+  ['/duty-pharmacy/en/istanbul', '464 → 184', '-%60'],
+  ['Renkli reçete sistemi', '908 → 622', '-%31'],
 ];
 
 const STATUS_ITEMS = [
-  ['GEO Hazırlık Skoru', '63 / 100', 'Önceki: 63 / 100 — Kasım’da yeni uygulama yok, skor değişmedi (tahmini).', 'blue'],
-  ['Tamamlanan Ana Alan', '/hakkimizda', 'TR, EN, RU, AR yapısı tamamlandı; 6 Kasım canlı. AI gösterimi 101 (TR) + 8 (EN).', 'emerald'],
-  ['Genel Durum', 'Site geneli rollout bekliyor', 'Teknik site geneli: 4 kısmi / 21 başlamadı · İçerik: 18 başlamadı.', 'amber'],
+  ['GEO Hazırlık Skoru', '63 / 100', 'Önceki: 63 / 100 · Aralık’ta yeniden hesaplanacak.', 'blue'],
+  ['Tamamlanan Ana Alan', '/hakkimizda + Organization şeması', '4 dilde canlı (6 Kas); Organization + MedicalOrganization tüm şablonlarda; llms.txt Kasım sürümü.', 'emerald'],
+  ['Genel Durum', 'Rollout kısmen başladı', 'Hizmet sayfalarında tarih altyapısı ve ana sayfada /hakkimizda gövde linki eksik. Organization şeması ve tarih altyapısı (blog/nöbetçi eczane) canlı — kalem listesi Aralık’ta yeniden sayılacak.', 'amber'],
+];
+
+const BLOCKERS: { title: string; badge: string; tone: 'green' | 'amber' | 'red'; text: string }[] = [
+  { title: 'Search Console Generative AI ayarı', badge: 'Dahil', tone: 'green', text: 'AI raporu veri üretiyor; robots.txt’te AI kısıtı yok.' },
+  { title: 'Kanonik marka / tüzel kişi', badge: 'Uygulandı', tone: 'green', text: 'Şemada yayında: Happ Health · Happ Teknoloji ve Sağlık A.Ş. · parentOrganization MLPCare.' },
+  { title: 'YouTube OAuth', badge: 'Yetki bekliyor', tone: 'amber', text: 'Video içeriklerin GEO içerik planına alınabilmesi için kanal API yetkisi gerekiyor.' },
+  { title: 'Bilgi doğrulaması', badge: 'Operasyon teyidi bekliyor', tone: 'amber', text: 'Canlıda kullanılan bazı kurumsal ve operasyonel bilgilerin kaynakları doğrulanmalı.' },
+  { title: 'AR nöbetçi eczane AI tık kaybı', badge: 'Öncelik', tone: 'red', text: 'AI tıkının %59’u bu sayfalardan; Kasım’da -510 tık (-%29).' },
+  { title: 'Psikolojik testler AI’da görünmüyor', badge: 'İzleme', tone: 'amber', text: 'SEO uyumlu hale getirildi ama Kasım’da 0 AI gösterimi; llms.txt’te de yer almıyor.' },
+];
+
+const BLOCKER_BADGE = {
+  green: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+  amber: 'bg-amber-50 text-amber-700 border-amber-100',
+  red: 'bg-red-50 text-red-600 border-red-100',
+};
+
+const COMPLETED_ACTIONS = [
+  ['/hakkimizda GEO uygulaması — TR/EN/RU/AR, AboutPage + FAQ (8) + Breadcrumb, 6 Kas canlı', 'Doğrulandı'],
+  ['Organization + MedicalOrganization şeması tüm şablonlara taşındı (legalName, MLPCare bağı, 7 alternateName, 5 sameAs)', 'Tamamlandı'],
+  ['Kanonik marka / tüzel kişi kararı — şemada yayında', 'Uygulandı'],
+  ['Tarih altyapısı (datePublished/dateModified + görünür tarih) — blog ve nöbetçi eczane sayfalarında canlı', 'Tamamlandı'],
+  ['Psikolojik test sayfaları soru-cevap + metinle SEO uyumlu hale getirildi (canlı: MedicalWebPage + FAQPage 6 soru + Breadcrumb + ItemList)', 'Yapıldı'],
+  ['Evde Sağlık il/ilçe sayfaları açıldı; SEO uyumu gözden geçiriliyor', 'Gözden geçiriliyor'],
+  ['llms.txt Kasım sürümüne güncellendi (şirket kimliği, MERSİS, 4 dil, hizmet özeti)', 'Güncellendi'],
+  ['AI agent ile 4 dilde 136 içerik üretildi', 'Tamamlandı'],
+  ['Search Console Generative AI raporu ve haftalık Semrush + GSC kelime takibi düzeni kuruldu', 'Aktif'],
+  ['11 Kasım anomalisi için Google’a geri bildirim gönderildi', 'Gönderildi'],
+];
+
+const NEXT_ACTIONS = [
+  'AR nöbetçi eczane AI tıklamasını koru: AR hub ve büyük şehir sayfalarında liste üstüne tarih + kaynak satırı ve kısa tanım cümlesi',
+  'Hizmet sayfalarına (Check-Up, Evde Sağlık, Online Doktor) datePublished/dateModified + görünür güncelleme tarihi',
+  'Ana sayfaya /hakkimizda gövde linki + "Medical Park ve Liv Hospital grubunun dijital sağlık platformu" tanım cümlesi',
+  'Blog → hizmet köprüsü: AI’da yükselen yazılara (açılmış ilaçlar, B12, nikotin, regl check-up) ilgili hizmete bağlamsal link + tanım ve FAQ bloğu',
+  'Psikolojik testleri llms.txt’e ekle; hub title ve test URL düzeltmeleri',
+  'GEO hazırlık skorunu ve teknik kalem listesini yeniden hesapla',
+  'Haftalık AI tıklama takibini kategori bazında (AR nöbetçi eczane, blog, hizmetler) haftalık rapora ekle',
 ];
 
 const COLORS = {
@@ -95,40 +130,83 @@ function StatusCard({ label, value, note, color }: { label: string; value: strin
   return <div className={`rounded-xl border p-4 flex flex-col gap-2 ${COLORS[color as keyof typeof COLORS]}`}><p className="text-[10px] font-semibold uppercase tracking-wider opacity-75">{label}</p><p className="text-xl font-bold leading-snug">{value}</p><p className="text-xs leading-relaxed opacity-80">{note}</p></div>;
 }
 
+function deltaTone(delta: string) {
+  if (delta.startsWith('+')) return 'text-emerald-600';
+  if (delta.startsWith('-')) return 'text-red-500';
+  return 'text-gray-400';
+}
+
+function Band({ band }: { band: typeof BANDS[0] }) {
+  const tone = band.tone === 'green'
+    ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
+    : band.tone === 'amber'
+      ? 'bg-gradient-to-r from-amber-500 to-orange-500'
+      : 'bg-gradient-to-r from-red-500 to-rose-500';
+  return (
+    <div className={`rounded-xl ${tone} px-5 py-3.5 flex items-center justify-between gap-4`}>
+      <div className="flex items-center gap-2.5">{band.tone === 'green' ? <TrendingUp size={16} className="text-white" /> : <TrendingDown size={16} className="text-white" />}<div><p className="text-[11px] font-semibold text-white/85 uppercase tracking-wider">{band.label}</p><p className="text-xs text-white/70">{band.detail}</p></div></div>
+      <p className="text-xl font-bold text-white whitespace-nowrap">{band.value}</p>
+    </div>
+  );
+}
+
 export default function GEODashboard() {
+  const maxWeeklyClicks = Math.max(...WEEKLY_CLICKS.map(([, v]) => v));
+  const maxWeeklyImpressions = Math.max(...WEEKLY_IMPRESSIONS.map(w => w.value));
+
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1"><h2 className="text-xl font-bold text-gray-900 tracking-tight">GEO & AI Visibility</h2><p className="text-sm text-gray-400">Proje durum raporu · Kasım 2026 (1–24 Kasım vs 1–24 Ekim)</p></div>
+      <div className="flex flex-col gap-1"><h2 className="text-xl font-bold text-gray-900 tracking-tight">GEO & AI Visibility</h2><p className="text-sm text-gray-400">Proje durum raporu · Kasım 2026 (1–30 Kasım vs 1–31 Ekim)</p></div>
 
       <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-        <SectionHeader icon={<Target size={16} />} title="Ölçüm · Kasım" subtitle={'Generative AI görünürlüğü · Search Console “Generative AI features” raporu · 1–24 Ekim vs 1–24 Kasım 2026'} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">{SUMMARY.map((item, index) => <div key={item.label} className={`rounded-2xl border-2 p-5 ${index === 1 ? 'border-emerald-200 bg-emerald-50' : 'border-gray-200 bg-gray-50'}`}><p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{item.label}</p><p className="text-[10px] text-gray-400 mt-1">{item.note}</p><p className={`text-3xl font-bold tracking-tight mt-3 ${index === 1 ? 'text-emerald-700' : 'text-gray-700'}`}>{item.value}</p></div>)}</div>
-        <div className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-4 mb-4 flex items-center justify-between gap-4"><div className="flex items-center gap-2.5"><TrendingUp size={18} className="text-white" /><div><p className="text-[10px] font-semibold text-white/80 uppercase tracking-wider">Ekim → Kasım değişim · ham</p><p className="text-xs text-white/70">Generative AI Impressions</p></div></div><div className="text-right"><p className="text-[10px] text-white/70">47,3K → 58,8K · +11,5K</p><p className="text-2xl font-bold text-white">+%24,3</p></div></div>
-        <div className="rounded-xl bg-amber-50 border border-amber-100 px-4 py-3 mb-4"><div className="flex items-start gap-2"><TrendingDown size={14} className="text-amber-600 mt-0.5 shrink-0" /><p className="text-xs text-amber-700 leading-relaxed"><span className="font-semibold">Anomali hariç gerçek görünürlük:</span> 47,3K → 44,9K · -2,4K · -%5,0. Ham artışın tamamı 11 Kasım’daki tek günlük anomali kaynaklı; /hakkimizda GEO değişiklikleri 6 Kasım’da yayına çıktı ve ölçülebilir etki Aralık’ta bekleniyor.</p></div></div>
+        <SectionHeader icon={<Target size={16} />} title="Ölçüm · Ekim vs Kasım 2026" subtitle="Generative AI görünürlüğü · Search Console AI raporu" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">{SUMMARY.map((item, index) => <div key={item.label} className={`rounded-2xl border-2 p-5 ${index === 1 ? 'border-emerald-200 bg-emerald-50' : 'border-gray-200 bg-gray-50'}`}><div className="flex items-center gap-2"><p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{item.label}</p>{item.badge && <span className="text-[9px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full">{item.badge}</span>}</div><p className="text-[10px] text-gray-400 mt-1">{item.note}</p><p className={`text-3xl font-bold tracking-tight mt-3 ${index === 1 ? 'text-emerald-700' : 'text-gray-700'}`}>{item.value}</p></div>)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">{KPI_ROW.map(kpi => <div key={kpi.label} className="rounded-xl border border-gray-100 bg-gray-50 p-3.5 flex flex-col gap-1.5"><p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider leading-snug">{kpi.label}</p><p className="text-lg font-bold text-gray-800 tabular-nums">{kpi.value}</p><div className="flex items-center gap-1.5 flex-wrap"><span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${kpi.tone === 'green' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-500'}`}>{kpi.delta}</span><span className="text-[10px] text-gray-400">{kpi.prev}</span></div></div>)}</div>
+        <div className="flex flex-col gap-2.5 mb-4">{BANDS.map(band => <Band key={band.label} band={band} />)}</div>
+        <div className="rounded-xl bg-slate-800 px-4 py-3"><p className="text-xs text-slate-200 leading-relaxed">AI görünürlüğü web aramadan daha dayanıklı: web gösterimi -%46 düşerken AI gösterimi (anomali hariç) yalnızca -%4 geriledi ve AI’ın toplam organik tıklamadaki payı %14,0’ten %15,2’ye çıktı. Tıklama kaybının büyük kısmı Arapça nöbetçi eczane sayfalarından (-510 tık). /hakkimizda değişiklikleri 6 Kasım’da canlıya alındı; etkisi Aralık’ta ölçülecek.</p></div>
       </section>
 
       <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-        <SectionHeader icon={<AlertTriangle size={16} />} title="11 Kasım Zirvesi — Neden?" subtitle="Günlük Generative AI gösterimi · 27 Ekim – 23 Kasım" />
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">{[['1 Kas', '2.521'], ['5 Kas', '1.552'], ['7 Kas', '2.590'], ['10 Kas', '1.739'], ['11 Kas', '15.714'], ['12 Kas', '1.803'], ['14 Kas', '2.310'], ['18 Kas', '1.960'], ['21 Kas', '2.333'], ['23 Kas', '1.358']].map(([day, value]) => <div key={day} className={`rounded-lg border px-2.5 py-2 ${day === '11 Kas' ? 'border-red-200 bg-red-50' : 'border-gray-100 bg-gray-50'}`}><p className="text-[10px] text-gray-400">{day}</p><p className={`text-sm font-bold ${day === '11 Kas' ? 'text-red-600' : 'text-gray-700'}`}>{value}</p></div>)}</div>
-        <Table headers={['11 Kasım kırılımı', 'Gösterim', 'Pay']} rows={[['/en/blog/…', '13.759', '%88'], ['Tekil sorgu anomalisi', '13.745', '%87'], ['Türkiye', '15.068', '%96'], ['Mobil', '15.335', '%98'], ['Tıklama', '1', 'CTR %0'], ['Ortalama konum', '5,2', '—']]} />
-        <div className="mt-4 rounded-xl bg-slate-800 px-4 py-3"><p className="text-xs text-slate-200 leading-relaxed"><span className="font-semibold text-white">Teşhis:</span> Zirve GEO çalışmasıyla ilgili değil. İngilizce bir blog yazısı, Google’ın generative AI özelliklerinde tek bir spam sorgusu için kaynak olarak gösterildi. Sayfa içeriği temiz; ilişki Google tarafında kuruldu. Sayfa 12 Kasım’dan itibaren günde 10–40 gösterime döndü.</p><p className="text-xs text-slate-400 leading-relaxed mt-2"><span className="font-semibold text-slate-200">Yapılacak:</span> Search Console Güvenlik sorunları ve Manuel işlemler kontrolü, URL denetimi ile Googlebot HTML kontrolü, bu sayfanın GEO KPI’ından hariç tutulması ve tekrar ederse Google spam raporu.</p></div>
+        <SectionHeader icon={<BarChart2 size={16} />} title="Haftalık Trend" subtitle="Kasım 2026 · haftalık AI tıklama ve gösterim" />
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div>
+            <p className="text-xs font-bold text-gray-700 mb-3">AI Tıklama</p>
+            <div className="flex flex-col gap-3">
+              {WEEKLY_CLICKS.map(([label, value]) => <div key={label} className="flex items-center gap-3"><span className="text-[11px] font-semibold w-32 shrink-0 text-gray-500">{label}</span><div className="flex-1 h-7 bg-gray-50 rounded-lg overflow-hidden"><div className="h-full rounded-lg bg-blue-500 flex items-center justify-end pr-2" style={{ width: `${Math.max((value / maxWeeklyClicks) * 100, 12)}%` }}><span className="text-[10px] font-bold text-white">{value.toLocaleString('tr-TR')}</span></div></div></div>)}
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold text-gray-700 mb-3">AI Gösterim</p>
+            <div className="flex flex-col gap-3">
+              {WEEKLY_IMPRESSIONS.map(week => <div key={week.label} className="flex items-center gap-3"><span className="text-[11px] font-semibold w-32 shrink-0 text-gray-500">{week.label}</span><div className="flex-1 h-7 bg-gray-50 rounded-lg overflow-hidden"><div className={`h-full rounded-lg flex items-center justify-end pr-2 ${week.highlight ? 'bg-red-500' : 'bg-blue-500'}`} style={{ width: `${Math.max((week.value / maxWeeklyImpressions) * 100, 12)}%` }}><span className="text-[10px] font-bold text-white">{week.value.toLocaleString('tr-TR')}</span></div></div>{week.highlight && <span className="text-[9px] font-semibold text-red-500 bg-red-50 border border-red-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">{week.note}</span>}</div>)}
+            </div>
+          </div>
+        </div>
+        <div className="mt-4 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3"><p className="text-xs text-blue-700 leading-relaxed">Gösterim haftalık 13–14K bandında sabit; tıklama her hafta düşüyor (563 → 391, -%31). Hafta sonu zirveleri sürüyor: AI tıklamalarının çoğu hafta sonu nöbetçi eczane aramalarından.</p></div>
+        <p className="text-[10px] text-gray-400 leading-relaxed mt-3">11 Kasım: tek günlük anomali (15.714 gösterim). Kaynak /en/blog/yesil-receteli-ilaclar-nedir; sağlıkla ilgisiz, yetişkin içerikli bir spam sorgu. Sayfa temiz, ilgili backlink yok, 12 Kasım’da normale döndü. Google’a geri bildirim gönderildi. KPI’dan hariç tutuldu.</p>
+      </section>
+
+      <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5"><SectionHeader icon={<Layers size={16} />} title="Kategori Bazında AI Görünürlüğü" subtitle="Generative AI tık · gösterim · CTR · web konumu · 1–31 Ekim → 1–30 Kasım" />
+        <div className="overflow-x-auto rounded-xl border border-gray-100"><table className="w-full text-xs border-collapse"><thead><tr className="bg-gray-50">{['Sayfa grubu', 'AI Tık', 'Δ', 'AI Gösterim', 'Δ', 'AI CTR', 'Web Konum'].map(h => <th key={h} className="text-left px-3 py-2.5 font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">{h}</th>)}</tr></thead><tbody>{CATEGORY_TABLE.map(row => <tr key={row.group} className="border-t border-gray-100 hover:bg-gray-50/60 transition-colors"><td className="px-3 py-2.5 font-semibold text-gray-700 whitespace-nowrap">{row.group}</td><td className="px-3 py-2.5 text-right tabular-nums text-gray-600 whitespace-nowrap">{row.click}</td><td className={`px-3 py-2.5 text-right tabular-nums font-semibold whitespace-nowrap ${deltaTone(row.dClick)}`}>{row.dClick}</td><td className="px-3 py-2.5 text-right tabular-nums text-gray-600 whitespace-nowrap">{row.imp}</td><td className={`px-3 py-2.5 text-right tabular-nums font-semibold whitespace-nowrap ${deltaTone(row.dImp)}`}>{row.dImp}</td><td className="px-3 py-2.5 text-right tabular-nums text-gray-600 whitespace-nowrap">{row.ctr}</td><td className="px-3 py-2.5 text-right tabular-nums text-gray-600 whitespace-nowrap">{row.pos}</td></tr>)}</tbody></table></div>
+        <div className="mt-4 flex flex-col gap-2">
+          <div className="rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3"><p className="text-xs text-emerald-700 leading-relaxed">Stratejik hizmetler AI’da büyüyor: Türkçe blog +%57, Check-Up +%47, Online Doktor +%27 gösterim.</p></div>
+          <div className="rounded-xl bg-red-50 border border-red-100 px-4 py-3"><p className="text-xs text-red-600 leading-relaxed">AI tıklamasının %59’u hâlâ AR nöbetçi eczaneden geliyor (1.270 / 2.140) ve en büyük kayıp da orada. Psikolojik test sayfaları Kasım’da AI’da hiç görünmedi.</p></div>
+        </div>
       </section>
 
       <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-        <SectionHeader icon={<TrendingUp size={16} />} title="Yüksek Büyüme Gösteren İçerikler" subtitle="Generative AI gösterimi · 1–24 Ekim → 1–24 Kasım" />
+        <SectionHeader icon={<TrendingUp size={16} />} title="Yüksek Büyüme Gösteren İçerikler" subtitle="Generative AI gösterimi · 1–31 Ekim → 1–30 Kasım" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5"><div><p className="text-xs font-bold text-emerald-700 mb-2">Yükselenler</p><div className="flex flex-col gap-2">{CONTENT_GROWTH.map(row => <div key={row[0]} className="flex items-center justify-between gap-3 rounded-lg border border-emerald-100 bg-emerald-50/40 px-3 py-2"><span className="text-xs text-gray-700">{row[0]}</span><span className="text-[11px] font-semibold text-emerald-700 whitespace-nowrap">{row[1]} · {row[2]}</span></div>)}</div></div><div><p className="text-xs font-bold text-red-600 mb-2">Gerileyenler</p><div className="flex flex-col gap-2">{CONTENT_DECLINE.map(row => <div key={row[0]} className="flex items-center justify-between gap-3 rounded-lg border border-red-100 bg-red-50/40 px-3 py-2"><span className="text-xs text-gray-700">{row[0]}</span><span className="text-[11px] font-semibold text-red-600 whitespace-nowrap">{row[1]} · {row[2]}</span></div>)}</div></div></div>
-        <p className="text-[11px] text-gray-500 leading-relaxed mt-4">AI görünürlüğü sağlık-bilgi blog yazılarına kayıyor; kurumsal ve nöbetçi eczane sayfalarından çekiliyor. “Açılmış ilaçlar” büyümeye devam ederken “/tr Ana Sayfa” ve “Renkli reçete sistemi” geri verdi.</p>
+        <p className="text-[11px] text-gray-500 leading-relaxed mt-4">AI görünürlüğü sağlık-bilgi blog yazılarında büyüyor; kayıp ağırlıklı olarak AR nöbetçi eczane sayfalarında. “Göz rengi değiştirme” ayın en büyük gösterim kazananı oldu.</p>
       </section>
-
-      <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5"><SectionHeader icon={<Layers size={16} />} title="Kategori Bazında AI Görünürlüğü" subtitle="Generative AI gösterimi · sayfa grubu · 1–24 Ekim → 1–24 Kasım" /><Table headers={['Sayfa grubu', 'Ekim', 'Kasım', 'Değişim', 'Yorum']} rows={CATEGORY_ROWS} /></section>
 
       <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
         <SectionHeader icon={<Sparkles size={16} />} title="Şu An Neredeyiz?" subtitle="Mevcut durum özeti · Kasım" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{STATUS_ITEMS.map(item => <StatusCard key={item[0]} label={item[0]} value={item[1]} note={item[2]} color={item[3]} />)}</div>
-        <div className="mt-4 rounded-xl bg-slate-800 px-4 py-3"><p className="text-xs text-slate-300 leading-relaxed">AI görünürlüğü artışı GEO uygulamasından değil, blog içerik hacminden geliyor. Site geneli rollout başlamadan GEO skorunun ve /hakkimizda dışındaki kurumsal sayfaların AI görünürlüğünün artması beklenmemeli.</p></div>
+        <div className="mt-4 rounded-xl bg-slate-800 px-4 py-3"><p className="text-xs text-slate-300 leading-relaxed">Organization şeması tüm şablonlarda, tarih altyapısı blog ve nöbetçi eczane sayfalarında canlı. /hakkimizda AI gösterimi yatay (154 → 153); ölçülebilir etki henüz yok.</p></div>
       </section>
 
-      <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5"><SectionHeader icon={<AlertTriangle size={16} />} title="Açık Konular" subtitle="Öncelikli engeller" /><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{BLOCKERS.map((item, index) => <div key={item[0]} className="rounded-xl border border-gray-100 p-4 flex flex-col gap-2"><div className="flex items-start gap-2"><span className="w-6 h-6 rounded-lg bg-gray-100 flex items-center justify-center text-[11px] font-bold text-gray-500 shrink-0">{index + 1}</span><div><p className="text-sm font-semibold text-gray-800">{item[0]}</p><span className="inline-flex text-[10px] font-semibold px-2 py-0.5 mt-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">{item[1]}</span></div></div><p className="text-xs text-gray-500 leading-relaxed">{item[2]}</p></div>)}</div></section>
+      <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5"><SectionHeader icon={<AlertTriangle size={16} />} title="Açık Konular" subtitle="Öncelikli engeller ve takip listesi" /><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{BLOCKERS.map((item, index) => <div key={item.title} className="rounded-xl border border-gray-100 p-4 flex flex-col gap-2"><div className="flex items-start gap-2"><span className="w-6 h-6 rounded-lg bg-gray-100 flex items-center justify-center text-[11px] font-bold text-gray-500 shrink-0">{index + 1}</span><div><p className="text-sm font-semibold text-gray-800">{item.title}</p><span className={`inline-flex text-[10px] font-semibold px-2 py-0.5 mt-1 rounded-full border ${BLOCKER_BADGE[item.tone]}`}>{item.badge}</span></div></div><p className="text-xs text-gray-500 leading-relaxed">{item.text}</p></div>)}</div></section>
 
       <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
         <SectionHeader icon={<ClipboardList size={16} />} title="Aksiyon Listesi" subtitle="Yapılanlar · Yapılacaklar · Kasım 2026" />
@@ -149,9 +227,9 @@ export default function GEODashboard() {
         </div>
       </section>
 
-      <section className="bg-slate-800 rounded-2xl p-5 flex flex-col gap-3"><div className="flex items-center gap-2.5"><div className="w-8 h-8 rounded-xl bg-slate-700 flex items-center justify-center"><ClipboardList size={16} className="text-slate-300" /></div><div><h3 className="text-sm font-bold text-slate-100 tracking-tight">Yönetim Özeti · Kasım 2026</h3><p className="text-xs text-slate-500">Genel değerlendirme</p></div></div><div className="flex flex-col gap-2.5"><p className="text-sm text-slate-300 leading-relaxed">Generative AI gösterimi 1–24 Kasım’da 58,8K; Ekim’in aynı dönemine göre +%24. Artışın tamamı 11 Kasım’daki tek günlük anomaliden geliyor; anomali hariç görünürlük %5 geride.</p><p className="text-sm text-slate-300 leading-relaxed">AI görünürlüğü Türkçe blog yazılarına kaydı (+%56); nöbetçi eczane, kurumsal ve ana sayfalar geriledi. Bu, organik tarafta görülen TR nöbetçi eczane kaybının AI özelliklerine yansıması.</p><p className="text-sm text-slate-300 leading-relaxed">/hakkimizda GEO uygulaması 6 Kasım’da canlıya alındı; ölçülebilir etki yok. Aralık önceliği Organization şeması ve marka tanımının ana şablona taşınması.</p></div></section>
+      <section className="bg-slate-800 rounded-2xl p-5 flex flex-col gap-3"><div className="flex items-center gap-2.5"><div className="w-8 h-8 rounded-xl bg-slate-700 flex items-center justify-center"><ClipboardList size={16} className="text-slate-300" /></div><div><h3 className="text-sm font-bold text-slate-100 tracking-tight">Yönetim Özeti · Kasım 2026</h3><p className="text-xs text-slate-500">Genel değerlendirme</p></div></div><div className="flex flex-col gap-2.5"><p className="text-sm text-slate-300 leading-relaxed">AI özelliklerinden gelen tıklama 2,84K’dan 2,14K’ya indi (-%25). Gösterim 72,3K’ya çıktı ama artışın tamamı 11 Kasım’daki tek günlük anomaliden; anomali hariç AI görünürlüğü -%4 ile neredeyse yatay, aynı dönemde web gösterimi -%46.</p><p className="text-sm text-slate-300 leading-relaxed">AI, organik trafiğin daha dayanıklı parçası: AI’ın toplam organik tıklamadaki payı %14,0’ten %15,2’ye çıktı. Kayıp ağırlıklı olarak AR nöbetçi eczane sayfalarında.</p><p className="text-sm text-slate-300 leading-relaxed">Stratejik hizmetler AI’da büyüyor (blog +%57, Check-Up +%47, Online Doktor +%27). /hakkimizda ve Organization şeması canlı, llms.txt güncel; Aralık önceliği hizmet sayfalarında tarih altyapısı, ana sayfa tanımı ve blogdan hizmete köprü.</p></div></section>
 
-      <div className="rounded-2xl bg-slate-100 border border-gray-200 px-5 py-4 flex items-start gap-3"><Info size={14} className="text-gray-500 shrink-0 mt-0.5" /><p className="text-[10px] text-gray-500 leading-relaxed">Kaynaklar: Google Search Console › Performance on Search generative AI features, www.happ.health, 1–24 Kasım 2026 vs 1–24 Ekim 2026; 24 Kasım verisi henüz işlenmedi. Sayfa içeriği canlı HTML kontrolü ve Semrush backlink incelemesiyle doğrulandı.</p></div>
+      <div className="rounded-2xl bg-slate-100 border border-gray-200 px-5 py-4 flex items-start gap-3"><Info size={14} className="text-gray-500 shrink-0 mt-0.5" /><p className="text-[10px] text-gray-500 leading-relaxed">Kaynak: Google Search Console › Generative AI features ve Search results, www.happ.health, 1–30 Kasım 2026 vs 1–31 Ekim 2026. Anomali hariç değerler /en/blog/yesil-receteli-ilaclar-nedir sayfasının gösterimi (Kasım 13,9K, Ekim 221) çıkarılarak hesaplandı.</p></div>
     </div>
   );
 }
