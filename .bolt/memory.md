@@ -2,43 +2,40 @@
 
 ## Product intent & audience
 
-- App Growth & ASO analytics dashboard tracking app store acquisition (Google Play / App Store) for internal product/management stakeholders.
-- Funnel: Product Page View → App Download → App Sign-up (Android + iOS only; Web and Check-up Link excluded from app funnel).
-- Sections: New Member Trend / Sign-up Performance (all channels: Web, iOS, Android, Check-up Link), source breakdown tables, iOS / Android ASO Keyword Performance, plus Paid Marketing, CRM, SEO, Social Media, GEO areas (out of scope for acquisition/ASO updates).
-- ASO snapshots come from App Radar weekly reports, supplied by user via pasted data — only visible rows may be used; never invent or extrapolate rankings.
+- Broader marketing analytics dashboard for internal product/management stakeholders: App Growth & ASO + Social Media Performance, plus out-of-scope areas (Paid Marketing, CRM, SEO, GEO & AI Visibility, X/Twitter data placeholders).
+- Social Media Performance covers Instagram (Meta/IG/Facebook), TikTok, YouTube, LinkedIn; X shown as "veri sağlanmadı" when no data.
+- Social media data comes from user-supplied monthly report pastes; only provided rows may be used — never invent or extrapolate metrics (e.g. LinkedIn top-post metrics not extrapolated to account level).
+- Turkish UI labels and executive-ready insights throughout.
 
 ## Brand personality & voice
 
-- Professional, data-driven analytics tone; Turkish UI labels and insights ("vs Eki", "Toplam", "Sıralamaya girdi").
-- Insights concise, executive-ready; highlight platform-specific dynamics and positive organic-discovery signals (Explore/Search share).
+- Professional, data-driven; concise management insights with positive-signal highlighting and clearly flagged weak channels (TikTok/LinkedIn in Kasım).
+- Pattern: per-platform insight + separate "recommendation/test" line (e.g. hook/ilk 3 saniye testing for TikTok, CTR/thumbnail optimization for YouTube).
+- Cross-channel summary (dark section) + max 4 "Key Takeaways" bullets + next-actions block are fixed section types — update in place, never expand counts beyond specified caps.
 
 ## Visual design & UX direction
 
-- Vite + React + Tailwind CSS + Lucide React icons (no extra UI packages).
-- Dashboard tabs: Toplam / Android / iOS; funnel stages show MoM volume-growth badges on the right (e.g. "↑ %X vs Eki"), distinct from conversion-rate labels at funnel arrows.
-- ASO keyword sections structure: Keyword Table → Core Visibility → Rising Keywords → Watchlist → Management Insight; color semantics: green = improvement, red = decline, neutral = stable, IN = newly ranked.
-- Turkish number formatting: comma decimal, dot thousands (18.185, %27,94, −3,33 pp); one-decimal precision for badges/changes.
-- Components: FunnelChart, ProductPageFunnelDashboard, SourceBreakdown, AppGrowthDashboard, data hooks (`useGrowthData.ts`) pulling from DB.
-- KPI cards, charts, tables; platform-aware insight boxes change per selected tab.
+- Vite + React + Tailwind + Lucide React icons; no extra UI packages.
+- Social Media Performance uses month tabs (default = latest, e.g. "Kasım 2026"); history preserved verbatim.
+- Monthly view structure: Follower Özeti → ~5 KPI cards → per-platform blocks (traffic/format breakdowns, audience demographics, top-content tables) → dark Management Summary → Key Takeaways (≤4) → Next Actions (bulleted) → methodology note on differing reporting windows.
+- Color semantics: green = improvement, red = decline; Turkish number formatting (dot thousands, comma decimals, one-decimal %).
+- Components: FunnelChart, ProductPageFunnelDashboard, SourceBreakdown, AppGrowthDashboard, TrendChart, data hooks (`useGrowthData.ts`); TrendChart has fixed month annotation requiring manual update when latest month changes.
+- TikTok active-hours block lives inside existing TikTok component — never a separate component.
 
 ## Decisions, constraints & rationale
 
-- Monthly funnel data: November 2026 is latest/default (Oct baseline "vs Eki"). Nov: total PPV 18.185 / DL 5.080 / SU 879 (PPV→DL 27,94%, DL→SU 17,30%, end-to-end 4,83%); all sign-ups 3.171 (Check-up Link 2.071, iOS 620, Web 221, Android 259). Corrected Oct: Android 6.705/2.706/307; iOS 10.019/2.524/695; total 16.724/5.230/1.002; all SU 3.394.
-- Source mix Nov: Android Ads 77,5% / Explore 9,3% / Not attributed 13,2%; iOS Ads 86,0% / Search 11,2% / Browse 2,7%. App share of sign-ups fell 29,5% → 27,7%.
-- Funnel spans Ocak–Kasım 2026; DB range Aralık 2025 – Kasım 2026.
-- ASO keyword snapshots are historical; update only the latest snapshot occurrence (tables, cards, tooltips, date labels, insights) — never delete historical snapshots.
-- Latest ASO snapshot period: 01/12/2026 → 07/12/2026 (report date 08/12/2026), applied to both iOS and Android keyword performance.
-- Android keywords (latest): core stable — evde doktor #1, happ #3, evde sağlık #8. Risers: online doktor +20 (#160→#140), randevu +4, dijital sağlık +3, nöbetçi eczane +3; new IN: görüntülü doktor görüşmesi #111, doktor randevusu #188. Watchlist: doktor randevusu al 75→154 (−79), online muayene −5, online diyetisyen −5, hastane −2.
-- iOS keywords (latest): core Top 2 (check up / checkup / evde doktor ~#2), check-up #11; risers park +53, kan alma +16, psikolog IN #113; declines medical −212, diyetisyen −158, hemşire −149, terapi −105.
-- MoM volume-growth badges ≠ conversion rates — concepts must stay distinct in UI.
-- When updating existing sections, never duplicate cards/charts/tabs or create parallel components — update in place (incl. New Member Trend).
-- Do not touch Keyword Performance scope beyond requested platform, Paid Marketing, CRM, SEO, Social Media, GEO, download performance, funnel, sign-up, source breakdown sections.
-- TrendChart contains a fixed month annotation ("Ekim 2026 verileri final...") that needed manual updating when the latest month changed.
+- Scope guard: only touch Social Media Performance when updating it; never modify App Growth & ASO, Paid Marketing, CRM, SEO, GEO, or other pages; update existing sections in place — no duplicate cards/tabs/components.
+- Preserve September/October history when adding a month; add month via tab pattern.
+- Platform reporting windows differ and must stay explicit: Kasım 2026 — Instagram 1–30/11, YouTube Kasım, LinkedIn 01/11–01/12, TikTok 05/11–02/12.
+- Kasım 2026 socials snapshot: follower totals IG 22.754 (21.056 → +%8,1), YouTube 33.157 (−37), LinkedIn 1.735, TikTok 1.900 (net −4). Meta views 780.853 (IG 759.313 / FB 21.540), reach 377,6K, net +1.863. YouTube 77.354 views (−38,4%), watch 306,5h, Shorts 90,6% of views, Ads traffic −42,6%, CTR 4,62%. TikTok views 19,1K (−82,9%), likes 126. LinkedIn 1.818 views (−78,3%), new followers 8.
+- Instagram "net followers" (Insights, +1.863) vs month-end follower delta (+1.698) are kept as separate signals, not equalized; noted in methodology note.
+- App Growth funnel data retained: Nov 2026 default (PPV 18.185 / DL 5.080 / SU 879); MoM volume-growth badges ≠ conversion rates; ASO snapshots weekly from App Radar, update latest snapshot only (01/12→07/12/2026), never delete history.
+- Never touch non-requested platform sections within a Social Media update either.
 
 ## Open questions & assumptions
 
-- PPV values appear hardcoded in the hook while downloads/sign-ups come from DB — may need consolidation.
-- DB is source of truth for funnel; ASO data is manually pasted per weekly snapshot (no DB ingestion yet).
-- Future months/snapshots follow the same pattern: insert data + update hook + update components in place, latest snapshot only.
+- PPV values hardcoded in hook while downloads/sign-ups come from DB — may need consolidation.
+- ASO and social data are manually pasted (no DB ingestion); recurring pattern: insert data + update hook + update components in place.
+- X/Twitter has no data feed yet; shown as placeholder.
 - Unclear whether funnel component is reusable beyond App Growth & ASO.
-- "doktor randevusu al" −79 move flagged for re-check in next weekly snapshot (single-week snapshot, may be noise).
+- "doktor randevusu al" −79 move flagged for re-check in next weekly snapshot (may be noise).
