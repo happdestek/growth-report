@@ -11,14 +11,15 @@
 
 - Professional, data-driven, management-ready Turkish; concise insight paragraphs with clearly flagged positives (green) and declines (red).
 - Pattern: top summary paragraph explaining drivers + KPI deltas + per-channel notes + campaign-level commentary with actionable recommendations.
-- Note that CPC drops are shown green even when arrow is up-positive semantics inverted (favorable change = green, not direction).
+- CPC drops are shown green even when arrow is up — semantics inverted (favorable change = green, not direction).
 
 ## Visual design & UX direction
 
 - Vite + React + Tailwind + Lucide React icons; no extra UI packages; keep existing card/tab layout, colors, and structure verbatim on updates.
-- Paid Marketing monthly tables (Google Ads, Meta Ads) get a new rightmost, blue-highlighted "Kasım" column per month; MoM change badges auto-computed; historical months retained.
-- Color semantics: green = improvement, red = decline, orange = budget-loss (used in Google Ads Görünürlük table cells: red = rank loss, orange = budget loss).
-- Fixed Paid section types (update in place, don't expand beyond spec): top KPI row, monthly tables, gray "Ölçüm Notları" info box (small, gray, directly under Google Ads table), "Google Ads Görünürlük" mini table, Meta signal boxes (3: red/red/green), Meta KPI row, 4 featured campaign cards (badge + status + metrics), one-line "Bu Ay Test Edilip Durdurulanlar" list under Meta cards.
+- Paid Marketing monthly tables (Google Ads, Meta Ads) get a new rightmost, blue-highlighted column per month; MoM change badges auto-computed; historical months retained.
+- Color semantics: green = improvement, red = decline, orange = budget-loss.
+- Fixed Paid section types (update in place, don't expand beyond spec): top KPI row, monthly tables, gray "Ölçüm Notları" info box (small, gray, directly under Google Ads table), Meta signal boxes (3: red/red/green), Meta KPI row, 4 featured campaign cards (badge + status + metrics), one-line "Bu Ay Test Edilip Durdurulanlar" list under Meta cards.
+- The "Google Ads Görünürlük" mini table (and its heading) was removed from Paid Marketing per user request — do not re-add it.
 - Turkish number formatting: dot thousands, comma decimals, % symbol after number (e.g. ₺84.889,67, %17,6); delta labels like "Eki 2.297 → Kas 2.067".
 
 ## Decisions, constraints & rationale
