@@ -1,131 +1,139 @@
-import { TrendingUp, TrendingDown, Minus, AlertCircle } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertCircle, Info } from 'lucide-react';
 
 const GOOGLE_MONTHLY = [
-  { metric: 'Cost',           subat: '₺54.719',  mart: '₺53.043',  nisan: '₺54.127,14', nisanRaw: 54127.14, mayis: '₺46.178,33', mayisRaw: 46178.33, haziran: '₺44.507,07', haziranRaw: 44507.07, temmuz: '₺54.852,49', temmuzRaw: 54852.49, agustos: '₺63.647,81', agustosRaw: 63647.81, eylul: '₺28.260,81', eylulRaw: 28260.81, ekim: '₺28.676,24', ekimRaw: 28676.24, lowerBetter: true },
-  { metric: 'Click',          subat: '25.371',   mart: '39.817',   nisan: '56.115',     nisanRaw: 56115,    mayis: '29.863',     mayisRaw: 29863,    haziran: '23.126',    haziranRaw: 23126,   temmuz: '22.930',     temmuzRaw: 22930,    agustos: '27.437',    agustosRaw: 27437,   eylul: '23.008',     eylulRaw: 23008, ekim: '24.088', ekimRaw: 24088 },
-  { metric: 'Impression',     subat: '496.920',  mart: '824.381',  nisan: '1.158.780',  nisanRaw: 1158780,  mayis: '737.090',    mayisRaw: 737090,   haziran: '462.963',   haziranRaw: 462963,  temmuz: '382.915',   temmuzRaw: 382915,   agustos: '632.051',  agustosRaw: 632051,  eylul: '447.699',    eylulRaw: 447699, ekim: '333.215', ekimRaw: 333215 },
-  { metric: 'CTR',            subat: '%5,11',    mart: '%4,83',    nisan: '%4,84',      nisanRaw: 4.84,     mayis: '%4,05',      mayisRaw: 4.05,     haziran: '%5,00',     haziranRaw: 5.00,    temmuz: '%5,99',     temmuzRaw: 5.99,     agustos: '%4,34',    agustosRaw: 4.34,    eylul: '%5,14',      eylulRaw: 5.14, ekim: '%7,23', ekimRaw: 7.23 },
-  { metric: 'Avg CPC',        subat: '₺2,16',    mart: '₺1,33',    nisan: '₺0,96',      nisanRaw: 0.96,     mayis: '₺1,55',      mayisRaw: 1.55,     haziran: '₺1,92',     haziranRaw: 1.92,    temmuz: '₺2,39',     temmuzRaw: 2.39,     agustos: '₺2,32',    agustosRaw: 2.32,    eylul: '₺1,23',      eylulRaw: 1.23, ekim: '₺1,19', ekimRaw: 1.19, lowerBetter: true },
+  { metric: 'Cost',           subat: '₺54.719',  mart: '₺53.043',  nisan: '₺54.127,14', nisanRaw: 54127.14, mayis: '₺46.178,33', mayisRaw: 46178.33, haziran: '₺44.507,07', haziranRaw: 44507.07, temmuz: '₺54.852,49', temmuzRaw: 54852.49, agustos: '₺63.647,81', agustosRaw: 63647.81, eylul: '₺28.260,81', eylulRaw: 28260.81, ekim: '₺28.993,23', ekimRaw: 28993.23, kasim: '₺40.814,62', kasimRaw: 40814.62, lowerBetter: true },
+  { metric: 'Click',          subat: '25.371',   mart: '39.817',   nisan: '56.115',     nisanRaw: 56115,    mayis: '29.863',     mayisRaw: 29863,    haziran: '23.126',    haziranRaw: 23126,   temmuz: '22.930',     temmuzRaw: 22930,    agustos: '27.437',    agustosRaw: 27437,   eylul: '23.008',     eylulRaw: 23008, ekim: '24.096', ekimRaw: 24096, kasim: '36.833', kasimRaw: 36833 },
+  { metric: 'Impression',     subat: '496.920',  mart: '824.381',  nisan: '1.158.780',  nisanRaw: 1158780,  mayis: '737.090',    mayisRaw: 737090,   haziran: '462.963',   haziranRaw: 462963,  temmuz: '382.915',   temmuzRaw: 382915,   agustos: '632.051',  agustosRaw: 632051,  eylul: '447.699',    eylulRaw: 447699, ekim: '333.313', ekimRaw: 333313, kasim: '269.333', kasimRaw: 269333 },
+  { metric: 'CTR',            subat: '%5,11',    mart: '%4,83',    nisan: '%4,84',      nisanRaw: 4.84,     mayis: '%4,05',      mayisRaw: 4.05,     haziran: '%5,00',     haziranRaw: 5.00,    temmuz: '%5,99',     temmuzRaw: 5.99,     agustos: '%4,34',    agustosRaw: 4.34,    eylul: '%5,14',      eylulRaw: 5.14, ekim: '%7,23', ekimRaw: 7.23, kasim: '%13,68', kasimRaw: 13.68 },
+  { metric: 'Avg CPC',        subat: '₺2,16',    mart: '₺1,33',    nisan: '₺0,96',      nisanRaw: 0.96,     mayis: '₺1,55',      mayisRaw: 1.55,     haziran: '₺1,92',     haziranRaw: 1.92,    temmuz: '₺2,39',     temmuzRaw: 2.39,     agustos: '₺2,32',    agustosRaw: 2.32,    eylul: '₺1,23',      eylulRaw: 1.23, ekim: '₺1,20', ekimRaw: 1.20, kasim: '₺1,11', kasimRaw: 1.11, lowerBetter: true },
 ];
 
 const META_MONTHLY = [
-  { metric: 'Cost',                  subat: '₺42.568', mart: '₺46.313', nisan: '₺45.013', nisanRaw: 45013, mayis: '₺45.123', mayisRaw: 45123, haziran: '₺38.451', haziranRaw: 38451, temmuz: '₺37.067', temmuzRaw: 37067, agustos: '₺42.028', agustosRaw: 42028, eylul: '₺41.087', eylulRaw: 41087, ekim: '₺43.184', ekimRaw: 43184, lowerBetter: true },
-  { metric: 'Total App Installs',     subat: '558', mart: '507', nisan: '699', mayis: '864', haziran: '755', temmuz: '753', agustos: '990', agustosRaw: 990, eylul: '1.884', eylulRaw: 1884, ekim: '2.297', ekimRaw: 2297 },
-  { metric: 'iOS Avg CPI',            subat: '—', mart: '—', nisan: '—', mayis: '—', haziran: '—', temmuz: '—', agustos: '₺13,15', agustosRaw: 13.15, eylul: '₺13,28', eylulRaw: 13.28, ekim: '₺14,74', ekimRaw: 14.74, lowerBetter: true },
-  { metric: 'Android Avg CPI',        subat: '₺37,60', subatRaw: 37.60, mart: '₺45,74', martRaw: 45.74, nisan: '₺32,17', nisanRaw: 32.17, mayis: '₺27,11', mayisRaw: 27.11, haziran: '₺27,09', haziranRaw: 27.09, temmuz: '₺24,34', temmuzRaw: 24.34, agustos: '₺28,07', agustosRaw: 28.07, eylul: '₺30,39', eylulRaw: 30.39, ekim: '₺17,81', ekimRaw: 17.81, lowerBetter: true },
-  { metric: 'Total Clicks',            subat: '5.653', mart: '6.695', nisan: '8.415', nisanRaw: 8415, mayis: '10.625', mayisRaw: 10625, haziran: '10.410', haziranRaw: 10410, temmuz: '6.966', temmuzRaw: 6966, agustos: '8.002', agustosRaw: 8002, eylul: '7.317', eylulRaw: 7317, ekim: '10.986', ekimRaw: 10986 },
-  { metric: 'Total Impressions',      subat: '840.515', mart: '885.729', nisan: '1.193.335', nisanRaw: 1193335, mayis: '1.056.189', mayisRaw: 1056189, haziran: '813.089', haziranRaw: 813089, temmuz: '933.074', temmuzRaw: 933074, agustos: '1.062.570', agustosRaw: 1062570, eylul: '885.787', eylulRaw: 885787, ekim: '747.273', ekimRaw: 747273 },
-  { metric: 'Instagram Traffic CTR', subat: '%0,67', mart: '%0,76', nisan: '%0,71', nisanRaw: 0.71, mayis: '%1,01', mayisRaw: 1.01, haziran: '%1,28', haziranRaw: 1.28, temmuz: '%0,75', temmuzRaw: 0.75, agustos: '%0,75', agustosRaw: 0.75, eylul: '%4,64', eylulRaw: 4.64, ekim: '%5,54', ekimRaw: 5.54 },
+  { metric: 'Cost',                  subat: '₺42.568', mart: '₺46.313', nisan: '₺45.013', nisanRaw: 45013, mayis: '₺45.123', mayisRaw: 45123, haziran: '₺38.451', haziranRaw: 38451, temmuz: '₺37.067', temmuzRaw: 37067, agustos: '₺42.028', agustosRaw: 42028, eylul: '₺41.087', eylulRaw: 41087, ekim: '₺43.184', ekimRaw: 43184, kasim: '₺44.075', kasimRaw: 44075, lowerBetter: true },
+  { metric: 'Total App Installs',     subat: '558', mart: '507', nisan: '699', mayis: '864', haziran: '755', temmuz: '753', agustos: '990', agustosRaw: 990, eylul: '1.884', eylulRaw: 1884, ekim: '2.297', ekimRaw: 2297, kasim: '2.067', kasimRaw: 2067 },
+  { metric: 'iOS Avg CPI',            subat: '—', mart: '—', nisan: '—', mayis: '—', haziran: '—', temmuz: '—', agustos: '₺13,15', agustosRaw: 13.15, eylul: '₺13,28', eylulRaw: 13.28, ekim: '₺14,74', ekimRaw: 14.74, kasim: '₺16,73', kasimRaw: 16.73, lowerBetter: true },
+  { metric: 'Android Avg CPI',        subat: '₺37,60', subatRaw: 37.60, mart: '₺45,74', martRaw: 45.74, nisan: '₺32,17', nisanRaw: 32.17, mayis: '₺27,11', mayisRaw: 27.11, haziran: '₺27,09', haziranRaw: 27.09, temmuz: '₺24,34', temmuzRaw: 24.34, agustos: '₺28,07', agustosRaw: 28.07, eylul: '₺30,39', eylulRaw: 30.39, ekim: '₺17,81', ekimRaw: 17.81, kasim: '₺20,46', kasimRaw: 20.46, lowerBetter: true },
+  { metric: 'Total Clicks',            subat: '5.653', mart: '6.695', nisan: '8.415', nisanRaw: 8415, mayis: '10.625', mayisRaw: 10625, haziran: '10.410', haziranRaw: 10410, temmuz: '6.966', temmuzRaw: 6966, agustos: '8.002', agustosRaw: 8002, eylul: '7.317', eylulRaw: 7317, ekim: '10.986', ekimRaw: 10986, kasim: '13.819', kasimRaw: 13819 },
+  { metric: 'Total Impressions',      subat: '840.515', mart: '885.729', nisan: '1.193.335', nisanRaw: 1193335, mayis: '1.056.189', mayisRaw: 1056189, haziran: '813.089', haziranRaw: 813089, temmuz: '933.074', temmuzRaw: 933074, agustos: '1.062.570', agustosRaw: 1062570, eylul: '885.787', eylulRaw: 885787, ekim: '747.273', ekimRaw: 747273, kasim: '912.625', kasimRaw: 912625 },
+  { metric: 'Instagram Traffic CTR', subat: '%0,67', mart: '%0,76', nisan: '%0,71', nisanRaw: 0.71, mayis: '%1,01', mayisRaw: 1.01, haziran: '%1,28', haziranRaw: 1.28, temmuz: '%0,75', temmuzRaw: 0.75, agustos: '%0,75', agustosRaw: 0.75, eylul: '%4,64', eylulRaw: 4.64, ekim: '%5,54', ekimRaw: 5.54, kasim: '%6,75', kasimRaw: 6.75 },
 ];
 
 const GOOGLE_CAMPAIGN_HIGHLIGHTS = [
   {
     color: 'slate',
-    title: 'EN İYİ KAMPANYA — ANA TRAFİK + CONVERSION KAYNAĞI',
-    campaign: 'nobetci-eczane-istanbul',
-    period: '1–31 Ekim 2026',
+    title: 'EN VERİMLİ KAMPANYA — DÜŞÜK MALİYETLİ YOL TARİFİ',
+    campaign: 'nöbetçi_eczane_ankara_search_13.11',
+    period: '1–30 Kasım 2026',
     type: 'Search',
-    budget: '₺300 / gün',
-    badge: 'Main Traffic Driver · Measurement Change · SEO Support',
+    budget: '₺150→₺300 / gün',
+    badge: 'Best Efficiency · Highest Click Growth',
     metrics: [
-      { label: 'Clicks', value: '17.550' }, { label: 'Impressions', value: '115.736' }, { label: 'CTR', value: '%15,16' },
-      { label: 'Avg CPC', value: '₺0,52' }, { label: 'Spend', value: '₺9.120,21' }, { label: 'Conversions', value: '222,33' },
-      { label: 'Cost / Conv', value: '₺41,02' }, { label: 'CVR', value: '%1,27' },
+      { label: 'Clicks', value: '14.749' }, { label: 'CTR', value: '%32,5' },
+      { label: 'Avg CPC', value: '₺0,31' }, { label: 'Spend', value: '₺4.560' },
     ],
-    comment: "Nöbetçi Eczane İstanbul kampanyasında impression %32 ve click %14,5 gerilerken CTR %12,05’ten %15,16’ya yükseldi. Harcama yaklaşık sabit kaldı. Conversion’ın 3’ten 222’ye çıkması doğrudan performans artışı olarak okunmamalı. 16 Ekim’de 'Yol Tarifi' dönüşümünün ölçüme eklenmesi conversion tanımını değiştirdi; Ekim conversionlarının 221’i Yol Tarifi, 1’i arama aksiyonundan oluşuyor. 22 Ekim’de SEO / organik görünürlük tarafında düşüş yaşayan ilçeleri paid search ile desteklemek amacıyla Esenyurt, Pendik, Sultanbeyli ve Kartal için ilçe bazlı yeni reklam grupları devreye alındı.",
+    comment: 'Ankara Nöbetçi Eczane harcaması ₺1.801’den ₺4.560’a çıktı, tık 3.931’den 14.749’a yükseldi; ₺0,31 CPC ve %32,5 CTR ile hesabın en verimli kampanyası oldu.',
   },
   {
     color: 'emerald',
-    title: 'EN VERİMLİ KAMPANYA — DÜŞÜK MALİYETLİ YOL TARİFİ',
-    campaign: 'nöbetçi_eczane_ankara_search_13.11',
-    period: '15–31 Ekim 2026 · 17 gün',
-    type: 'Search · ₺150 / gün',
-    badge: 'Best Cost / Conv.',
+    title: 'ANA TRAFİK KAYNAĞI — REKOR CTR',
+    campaign: 'nobetci-eczane-istanbul',
+    period: '1–30 Kasım 2026',
+    type: 'Search · ₺300 / gün',
+    badge: 'CTR %15,2 → %22,6',
     metrics: [
-      { label: 'Clicks', value: '3.931' }, { label: 'Impressions', value: '18.891' }, { label: 'CTR', value: '%20,81' },
-      { label: 'Avg CPC', value: '₺0,46' }, { label: 'Spend', value: '₺1.800,81' }, { label: 'Conversions', value: '93,00' },
-      { label: 'Cost / Conv', value: '₺19,36' }, { label: 'CVR', value: '%2,37' },
+      { label: 'Clicks', value: '18.812' }, { label: 'CTR', value: '%22,6' },
+      { label: 'Spend', value: '₺9.121' }, { label: 'IS Loss (Budget)', value: '%60,4' },
     ],
-    comment: '15 Ekim’de yeniden yayına alınan Ankara kampanyası yalnızca 17 günde 3.931 click ve 93 Yol Tarifi conversion üretti. ₺19,36 Cost / Conv. ile Ekim’in en verimli lokasyon kampanyası oldu; Ankara’nın Cost / Conv. seviyesi İstanbul’un yaklaşık yarısı. Kampanya teklif stratejisiyle sınırlı durumda; 0,60 TL click ceiling nedeniyle günlük bütçenin yalnızca yaklaşık %70’i kullanılabiliyor. Ekim bütçe değişimleri 250 TL → 200 TL → 0,19 TL → 200 TL → 150 TL oldu. Kasım’da daha stabil bütçe ve kontrollü şekilde daha esnek CPC tavanı ile scale testi yapılabilir. Eylül: paused / no delivery.',
-  },
-  {
-    color: 'amber',
-    title: 'EN YÜKSEK HARCAMA — CHECK-UP SATIN ALMA HUNİSİ',
-    campaign: 'Check up - Search- 22.01',
-    period: '1–31 Ekim 2026',
-    type: 'Search · ₺400 / gün',
-    badge: 'Traffic Growth / Funnel Risk · Bütçeyle sınırlı',
-    metrics: [
-      { label: 'Clicks', value: '1.496' }, { label: 'Impressions', value: '44.041' }, { label: 'CTR', value: '%3,40' },
-      { label: 'Avg CPC', value: '₺7,80' }, { label: 'Spend', value: '₺11.674,17' }, { label: 'Conversions', value: '25,91' },
-      { label: 'Cost / Conv', value: '₺450,62' }, { label: 'CVR', value: '%1,73' },
-    ],
-    comment: 'Check-Up kampanyasında Ekim’de trafik ölçeği çok güçlü büyüdü. Click yaklaşık 5 katına, impression ise yaklaşık 8,5 katına çıkarken Avg CPC ₺26,29’dan ₺7,80’e geriledi. Buna rağmen conversion 36,5’ten 25,9’a geriledi, CVR %12,46’dan %1,73’e düştü ve Cost / Conv. ₺210,94’ten ₺450,62’ye yükseldi. Bu nedenle Ekim Check-Up performansı trafik satın alma açısından güçlü, satın alma / conversion efficiency açısından zayıf okunmalı.',
+    comment: 'Nöbetçi Eczane İstanbul aynı bütçeyle Ekim’e göre %7 daha fazla tık aldı (17.550 → 18.812), CTR %15,2’den %22,6’ya çıktı. Gösterim payı bütçe kaybı %60 — bütçe artışı ek hacim getirebilir.',
   },
   {
     color: 'blue',
-    title: 'Stable Efficiency / Lower Volume',
-    campaign: 'ios_app_install',
+    title: 'YENİ KAMPANYA — İLK TAM AY',
+    campaign: 'anindadoktor_search',
+    period: '1–30 Kasım 2026',
+    type: 'Search',
+    badge: 'First Full Month · IS Loss (Budget) %68',
     metrics: [
-      { label: 'Clicks', value: '1.111' }, { label: 'Impressions', value: '154.547' }, { label: 'CTR', value: '%0,72' },
-      { label: 'Avg CPC', value: '₺5,47' }, { label: 'Spend', value: '₺6.081,06' }, { label: 'Conversions', value: '32' },
-      { label: 'Cost / Conv', value: '₺190,03' }, { label: 'CVR', value: '%0,10' },
+      { label: 'Spend', value: '₺11.958' }, { label: 'Clicks', value: '1.101' }, { label: 'Conversions', value: '175' }, { label: 'Cost / Conv', value: '₺68,33' },
     ],
-    comment: 'iOS App campaign Ekim’de daha düşük bütçe ve trafik hacmiyle çalıştı. Conversion 44’ten 32’ye gerilerken CPA ₺183,93’ten ₺190,03’e sınırlı yükseldi.',
+    comment: 'Anında Doktor arama kampanyası ilk tam ayında ₺11.958 harcadı, 1.101 tık ve 175 dönüşüm getirdi (₺68,33/dönüşüm). Gösterim payı %32; kaybın %68’i bütçeden.',
+  },
+  {
+    color: 'amber',
+    title: 'EN YÜKSEK HARCAMA — DÖNÜŞÜM TANIMSIZ',
+    campaign: 'Check up - Search- 22.01',
+    period: '1–30 Kasım 2026',
+    type: 'Search · ₺400 / gün',
+    badge: 'IS Loss (Rank) %80,6',
+    metrics: [
+      { label: 'Spend', value: '₺12.165' }, { label: 'Clicks', value: '1.794' }, { label: 'Conversions', value: '0' }, { label: 'Search IS', value: '<%10' },
+    ],
+    comment: 'Check-Up ₺12.165 ile en çok harcayan kampanya oldu ancak dönüşüm 0. Gösterim payı %10’un altında, kaybın %80,6’sı sıralamadan. Hedef görünürlük olduğu için sıralama (Ad Rank / kalite puanı) iyileştirmesi öncelikli.',
   },
   {
     color: 'rose',
-    title: 'POLICY REJECTED / NOT SERVING',
-    campaign: 'anindadoktor_search',
-    badge: 'Policy review required',
+    title: 'POLİTİKA KISITI — DURDURULDU',
+    campaign: 'ios_app_install',
+    period: 'Kasım 2026',
+    badge: 'Policy Restriction · Paused',
     metrics: [
-      { label: 'Clicks', value: '0' }, { label: 'Impressions', value: '0' }, { label: 'Spend', value: '₺0' },
-      { label: 'Conversions', value: '0' }, { label: 'September ref', value: '181 clicks' }, { label: 'September conv', value: '18,39' },
+      { label: 'Spend', value: '₺2.100' }, { label: 'Installs', value: '33' }, { label: 'CPI', value: '₺63,64' },
     ],
-    comment: 'Anında Doktor kampanyası Ekim’de performans nedeniyle değil, landing page’de yer alan ‘e-reçete’ ifadesi nedeniyle Google Ads policy rejection aldığı için yayına çıkamadı. Landing page ve reklam metinlerindeki e-reçete ifadesi politika uyumluluğu açısından revize edilmeli; ardından kampanya yeniden review’a gönderilmeli.',
+    comment: 'iOS App Install kampanyası politika kısıtı nedeniyle Kasım’da durduruldu: ₺2.100 harcama, 33 install (₺63,64 CPI).',
+  },
+  {
+    color: 'slate',
+    title: 'YENİ KAMPANYA — MARKA ARAMA',
+    campaign: 'marka_search_happ',
+    period: 'Kasım 2026',
+    badge: 'First Month · IS Loss (Rank) %67',
+    metrics: [
+      { label: 'Spend', value: '₺911' }, { label: 'Clicks', value: '242' }, { label: 'Search IS', value: '%31' },
+    ],
+    comment: 'Marka kampanyası ilk ayında ₺911 harcadı, 242 tık aldı; gösterim payı %31, kaybın %67’si sıralamadan.',
   },
 ];
 
 const META_CAMPAIGN_HIGHLIGHTS = [
   {
-    color: 'emerald',
-    title: 'Android — Ayın Reklamı',
-    campaign: 'android_nobetcieczane_v2_08.10',
-    badge: 'Best Android Acquisition',
+    color: 'blue',
+    title: 'IOS — AYIN REKLAMI',
+    campaign: 'ios_Nhangidiyet_19.06',
+    badge: 'Top Volume',
     metrics: [
-      { label: 'Harcama', value: '₺11.539' }, { label: 'Install', value: '754' }, { label: 'CPI', value: '₺15,30' }, { label: 'CTR', value: '%1,59' }, { label: 'Status', value: 'ACTIVE' },
+      { label: 'Harcama', value: '₺12.608' }, { label: 'Install', value: '795' }, { label: 'CPI', value: '₺15,86' }, { label: 'CTR', value: '%0,42' }, { label: 'Status', value: 'ACTIVE' },
     ],
-    comment: 'Nöbetçi Eczane V2 videosu 754 install ve ₺15,30 CPI ile Ekim’in en güçlü Android acquisition kreatifi oldu. Hangidiyet temelli eski Android reklama kıyasla CPI belirgin şekilde iyileşti.',
+    comment: 'Kasım’ın en çok install getiren reklamı (795). CPI Ekim’le neredeyse aynı (₺15,75 → ₺15,86), ancak CTR %0,49’dan %0,42’ye düştü ve frekans 2,2’ye çıktı; yeni bir varyasyon hazırlanmalı.',
   },
   {
-    color: 'blue',
-    title: 'iOS — Nöbetçi Eczane Yeni',
-    campaign: 'ios_nobetcieczane_v2_06.10',
-    badge: 'Strong New iOS Creative',
+    color: 'emerald',
+    title: 'ANDROID — VERİMLİLİK İYİLEŞTİ',
+    campaign: 'android_hangidiyet2_19.06',
+    badge: 'Improving CPI',
     metrics: [
-      { label: 'Harcama', value: '₺8.138' }, { label: 'Install', value: '606' }, { label: 'CPI', value: '₺13,43' }, { label: 'CTR', value: '%1,59' }, { label: 'Status', value: 'ACTIVE' },
+      { label: 'Harcama', value: '₺7.924' }, { label: 'Install', value: '405' }, { label: 'CPI', value: '₺19,56' }, { label: 'CTR', value: '%0,80' }, { label: 'Status', value: 'ACTIVE' },
     ],
-    comment: 'Yeni iOS Nöbetçi Eczane V2 kreatifi 606 install ve ₺13,43 CPI ile güçlü bir başlangıç yaptı. Yeni video formatı hem CTR hem acquisition efficiency tarafında pozitif sinyal verdi.',
+    comment: 'Android Hangi Diyet kreatifinin CPI’ı ₺22,94’ten ₺19,56’ya geriledi (%15 iyileşme), install hacmi 228’den 405’e çıktı.',
   },
   {
     color: 'amber',
-    title: 'Instagram Traffic — Yeni & Güçlü',
+    title: 'INSTAGRAM TRAFFIC — EN YÜKSEK CTR',
     campaign: 'instagram_traffic_idrar_23.10',
     badge: 'Highest Traffic CTR',
     metrics: [
-      { label: 'Harcama', value: '₺1.639' }, { label: 'Clicks', value: '1.893' }, { label: 'CTR', value: '%7,87' }, { label: 'Status', value: 'ACTIVE' },
+      { label: 'Harcama', value: '₺5.960' }, { label: 'Clicks', value: '7.153' }, { label: 'CTR', value: '%6,78' }, { label: 'Profil ziyareti', value: '5.053' }, { label: 'Status', value: 'ACTIVE' },
     ],
-    comment: 'İdrar yolu odaklı traffic kampanyası %7,87 CTR ile güçlü click engagement üretti. Düşük harcama ile 1.893 click elde edilmesi konu-kitle uyumunun güçlü olduğunu gösteriyor.',
+    comment: 'İdrar yolu odaklı traffic reklamı ₺1,18 maliyetle 5.053 profil ziyareti getirdi; harcama Ekim’e göre 3,6 katına çıkmasına rağmen CTR yüksek kaldı.',
   },
   {
     color: 'rose',
-    title: 'iOS — Uzun Soluklu',
-    campaign: 'ios_Nhangidiyet_19.06',
+    title: 'ANDROID — YORULMA TAKİBİ',
+    campaign: 'android_nobetcieczane_v2_08.10',
     badge: 'Creative Fatigue Watch',
     metrics: [
-      { label: 'Harcama', value: '₺9.717' }, { label: 'Install', value: '617' }, { label: 'CPI', value: '₺15,75' }, { label: 'Önceki CPI', value: '₺12,92' }, { label: 'Status', value: 'ACTIVE' },
+      { label: 'Harcama', value: '₺9.504' }, { label: 'Install', value: '476' }, { label: 'CPI', value: '₺19,97' }, { label: 'Önceki CPI', value: '₺15,30' }, { label: 'Status', value: 'ACTIVE' },
     ],
-    comment: 'Uzun süredir çalışan Hangidiyet kreatifi Ekim’de 617 install üretmeye devam etti ancak CPI ₺12,92’den ₺15,75’e yükseldi. Yeni Nöbetçi Eczane kreatiflerinin gerisinde kalması creative fatigue sinyali oluşturuyor.',
+    comment: 'Ekim’in en iyi Android kreatifi Kasım’da CPI’ı %30 artırdı (₺15,30 → ₺19,97), CTR %1,59’dan %1,34’e indi. V3 versiyonu test edilmeli. iOS versiyonu da benzer seyirde (₺13,43 → ₺15,29).',
   },
 ];
 
@@ -166,19 +174,19 @@ export default function PaidMarketingDashboard() {
       {/* Section 1 — KPI Cards */}
       <section>
         <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4 mb-4">
-          <KPICard label="Toplam Ads Harcama"     value="₺71.860,24"   sub="Ekim 2026"   color="violet"  change="↑ %6,6"  />
-          <KPICard label="Google Ads Harcama"    value="₺28.676,24"   sub="Ekim 2026"   color="blue"    change="↓ %15,6" />
-          <KPICard label="Meta Ads Harcama"      value="₺43.184"      sub="Ekim 2026"   color="rose"    change="↑ %5"  />
-          <KPICard label="Google Ads Click"      value="24.088"       sub="Ekim 2026"   color="emerald" change="↑ %4,7" />
-          <KPICard label="Google Ads Impression" value="333.215"      sub="Ekim 2026"   color="amber"   change="↓ %25,6" />
-          <KPICard label="Google Ads Avg CPC"    value="₺1,19"        sub="Ekim 2026"   color="slate"   change="↓ %3,3" lowerBetter />
+          <KPICard label="Toplam Ads Harcama"     value="₺84.889,67"   sub="Kasım 2026"   color="violet"  change="↑ %17,6"  />
+          <KPICard label="Google Ads Harcama"    value="₺40.814,62"   sub="Kasım 2026"   color="blue"    change="↑ %40,8" />
+          <KPICard label="Meta Ads Harcama"      value="₺44.075,05"   sub="Kasım 2026"   color="rose"    change="↑ %2,1"  />
+          <KPICard label="Google Ads Click"      value="36.833"       sub="Kasım 2026"   color="emerald" change="↑ %52,9" />
+          <KPICard label="Google Ads Impression" value="269.333"      sub="Kasım 2026"   color="amber"   change="↓ %19,2" />
+          <KPICard label="Google Ads Avg CPC"    value="₺1,11"        sub="Kasım 2026"   color="slate"   change="↓ %7,9" lowerBetter />
         </div>
         <div className="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3">
           <p className="text-sm text-slate-700 leading-relaxed">
-            Ekim’de Google Ads tarafında kampanya performansları farklılaştı. Nöbetçi Eczane İstanbul yüksek trafik ve CTR üretmeye devam ederken conversion hacmindeki sert artışın ana nedeni 16 Ekim’de Yol Tarifi conversion’ının ölçüme eklenmesi oldu.
+            Kasım’da toplam reklam harcaması %17,6 artarak ₺84.890’a çıktı; artışın büyük kısmı Google Ads tarafından geldi (Anında Doktor arama kampanyasının ilk tam ayı ve Ankara Nöbetçi Eczane bütçe artışı). Google Ads tık hacmi %53 büyürken CTR %7,2’den %13,7’ye yükseldi.
           </p>
           <p className="text-sm text-slate-600 leading-relaxed mt-2">
-            Ankara Nöbetçi Eczane kampanyası ₺19,36 Cost / Conv. ve %20,81 CTR ile lokasyon bazlı kampanyalar içinde en verimli sonucu üretirken, Check-Up kampanyasında trafik hacmi güçlü büyümesine rağmen CVR ve CPA tarafında belirgin bozulma görüldü.
+            Meta’da harcama sabit kalırken app install %10 geriledi ve CPI’lar iOS’ta %13,5, Android’de %14,9 arttı; Nöbetçi Eczane ve Hangi Diyet kreatiflerinde yorulma sinyali var.
           </p>
         </div>
       </section>
@@ -202,7 +210,8 @@ export default function PaidMarketingDashboard() {
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Temmuz</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Ağustos</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Eylül</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-blue-700 uppercase tracking-wider">Ekim</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Ekim</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-blue-700 uppercase tracking-wider">Kasım</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -224,16 +233,77 @@ export default function PaidMarketingDashboard() {
                         <span className="font-semibold text-gray-900">{row.ekim}</span>
                         {row.ekimRaw > 0 && row.eylulRaw > 0 && <ChangeBadge curr={row.ekimRaw} prev={row.eylulRaw} lowerBetter={row.lowerBetter} />}
                       </td>
+                      <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
+                        <span className="font-semibold text-gray-900">{row.kasim}</span>
+                        {row.kasimRaw > 0 && row.ekimRaw > 0 && <ChangeBadge curr={row.kasimRaw} prev={row.ekimRaw} lowerBetter={row.lowerBetter} />}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <InsightNote text="Ekim’de Google Ads tarafında kampanya performansları farklılaştı. Nöbetçi Eczane İstanbul yüksek trafik ve CTR üretmeye devam ederken conversion hacmindeki sert artışın ana nedeni 16 Ekim’de Yol Tarifi conversion’ının ölçüme eklenmesi oldu." />
-          <div className="mt-2 flex gap-2 items-start">
-            <div className="w-1 rounded-full bg-emerald-200 self-stretch mt-0.5 shrink-0" style={{ minHeight: 16 }} />
-            <p className="text-xs text-gray-500 leading-relaxed">Ankara ₺19,36 Cost / Conv. ile İstanbul’un yaklaşık yarı maliyetinde kaldı. Check-Up’ta trafik büyürken CVR ve CPA bozuldu; düşük CPC’nin düşük kaliteli trafik nedeniyle oluşup oluşmadığı incelenmeli.</p>
+          <div className="mt-3 flex flex-col gap-1.5">
+            {[
+              'Nöbetçi Eczane İstanbul aynı bütçeyle (₺9.121) Ekim’e göre %7 daha fazla tık aldı (17.550 → 18.812), CTR %15,2’den %22,6’ya çıktı. Gösterim payı bütçe kaybı %60 — bütçe artışı ek hacim getirebilir.',
+              'Ankara Nöbetçi Eczane harcaması ₺1.801’den ₺4.560’a çıktı, tık 3.931’den 14.749’a yükseldi; ₺0,31 CPC ve %32,5 CTR ile hesabın en verimli kampanyası.',
+              'Anında Doktor arama kampanyası ilk tam ayında ₺11.958 harcadı, 1.101 tık ve 175 dönüşüm getirdi (₺68,33/dönüşüm). Gösterim payı %32; kaybın %68’i bütçeden.',
+              'Check-Up ₺12.165 ile en çok harcayan kampanya oldu ancak dönüşüm 0. Gösterim payı %10’un altında, kaybın %80,6’sı sıralamadan. Hedef görünürlük olduğu için sıralama (Ad Rank / kalite puanı) iyileştirmesi öncelikli.',
+              'iOS App Install kampanyası politika kısıtı nedeniyle Kasım’da durduruldu: ₺2.100 harcama, 33 install (₺63,64 CPI).',
+              'Marka kampanyası (marka_search_happ) ilk ayında ₺911 harcadı, 242 tık; gösterim payı %31, kaybın %67’si sıralamadan.',
+            ].map((t, i) => (
+              <p key={i} className="text-xs text-gray-500 leading-relaxed flex gap-2 items-start"><span className="w-1 h-1 rounded-full bg-blue-300 mt-1.5 shrink-0" />{t}</p>
+            ))}
+          </div>
+
+          {/* Ölçüm Notları */}
+          <div className="mt-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 flex gap-2 items-start">
+            <Info size={13} className="text-gray-400 mt-0.5 shrink-0" />
+            <div className="flex flex-col gap-1.5">
+              <p className="text-[11px] text-gray-600 leading-relaxed">Google Ads dönüşümleri Ekim’de 378, Kasım’da 4.375. Artış 16 Ekim’de eklenen Yol Tarifi (Local actions) dönüşümünden kaynaklanıyor; bu iki ay arasında dönüşüm karşılaştırması yapılmamalı.</p>
+              <p className="text-[11px] text-gray-500 leading-relaxed">Check-Up kampanyası için anlamlı dönüşümler (check-up sayfa trafiği, İncele tıkı, sepete ekleme) henüz Google Ads’e tanımlı değil.</p>
+            </div>
+          </div>
+
+          {/* Google Ads Görünürlük */}
+          <div className="mt-4 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div className="px-5 py-3 border-b border-gray-100">
+              <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Google Ads Görünürlük</p>
+              <p className="text-[10px] text-gray-400 mt-0.5">Kasım 2026 · Gösterim payı ve kayıp kırılımı</p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="bg-gray-50 border-b border-gray-100">
+                    <th className="text-left px-4 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kampanya</th>
+                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Harcama</th>
+                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Tık</th>
+                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Search IS</th>
+                    <th className="text-right px-3 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kayıp IS (Sıralama)</th>
+                    <th className="text-right px-4 py-2.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kayıp IS (Bütçe)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-50">
+                  {[
+                    { k: 'Check-Up', spend: '₺12.165', clicks: '1.794', is: '<%10', rank: '%80,6', budget: '%10,0' },
+                    { k: 'Anında Doktor', spend: '₺11.958', clicks: '1.101', is: '%32,0', rank: '%0', budget: '%68,0' },
+                    { k: 'Nöbetçi Eczane İstanbul', spend: '₺9.121', clicks: '18.812', is: '%11,1', rank: '%28,5', budget: '%60,4' },
+                    { k: 'Nöbetçi Eczane Ankara', spend: '₺4.560', clicks: '14.749', is: '<%10', rank: '%66,5', budget: '%24,5' },
+                    { k: 'Marka (Happ)', spend: '₺911', clicks: '242', is: '%31,4', rank: '%66,8', budget: '%1,8' },
+                  ].map(r => (
+                    <tr key={r.k} className="hover:bg-gray-50/60 transition-colors">
+                      <td className="px-4 py-2.5 font-medium text-gray-700">{r.k}</td>
+                      <td className="px-3 py-2.5 text-right tabular-nums text-gray-600">{r.spend}</td>
+                      <td className="px-3 py-2.5 text-right tabular-nums text-gray-600">{r.clicks}</td>
+                      <td className="px-3 py-2.5 text-right tabular-nums text-gray-600">{r.is}</td>
+                      <td className="px-3 py-2.5 text-right"><span className="font-semibold tabular-nums text-red-600">{r.rank}</span></td>
+                      <td className="px-4 py-2.5 text-right"><span className="font-semibold tabular-nums text-amber-600">{r.budget}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="px-5 py-2.5 text-[10px] text-gray-400 leading-relaxed border-t border-gray-50">Kırmızı = sıralama kaybı (kalite/teklif sorunu), turuncu = bütçe kaybı (bütçe artışıyla açılır).</p>
           </div>
         </section>
 
@@ -254,7 +324,8 @@ export default function PaidMarketingDashboard() {
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Temmuz</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Ağustos</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-700 uppercase tracking-wider">Eylül</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-blue-700 uppercase tracking-wider">Ekim</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Ekim</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-blue-700 uppercase tracking-wider">Kasım</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -276,48 +347,52 @@ export default function PaidMarketingDashboard() {
                         <span className={`font-semibold ${row.ekim === '—' ? 'text-gray-300' : 'text-gray-900'}`}>{row.ekim}</span>
                         {row.ekimRaw > 0 && row.eylulRaw > 0 && <ChangeBadge curr={row.ekimRaw} prev={row.eylulRaw} lowerBetter={row.lowerBetter} />}
                       </td>
+                      <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
+                        <span className={`font-semibold ${row.kasim === '—' ? 'text-gray-300' : 'text-gray-900'}`}>{row.kasim}</span>
+                        {row.kasimRaw > 0 && row.ekimRaw > 0 && <ChangeBadge curr={row.kasimRaw} prev={row.ekimRaw} lowerBetter={row.lowerBetter} />}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <InsightNote text="Ekim ayında Meta Ads harcaması %5 artarken toplam app install 1.884’ten 2.297’ye yükselerek Eylül’e göre yaklaşık %22 büyüdü. En belirgin efficiency kazanımı Android tarafında gerçekleşti; ortalama CPI ₺30,39’dan ₺17,81’e gerileyerek %41 iyileşti." />
+          <InsightNote text="Kasım’da Meta harcaması %2 artarken toplam app install 2.297’den 2.067’ye geriledi (%10 düşüş). Karma CPI ₺16,13’ten ₺18,41’e yükseldi. Instagram Traffic tarafı ise güçlendi: profil ziyareti 2.838’den 5.078’e çıktı, ziyaret başı maliyet ₺2,16’dan ₺1,19’a düştü." />
 
           {/* Önemli Sinyaller */}
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3.5">
-              <p className="text-xs font-bold text-emerald-700 mb-1">Install hacmi %22 arttı</p>
-              <p className="text-xs text-emerald-600 leading-relaxed">Ekim ayında Meta Ads kaynaklı app install hacmi 1.884’ten 2.297’ye yükselerek Eylül’e göre yaklaşık %22 büyüdü.</p>
-            </div>
-            <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3.5">
-              <p className="text-xs font-bold text-blue-700 mb-1">Android efficiency güçlendi</p>
-              <p className="text-xs text-blue-600 leading-relaxed">Android ortalama CPI ₺30,39’dan ₺17,81’e gerileyerek %41 iyileşti.</p>
+            <div className="bg-rose-50 border border-rose-100 rounded-xl px-4 py-3.5">
+              <p className="text-xs font-bold text-rose-700 mb-1">Install hacmi %10 düştü</p>
+              <p className="text-xs text-rose-600 leading-relaxed">Meta kaynaklı app install 2.297’den 2.067’ye geriledi; aynı bütçeyle daha az install alındı.</p>
             </div>
             <div className="bg-rose-50 border border-rose-100 rounded-xl px-4 py-3.5">
-              <p className="text-xs font-bold text-rose-700 mb-1">iOS CPI takipte</p>
-              <p className="text-xs text-rose-600 leading-relaxed">iOS ortalama CPI %11 yükselerek ₺14,74’e çıktı; acquisition halen güçlü seviyede.</p>
+              <p className="text-xs font-bold text-rose-700 mb-1">Android CPI %15 arttı</p>
+              <p className="text-xs text-rose-600 leading-relaxed">Android ortalama CPI ₺17,81’den ₺20,46’ya yükseldi; en büyük artış Nöbetçi Eczane V2 kreatifinde (₺15,30 → ₺19,97).</p>
+            </div>
+            <div className="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3.5">
+              <p className="text-xs font-bold text-emerald-700 mb-1">Instagram Traffic verimliliği arttı</p>
+              <p className="text-xs text-emerald-600 leading-relaxed">Profil ziyareti %79 arttı, ziyaret başı maliyet ₺1,19’a indi; CTR %5,54’ten %6,75’e yükseldi.</p>
             </div>
           </div>
 
-          {/* Ağustos → Eylül Karşılaştırma Notu */}
+          {/* Kasım Instagram Traffic Notu */}
           <div className="mt-3 flex gap-2 items-start">
             <div className="w-1 rounded-full bg-blue-200 self-stretch mt-0.5 shrink-0" style={{ minHeight: 16 }} />
             <div>
-              <p className="text-xs text-gray-500 leading-relaxed">Eylül Featured Install Campaigns: iOS Hangidiyet 1.198 ve Android Hangidiyet 490 olmak üzere toplam 1.688 install; Eylül Meta toplamının 1.884 install değeri içinde yaklaşık %89,6 katkı. Diğer kampanyalar 196 install ile yaklaşık %10,4 katkı sağladı.</p>
+              <p className="text-xs text-gray-500 leading-relaxed">Instagram Traffic kampanyaları Kasım’da profil ziyaretini 2.838’den 5.078’e çıkararak ziyaret başı maliyeti ₺2,16’dan ₺1,19’a indirdi; aynı dönemde CTR %5,54’ten %6,75’e yükseldi.</p>
             </div>
           </div>
 
           {/* Kısa Yönetici Özeti */}
           <div className="mt-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex gap-2.5 items-center">
             <TrendingUp size={14} className="text-slate-500 shrink-0" />
-            <p className="text-xs font-medium text-slate-700">Ekim’de Meta Ads toplam app install hacmi 1.884’ten 2.297’ye yükselerek yaklaşık %22 büyüdü. Büyümenin ana sürücüsü Android efficiency artışı oldu; Android ortalama CPI %41 iyileşerek ₺17,81’e geriledi.</p>
+            <p className="text-xs font-medium text-slate-700">Kasım’da Meta Ads harcaması ₺44.075 ile neredeyse sabit kalırken toplam install 2.067’ye geriledi; acquisition maliyeti iOS ve Android’de yükseldi. Pozitif ayrışma Instagram Traffic tarafında gerçekleşti: verimlilik belirgin iyileşti.</p>
           </div>
 
           <div className="mt-3 flex gap-2.5 items-start bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
             <AlertCircle size={14} className="text-amber-500 mt-0.5 shrink-0" />
             <p className="text-xs text-amber-700 leading-relaxed">
-              iOS ortalama CPI %11 yükselerek ₺14,74’e çıkmasına rağmen iOS acquisition halen güçlü seviyede kaldı. Impression %16 azalırken click %50 ve Instagram Traffic CTR %19 arttı; bu da Ekim’de daha yüksek engagement üretildiğini gösteriyor. Öne çıkan üç acquisition kampanyası Ekim’de toplam 1.977 install üreterek Meta Ads kaynaklı toplam 2.297 install’ın %86,1’ini oluşturdu. Kalan 320 install diğer kampanyalardan geldi.
+              Uzun süredir çalışan iOS Hangidiyet kreatifinde CTR %0,49’dan %0,42’ye düştü ve frekans 2,2’ye çıktı; Ekim’in en iyi Android kreatifi Nöbetçi Eczane V2’de CPI %30 arttı (₺15,30 → ₺19,97). Her iki kreatif için de yeni varyasyonlar test edilmeli.
             </p>
           </div>
         </section>
@@ -325,7 +400,7 @@ export default function PaidMarketingDashboard() {
 
       {/* Section 4 — Google Highlights */}
       <section>
-        <SectionHeader title="Google Ads" subtitle="Öne Çıkan Kampanyalar · Ekim 2026" />
+        <SectionHeader title="Google Ads" subtitle="Öne Çıkan Kampanyalar · Kasım 2026" />
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
           {GOOGLE_CAMPAIGN_HIGHLIGHTS.map(c => (
             <MetaCampaignCard key={c.title} {...c} />
@@ -336,31 +411,32 @@ export default function PaidMarketingDashboard() {
       {/* Section 5 — Meta Ads Highlights */}
       <section>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-          <KPICard label="Toplam Yükleme · Ekim 2026" value="2.297" sub="Eyl 1.884 → Eki 2.297" color="emerald" change="↑ %22" />
-          <KPICard label="iOS Ort. CPI" value="₺14,74" sub="Eyl ₺13,28 → Eki ₺14,74" color="rose" change="↑ %11" lowerBetter />
-          <KPICard label="Android Ort. CPI" value="₺17,81" sub="Eyl ₺30,39 → Eki ₺17,81" color="blue" change="↓ %41" lowerBetter />
+          <KPICard label="Toplam Yükleme · Kasım 2026" value="2.067" sub="Eki 2.297 → Kas 2.067" color="emerald" change="↓ %10" />
+          <KPICard label="iOS Ort. CPI" value="₺16,73" sub="Eki ₺14,74 → Kas ₺16,73" color="rose" change="↑ %13,5" lowerBetter />
+          <KPICard label="Android Ort. CPI" value="₺20,46" sub="Eki ₺17,81 → Kas ₺20,46" color="blue" change="↑ %14,9" lowerBetter />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-          <KPICard label="Toplam Harcama" value="₺43.184" sub="Eylül 2026 → Ekim 2026" color="slate" change="↑ %5" />
-          <KPICard label="Toplam Tık" value="10.986" sub="Eylül 2026 → Ekim 2026" color="emerald" change="↑ %50" />
-          <KPICard label="Instagram Traffic CTR" value="%5,54" sub="Eylül 2026 → Ekim 2026" color="amber" change="↑ %19" />
+          <KPICard label="Toplam Harcama" value="₺44.075" sub="Ekim 2026 → Kasım 2026" color="slate" change="↑ %2,1" />
+          <KPICard label="Toplam Tık" value="13.819" sub="Ekim 2026 → Kasım 2026" color="emerald" change="↑ %25,8" />
+          <KPICard label="Instagram Traffic CTR" value="%6,75" sub="Ekim 2026 → Kasım 2026" color="amber" change="↑ %21,8" />
         </div>
-        <SectionHeader title="Meta Ads" subtitle="Öne Çıkan Kampanyalar · Ekim 2026" />
+        <SectionHeader title="Meta Ads" subtitle="Öne Çıkan Kampanyalar · Kasım 2026" />
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {META_CAMPAIGN_HIGHLIGHTS.map(c => (
             <MetaCampaignCard key={c.title} {...c} />
           ))}
         </div>
-        <div className="mt-4 flex gap-2 items-start bg-blue-50 border border-blue-100 rounded-xl px-4 py-3.5">
-          <TrendingUp size={14} className="text-blue-500 mt-0.5 shrink-0" />
-          <p className="text-xs text-blue-700 leading-relaxed">
-            Öne çıkan üç acquisition kampanyası Ekim’de toplam 1.977 install üreterek Meta Ads kaynaklı toplam 2.297 install’ın %86,1’ini oluşturdu. Kalan 320 install diğer kampanyalardan geldi.
-          </p>
+        <div className="mt-4 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5">
+          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Bu Ay Test Edilip Durdurulanlar</p>
+          <ul className="flex flex-col gap-1.5">
+            <li className="text-xs text-gray-600 leading-relaxed flex gap-2 items-start"><span className="w-1 h-1 rounded-full bg-gray-400 mt-1.5 shrink-0" />İdrar yolu app install testi (iOS + Android, 16.11): ₺2.026 harcama, 33 install, ₺61 CPI → durduruldu; aynı mesaj Instagram Traffic’te çok daha verimli.</li>
+            <li className="text-xs text-gray-600 leading-relaxed flex gap-2 items-start"><span className="w-1 h-1 rounded-full bg-gray-400 mt-1.5 shrink-0" />Anında Doktor iOS v1: ₺613, 24 install, ₺25,56 CPI → durduruldu. Android v1 ₺20,99 CPI ile devam ediyor.</li>
+          </ul>
         </div>
         <div className="mt-3 flex gap-3 items-start bg-rose-50 border border-rose-200 rounded-xl px-4 py-3.5">
           <AlertCircle size={14} className="text-rose-500 mt-0.5 shrink-0" />
           <p className="text-xs text-rose-700 leading-relaxed">
-            Yeni Nöbetçi Eczane kreatifleri hem iOS hem Android’de güçlü acquisition performansı gösterirken uzun süredir çalışan iOS Hangidiyet kreatifinde CPI artışı creative fatigue sinyali oluşturdu.
+            Android Nöbetçi Eczane V2 kreatifi Kasım’da CPI’ı %30 artırdı (₺15,30 → ₺19,97) ve CTR %1,59’dan %1,34’e indi; iOS versiyonu da benzer seyirde (₺13,43 → ₺15,29). V3 varyasyonları test edilmeli.
           </p>
         </div>
 
@@ -370,7 +446,7 @@ export default function PaidMarketingDashboard() {
 
       {/* Section 6 — Next Actions */}
       <section>
-        <SectionHeader title="Sonraki Aksiyonlar" subtitle="Ekim 2026" />
+        <SectionHeader title="Sonraki Aksiyonlar" subtitle="Kasım 2026" />
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
           <ol className="flex flex-col gap-2.5">
             {[
