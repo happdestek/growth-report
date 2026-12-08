@@ -2,40 +2,36 @@
 
 ## Product intent & audience
 
-- Broader marketing analytics dashboard for internal product/management stakeholders: App Growth & ASO + Social Media Performance, plus out-of-scope areas (Paid Marketing, CRM, SEO, GEO & AI Visibility, X/Twitter data placeholders).
-- Social Media Performance covers Instagram (Meta/IG/Facebook), TikTok, YouTube, LinkedIn; X shown as "veri sağlanmadı" when no data.
-- Social media data comes from user-supplied monthly report pastes; only provided rows may be used — never invent or extrapolate metrics (e.g. LinkedIn top-post metrics not extrapolated to account level).
-- Turkish UI labels and executive-ready insights throughout.
+- Turkish executive-facing marketing analytics dashboard (Growth Report) for internal product/management stakeholders.
+- Tabs include Paid Marketing (Google Ads + Meta Ads) alongside App Growth & ASO and Social Media Performance; out-of-scope areas (CRM, SEO, GEO & AI Visibility, X/Twitter placeholders) must not be touched.
+- Paid Marketing updates come as user-supplied monthly data pastes; months are updated in place, history preserved.
+- Google Ads values may arrive late (retrospective corrections, e.g. Ekim 2026 revised: cost ₺28.993,23, 24.096 clicks, 333.313 impressions, CTR %7,23, CPC ₺1,20; total Ads spend Ekim ₺72.176,78).
 
 ## Brand personality & voice
 
-- Professional, data-driven; concise management insights with positive-signal highlighting and clearly flagged weak channels (TikTok/LinkedIn in Kasım).
-- Pattern: per-platform insight + separate "recommendation/test" line (e.g. hook/ilk 3 saniye testing for TikTok, CTR/thumbnail optimization for YouTube).
-- Cross-channel summary (dark section) + max 4 "Key Takeaways" bullets + next-actions block are fixed section types — update in place, never expand counts beyond specified caps.
+- Professional, data-driven, management-ready Turkish; concise insight paragraphs with clearly flagged positives (green) and declines (red).
+- Pattern: top summary paragraph explaining drivers + KPI deltas + per-channel notes + campaign-level commentary with actionable recommendations.
+- Note that CPC drops are shown green even when arrow is up-positive semantics inverted (favorable change = green, not direction).
 
 ## Visual design & UX direction
 
-- Vite + React + Tailwind + Lucide React icons; no extra UI packages.
-- Social Media Performance uses month tabs (default = latest, e.g. "Kasım 2026"); history preserved verbatim.
-- Monthly view structure: Follower Özeti → ~5 KPI cards → per-platform blocks (traffic/format breakdowns, audience demographics, top-content tables) → dark Management Summary → Key Takeaways (≤4) → Next Actions (bulleted) → methodology note on differing reporting windows.
-- Color semantics: green = improvement, red = decline; Turkish number formatting (dot thousands, comma decimals, one-decimal %).
-- Components: FunnelChart, ProductPageFunnelDashboard, SourceBreakdown, AppGrowthDashboard, TrendChart, data hooks (`useGrowthData.ts`); TrendChart has fixed month annotation requiring manual update when latest month changes.
-- TikTok active-hours block lives inside existing TikTok component — never a separate component.
+- Vite + React + Tailwind + Lucide React icons; no extra UI packages; keep existing card/tab layout, colors, and structure verbatim on updates.
+- Paid Marketing monthly tables (Google Ads, Meta Ads) get a new rightmost, blue-highlighted "Kasım" column per month; MoM change badges auto-computed; historical months retained.
+- Color semantics: green = improvement, red = decline, orange = budget-loss (used in Google Ads Görünürlük table cells: red = rank loss, orange = budget loss).
+- Fixed Paid section types (update in place, don't expand beyond spec): top KPI row, monthly tables, gray "Ölçüm Notları" info box (small, gray, directly under Google Ads table), "Google Ads Görünürlük" mini table, Meta signal boxes (3: red/red/green), Meta KPI row, 4 featured campaign cards (badge + status + metrics), one-line "Bu Ay Test Edilip Durdurulanlar" list under Meta cards.
+- Turkish number formatting: dot thousands, comma decimals, % symbol after number (e.g. ₺84.889,67, %17,6); delta labels like "Eki 2.297 → Kas 2.067".
 
 ## Decisions, constraints & rationale
 
-- Scope guard: only touch Social Media Performance when updating it; never modify App Growth & ASO, Paid Marketing, CRM, SEO, GEO, or other pages; update existing sections in place — no duplicate cards/tabs/components.
-- Preserve September/October history when adding a month; add month via tab pattern.
-- Platform reporting windows differ and must stay explicit: Kasım 2026 — Instagram 1–30/11, YouTube Kasım, LinkedIn 01/11–01/12, TikTok 05/11–02/12.
-- Kasım 2026 socials snapshot: follower totals IG 22.754 (21.056 → +%8,1), YouTube 33.157 (−37), LinkedIn 1.735, TikTok 1.900 (net −4). Meta views 780.853 (IG 759.313 / FB 21.540), reach 377,6K, net +1.863. YouTube 77.354 views (−38,4%), watch 306,5h, Shorts 90,6% of views, Ads traffic −42,6%, CTR 4,62%. TikTok views 19,1K (−82,9%), likes 126. LinkedIn 1.818 views (−78,3%), new followers 8.
-- Instagram "net followers" (Insights, +1.863) vs month-end follower delta (+1.698) are kept as separate signals, not equalized; noted in methodology note.
-- App Growth funnel data retained: Nov 2026 default (PPV 18.185 / DL 5.080 / SU 879); MoM volume-growth badges ≠ conversion rates; ASO snapshots weekly from App Radar, update latest snapshot only (01/12→07/12/2026), never delete history.
-- Never touch non-requested platform sections within a Social Media update either.
+- Scope guard: only touch the requested tab; never modify other tabs or non-requested platform sections; no duplicate cards/tabs/components.
+- Preserve all historical months (Şubat–Ekim 2026) in tables; new data added as a column/tab, never overwriting past months.
+- Measurement changes must not be compared across periods: Google Ads conversions Ekim 378 vs Kasım 4.375 (Yol Tarifi/Local actions added 16 Ekim) — show "ölçüm değişti" label instead of % change; Check-Up conversions undefined in Google Ads.
+- Kasım 2026 Paid snapshot: total Ads spend ₺84.889,67 (↑%17,6); Google ₺40.814,62 (↑%40,8), 36.833 clicks (↑%52,9), 269.333 impressions (↓%19,2), CTR %13,68, CPC ₺1,11; Meta ₺44.075,05 (↑%2,1), 2.067 installs (↓%10), iOS CPI ₺16,73 (↑%13,5), Android CPI ₺20,46 (↑%14,9), blended CPI ₺18,41, 13.819 clicks, 912.625 impressions, IG Traffic CTR %6,75. Prior iOS CPI gap (Ekim "—") filled as ₺14,74.
+- Key campaign signals: Ankara Nöbetçi Eczane most efficient (₺0,31 CPC, %32,5 CTR); Check-Up ₺12.165 spend, 0 conversions (rank loss %80,6); Anında Doktor first full month (₺11.958, 175 conv, ₺68,33/conv, IS %32); iOS App Install paused (policy limit); creative fatigue on Nöbetçi Eczane V2 (CPI ₺15,30→₺19,97) and Hangi Diyet iOS (CTR %0,49→%0,42, freq 2,2).
+- Stopped tests log: idrar yolu app install (₺61 CPI, stopped; traffic variant more efficient), Anında Doktor iOS v1 (₺25,56 CPI).
 
 ## Open questions & assumptions
 
-- PPV values hardcoded in hook while downloads/sign-ups come from DB — may need consolidation.
-- ASO and social data are manually pasted (no DB ingestion); recurring pattern: insert data + update hook + update components in place.
-- X/Twitter has no data feed yet; shown as placeholder.
-- Unclear whether funnel component is reusable beyond App Growth & ASO.
-- "doktor randevusu al" −79 move flagged for re-check in next weekly snapshot (may be noise).
+- Meta installs (2.067) vs Meta KPI/harcama figures coexist with Social Media tab's Meta stats — cross-tab consistency unverified.
+- Check-Up visibility goal: ranking/Ad Rank improvement flagged as priority; whether budget increase will follow is undecided.
+- "Ölçüm değişti" pattern may recur when other conversion definitions change; reuse for any measurement discontinuity.
