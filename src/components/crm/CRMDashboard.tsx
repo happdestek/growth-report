@@ -168,7 +168,7 @@ export default function CRMDashboard() {
   const [segmentFilter, setSegmentFilter] = useState('Tümü');
   const [periodFilter, setPeriodFilter]   = useState('Mart');
   const [sortKey, setSortKey]             = useState<SortKey>('redirectRate');
-  const [emailMonthFilter, setEmailMonthFilter] = useState('Ekim');
+  const [emailMonthFilter, setEmailMonthFilter] = useState('Aralık');
   const [smsExpanded, setSmsExpanded]     = useState(false);
   const [mpMonth, setMpMonth]             = useState<'temmuz' | 'agustos'>('agustos');
   const [livMonth, setLivMonth]           = useState<'temmuz' | 'agustos'>('agustos');
@@ -277,7 +277,8 @@ export default function CRMDashboard() {
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {[
-                    { ay: 'Kasım 2026', kampanya: 5, gonderim: '29.883', opens: '2.846', clicks: '19', openRate: '%9,52', avgCtr: '%0,06', note: '1–22 Kasım 2026 · MTD' },
+                    { ay: 'Aralık 2026', kampanya: 1, gonderim: '6.595', opens: '694', clicks: '6', openRate: '%10,5', avgCtr: '%0,1', note: '1–6 Aralık 2026 · MTD' },
+                    { ay: 'Kasım 2026', kampanya: 7, gonderim: '43.147', opens: '4.749', clicks: '39', openRate: '%11,01', avgCtr: '%0,09', note: 'FINAL' },
                     { ay: 'Ekim 2026', kampanya: 8, gonderim: '46.549', opens: '5.175', clicks: '49', openRate: '%11,12', avgCtr: '%0,11', note: 'FINAL' },
                     { ay: 'Eylül 2026', kampanya: 3, gonderim: '16.045', opens: '1.725', clicks: '20', openRate: '%10,75', avgCtr: '%0,12', note: 'FINAL' },
                     { ay: 'Ağustos 2026', kampanya: 8,  gonderim: '40.785', openRate: '%10,7', avgCtr: '%0,1',  note: null },
@@ -327,10 +328,10 @@ export default function CRMDashboard() {
             <ul className="flex flex-col gap-2.5">
               {[
                 'Ekim’de kampanya hacmi artarken open rate de %10,75’ten %11,12’ye yükseldi. Eylül → Ekim: 3 → 8 kampanya, 16.045 → 46.549 teslimat, 1.725 → 5.175 açılma ve 20 → 49 click; open rate +0,37 puan, click rate yaklaşık stabil.',
-                '22 Kasım itibarıyla 5 mailing kampanyasında 29,9K teslimat ve 2,8K açılma elde edildi. Weighted open rate %9,52 ile Ekim finalindeki %11,12 seviyesinin altında.',
-                'Kasım’da en yüksek open rate ve click hacmi Diyabet içeriğinde görüldü: %10,8 open rate, 647 açılma ve 6 click. Öğretmenler Günü içeriği %10,1 open rate ve 669 açılma ile ikinci sırada kaldı.',
-                'Kasım MTD içerik sinyali: sağlık farkındalığı ve özel gün / kampanya içerikleri, bilgilendirici mevsimsel içeriklerden daha güçlü open rate üretti. Kış hastalıkları temalı 8 Kasım mailingi %7,7 ile ayın en düşük open rate değerini aldı; bu kalıcı bir nedensellik kuralı değildir.',
-                'Kasım ayının ikinci yarısında mailing delivery hacmi 6,6K seviyesine yükseldi; bu delivery reach increased sinyalidir, liste büyümesi olarak yorumlanmamalıdır.',
+                'Kasım ayında 7 mailing kampanyasında toplam 43.147 teslimat ve 4.749 açılma elde edildi. Aylık weighted open rate %11,01 seviyesinde gerçekleşti; toplam 39 click üretildi.',
+                'Kasım içerik sinyali: en güçlü mailing performansı HIV farkındalık içeriğinden geldi. İçerik %13,1 open rate, 868 open ve 13 click ile ayın hem açılma hem tıklama lideri oldu. Antibiyotik farkındalık içeriği %11,4 open rate ile ikinci güçlü performansı oluşturdu.',
+                '8 Kasım’da gönderilen kış sağlığı içeriği %7,9 open rate ile ayın en düşük açılma performansını üretti. Bu kalıcı bir nedensellik kuralı değildir.',
+                'Aralık ayının ilk mailingi 6.595 kişiye ulaştı ve %10,5 open rate ile 694 açılma elde etti. Aralık henüz tek mailing içerdiği için aylık performans değerlendirmesi yapmak için erken.'
               ].map((text, i) => (
                 <li key={i} className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
                   <CheckCircle size={11} className="text-amber-500 shrink-0 mt-0.5" />
@@ -340,13 +341,13 @@ export default function CRMDashboard() {
             </ul>
             <div className="bg-amber-50 rounded-xl px-3 py-2.5 border border-amber-100 mt-auto">
               <p className="text-[11px] text-amber-800 leading-relaxed">
-                CRM email tarafında Ekim 2026, %11,12 weighted open rate ile son dönemin güçlü aylarından biri olarak kapandı. Kasım’da 22 Kasım itibarıyla 29.883 delivery ve 2.846 open elde edildi; open rate %9,52 seviyesinde. Kasım henüz tamamlanmadığı için toplam hacim Ekim ile doğrudan karşılaştırılmamalı.
+                Kasım CRM mailing performansı %11,01 weighted open rate ile tamamlandı. Sağlık farkındalığı odaklı HIV içeriği %13,1 open rate ve 13 click ile ayın en güçlü mailingi oldu. Aralık’ın ilk mailingi %10,5 open rate ile başladı; ay henüz tamamlanmadığı için trend değerlendirmesi için sonraki gönderimler beklenmeli.
               </p>
             </div>
             <div className="bg-blue-50 rounded-xl px-3 py-2 border border-blue-100">
               <p className="text-[10px] text-blue-700 leading-relaxed flex items-start gap-1.5">
                 <Info size={11} className="shrink-0 mt-0.5" />
-                Kasım verisi 1–22 Kasım 2026 MTD dönemidir; Ekim ve Eylül ise tamamlanmış aylardır.
+                Kasım verisi FINAL’dir (1–30 Kasım 2026). Aralık verisi 1–6 Aralık 2026 MTD dönemidir; tek kampanya içerdiği için tamamlanmış aylarla doğrudan karşılaştırılmamalıdır.
               </p>
             </div>
           </div>
@@ -362,7 +363,7 @@ export default function CRMDashboard() {
           {/* Month filter */}
           <div className="px-5 py-3 border-b border-gray-100 flex items-center gap-2 flex-wrap">
             <span className="text-[10px] font-semibold text-gray-400 mr-1">Ay:</span>
-            {['Tüm Aylar', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım'].map(m => (
+            {['Tüm Aylar', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'].map(m => (
               <button
                 key={m}
                 onClick={() => setEmailMonthFilter(m)}
@@ -372,7 +373,7 @@ export default function CRMDashboard() {
                     : 'bg-gray-50 text-gray-500 hover:bg-gray-100 border border-gray-200'
                 }`}
               >
-                {m === 'Kasım' ? 'Kasım MTD' : m}
+                {m === 'Aralık' ? 'Aralık MTD' : m}
               </button>
             ))}
           </div>
@@ -391,11 +392,14 @@ export default function CRMDashboard() {
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {([
-                  { name: 'Her soğuk algınlığında antibiyotik gerekir mi? 💊', period: 'Kasım 2026', ay: 'Kasım', date: '22 Kas 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6637, opens: 590, openRate: 8.9, clicks: 2, ctr: 0.0, outlier: false },
-                  { name: 'Öğretmenler Günü’ne özel Check-Up’ta %25 ayrıcalık 💙', period: 'Kasım 2026', ay: 'Kasım', date: '20 Kas 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6635, opens: 669, openRate: 10.1, clicks: 4, ctr: 0.1, outlier: false },
-                  { name: 'Diyabetin belirtilerini biliyor musun? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '14 Kas 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6013, opens: 647, openRate: 10.8, clicks: 6, ctr: 0.1, outlier: false },
-                  { name: 'Bu kış daha az hasta olmak için nelere dikkat edebilirsin? ❄️', period: 'Kasım 2026', ay: 'Kasım', date: '08 Kas 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 4928, opens: 377, openRate: 7.7, clicks: 2, ctr: 0.0, outlier: false },
-                  { name: 'Ekim’de Happ Health’te neler oldu? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '06 Kas 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 5670, opens: 563, openRate: 9.9, clicks: 5, ctr: 0.1, outlier: false },
+                  { name: 'Kasım’da Happ Health’te neler oldu? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '30 Kas 2026 · 17:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6625, opens: 737, openRate: 11.1, clicks: 7, ctr: 0.1, outlier: false },
+                  { name: 'HIV hakkında doğru bilinen yanlışlar', period: 'Kasım 2026', ay: 'Kasım', date: '29 Kas 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6639, opens: 868, openRate: 13.1, clicks: 13, ctr: 0.2, outlier: false },
+                  { name: 'Her soğuk algınlığında antibiyotik gerekir mi? 💊', period: 'Kasım 2026', ay: 'Kasım', date: '22 Kas 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6637, opens: 756, openRate: 11.4, clicks: 2, ctr: 0.0, outlier: false },
+                  { name: 'Öğretmenler Günü’ne özel Check-Up’ta %25 ayrıcalık 💙', period: 'Kasım 2026', ay: 'Kasım', date: '20 Kas 2026 · 17:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6635, opens: 752, openRate: 11.3, clicks: 4, ctr: 0.1, outlier: false },
+                  { name: 'Diyabetin belirtilerini biliyor musun? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '14 Kas 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6013, opens: 670, openRate: 11.1, clicks: 6, ctr: 0.1, outlier: false },
+                  { name: 'Bu kış daha az hasta olmak için nelere dikkat edebilirsin? ❄️', period: 'Kasım 2026', ay: 'Kasım', date: '08 Kas 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 4928, opens: 388, openRate: 7.9, clicks: 2, ctr: 0.0, outlier: false },
+                  { name: 'Ekim’de Happ Health’te neler oldu? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '06 Kas 2026 · 18:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 5670, opens: 578, openRate: 10.2, clicks: 5, ctr: 0.1, outlier: false },
+                  { name: 'Soğuk hava tansiyonu ve kalbi nasıl etkiliyor?', period: 'Aralık 2026', ay: 'Aralık', date: '06 Ara 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6595, opens: 694, openRate: 10.5, clicks: 6, ctr: 0.1, outlier: false },
                   { name: 'Daha uzun yaşamak mı, daha uzun süre sağlıklı kalmak mı?', period: 'Ekim 2026', ay: 'Ekim', date: '25 Eki 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6072, opens: 678, openRate: 11.2, clicks: 3, ctr: 0.0, outlier: false },
                   { name: 'Anında Doktor Artık 550 TL 💙', period: 'Ekim 2026', ay: 'Ekim', date: '23 Eki 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6060, opens: 662, openRate: 10.9, clicks: 6, ctr: 0.1, outlier: false },
                   { name: 'Soğuk algınlığında evde ne iyi gelir? 🤧', period: 'Ekim 2026', ay: 'Ekim', date: '18 Eki 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 5705, opens: 615, openRate: 10.8, clicks: 5, ctr: 0.1, outlier: false },
@@ -449,6 +453,7 @@ export default function CRMDashboard() {
                   .filter(row => emailMonthFilter === 'Tüm Aylar' || row.ay === emailMonthFilter)
                   .map((row, i) => {
                   const periodColorMap: Record<string, string> = {
+                    'Aralık 2026': 'bg-teal-50 text-teal-700',
                     'Ekim 2026': 'bg-slate-100 text-slate-700',
                     'Kasım 2026': 'bg-amber-50 text-amber-700',
                     'Eylül 2026':  'bg-blue-50 text-blue-700',
@@ -496,11 +501,11 @@ export default function CRMDashboard() {
           </div>
           <div className="border-t border-rose-100 bg-rose-50 px-5 py-4 flex flex-col gap-2">
             <p className="text-[11px] text-rose-800 leading-relaxed">
-              Kasım MTD içerik sinyali: Diyabet içeriği %10,8 open rate ve 647 açılma ile en güçlü performansı gösterdi. Öğretmenler Günü içeriği %10,1 ile ikinci sırada; kış hastalıkları temalı 8 Kasım mailingi %7,7 ile ayın en zayıf açılma performansını üretti. Bu, kalıcı bir nedensellik kuralı olarak yorumlanmamalıdır.
+              Kasım içerik sinyali: HIV farkındalık içeriği %13,1 open rate, 868 open ve 13 click ile ayın hem açılma hem tıklama lideri oldu. Antibiyotik farkındalık içeriği %11,4 open rate ile ikinci güçlü performansı oluşturdu; 8 Kasım kış sağlığı içeriği %7,9 ile ayın en düşük açılma performansını üretti. Bu, kalıcı bir nedensellik kuralı olarak yorumlanmamalıdır.
             </p>
             <p className="text-[10px] text-rose-600 leading-relaxed flex items-start gap-1.5">
               <Info size={11} className="shrink-0 mt-0.5" />
-              Kasım verisi 1–22 Kasım 2026 MTD dönemidir; toplam hacim Ekim finaliyle doğrudan karşılaştırılmamalıdır. Kasım ayının ikinci yarısında mailing delivery hacmi 6,6K seviyesine yükseldi; bu yalnızca delivery reach increased sinyalidir.
+              Kasım verisi FINAL’dir (1–30 Kasım 2026). Aralık verisi 1–6 Aralık 2026 MTD dönemidir; Aralık henüz tek mailing içerdiği için aylık performans değerlendirmesi yapmak için erken olduğundan tamamlanmış aylarla doğrudan karşılaştırılmamalıdır.
             </p>
           </div>
         </div>
