@@ -181,10 +181,10 @@ const APP_STORE_WATCHLIST: KeywordRankRow[] = [
   { keyword: 'happ',              volume: 39, prev: 19,  current: 23,  change: -4   },
 ];
 
-// Google Play keyword snapshot: 01/12/2026 → 07/12/2026
+// Google Play keyword snapshot: 14/12/2026 → 20/12/2026
 const PLAY_STORE_KPIS: ASOKpiCard[] = [
   { label: 'Top 1 Rankings',      value: 1    },
-  { label: 'Top 10 Rankings',     value: 3    },
+  { label: 'Top 10 Rankings',     value: 2    },
   { label: 'Top 30 Rankings',     value: 3    },
   { label: 'Top 100 Rankings',    value: 5    },
   { label: 'Ortalama Puan',       value: '4.80' },
@@ -192,34 +192,36 @@ const PLAY_STORE_KPIS: ASOKpiCard[] = [
 ];
 
 const PLAY_STORE_TOP: KeywordRankRow[] = [
-  { keyword: 'evde doktor', volume: 9,  prev: 1, current: 1, change: 0 },
-  { keyword: 'happ',        volume: 39, prev: 3, current: 3, change: 0 },
-  { keyword: 'evde sağlık', volume: 5,  prev: 8, current: 8, change: 0 },
+  { keyword: 'evde doktor',     volume: 9,  prev: 1,   current: 1,  change: 0   },
+  { keyword: 'online muayene',  volume: 9,  prev: 129, current: 2,  change: 127 },
+  { keyword: 'happ',            volume: 39, prev: 4,   current: 6,  change: -2  },
+  { keyword: 'evde sağlık',     volume: 5,  prev: 6,   current: 14, change: -8  },
+  { keyword: 'online sağlık',   volume: 9,  prev: -1,  current: 25, change: 0   },
 ];
 
 const PLAY_STORE_RISING: KeywordRankRow[] = [
-  { keyword: 'online doktor',   volume: 5,  prev: 160, current: 140, change: 20 },
-  { keyword: 'randevu',         volume: 24, prev: 185, current: 181, change: 4  },
-  { keyword: 'dijital sağlık',  volume: 9,  prev: 92,  current: 89,  change: 3  },
-  { keyword: 'nöbetçi eczane',  volume: 5,  prev: 95,  current: 92,  change: 3  },
+  { keyword: 'online muayene',             volume: 9,  prev: 129, current: 2,   change: 127 },
+  { keyword: 'görüntülü doktor görüşmesi', volume: 8,  prev: 144, current: 110, change: 34  },
+  { keyword: 'doktor randevusu al',        volume: 8,  prev: 186, current: 166, change: 20  },
+  { keyword: 'randevu',                    volume: 24, prev: 195, current: 185, change: 10  },
 ];
 
 const PLAY_STORE_NEW: KeywordRankRow[] = [
-  { keyword: 'görüntülü doktor görüşmesi', volume: 8, prev: -1, current: 111, change: 0  },
-  { keyword: 'doktor randevusu',           volume: 5, prev: -1, current: 188, change: 0  },
+  { keyword: 'online sağlık', volume: 9, prev: -1, current: 25, change: 0 },
 ];
 
 const PLAY_STORE_STABLE: KeywordRankRow[] = [
-  { keyword: 'evde doktor', volume: 9,  prev: 1,   current: 1,   change: 0 },
-  { keyword: 'happ',        volume: 39, prev: 3,   current: 3,   change: 0 },
-  { keyword: 'evde sağlık', volume: 5,  prev: 8,   current: 8,   change: 0 },
+  { keyword: 'evde doktor', volume: 9, prev: 1, current: 1, change: 0 },
 ];
 
 const PLAY_STORE_WATCHLIST: KeywordRankRow[] = [
-  { keyword: 'doktor randevusu al', volume: 8,  prev: 75,  current: 154, change: -79 },
-  { keyword: 'online muayene',      volume: 9,  prev: 104, current: 109, change: -5  },
-  { keyword: 'online diyetisyen',   volume: 5,  prev: 192, current: 197, change: -5  },
-  { keyword: 'hastane',             volume: 22, prev: 122, current: 124, change: -2  },
+  { keyword: 'dijital sağlık',    volume: 9,  prev: 31,  current: 72,  change: -41 },
+  { keyword: 'hastane',           volume: 22, prev: 122, current: 133, change: -11 },
+  { keyword: 'evde sağlık',       volume: 5,  prev: 6,   current: 14,  change: -8  },
+  { keyword: 'online doktor',     volume: 5,  prev: 154, current: 161, change: -7  },
+  { keyword: 'hastane randevu',   volume: 32, prev: 163, current: 168, change: -5  },
+  { keyword: 'happ',              volume: 39, prev: 4,   current: 6,   change: -2  },
+  { keyword: 'nöbetçi eczane',    volume: 5,  prev: 85,  current: 86,  change: -1  },
 ];
 
 function StoreSection({
@@ -363,19 +365,19 @@ export default function ASOSection() {
       <StoreSection
         store="playstore"
         kpis={PLAY_STORE_KPIS}
-        note="7 Aralık itibarıyla Google Play ASO tarafında core visibility güçlü ve stabil kalmaya devam ediyor. 'evde doktor' #1, 'happ' #3 ve 'evde sağlık' #8 pozisyonlarını korudu. Haftanın en güçlü pozitif hareketi 'online doktor' keyword’ünde gerçekleşti; 20 sıra yükselerek #140’a ulaştı. 'görüntülü doktor görüşmesi' #111 ve 'doktor randevusu' #188 ile yeniden sıralamaya girdi. En önemli negatif hareket 'doktor randevusu al' keyword’ünde görüldü; #75’ten #154’e gerileyerek 79 sıra kaybetti. Google Play tarafında ana marka ve Evde Sağlık keyword’leri güçlü konumunu koruyor. Core keyword görünürlüğünde bu hafta önemli bir bozulma bulunmuyor. Doktor/randevu kümesinde ise performans ayrışıyor: 'online doktor' yükselirken iki yeni keyword sıralamaya girdi; buna karşılık 'doktor randevusu al' ciddi görünürlük kaybetti. 'doktor randevusu al' keyword’ündeki -79 sıra hareketi tek haftalık snapshot olduğu için bir sonraki ölçümde tekrar kontrol edilmeli."
+        note="20 Aralık itibarıyla Google Play tarafında online sağlık ve doktor keyword görünürlüğünde güçlü bir sıçrama görüldü. 'online muayene' #129’dan #2’ye yükselerek haftanın en güçlü hareketini oluşturdu. 'evde doktor' #1 konumunu korurken 'online sağlık' #25 ile sıralamaya girdi. 'görüntülü doktor görüşmesi' +34, 'doktor randevusu al' +20 ve 'randevu' +10 ile doktor/randevu kümesinde genel görünüm pozitif. Negatif tarafta en belirgin hareket 'dijital sağlık' keyword’ünde görüldü; #31’den #72’ye geriledi."
         topRows={PLAY_STORE_TOP}
-        topInsight="Google Play tarafında core keyword görünürlüğü güçlü ve stabil. 'evde doktor' #1, 'happ' #3 ve 'evde sağlık' #8 pozisyonlarını korudu."
+        topInsight="Google Play’de bu hafta online sağlık / doktor kümesi belirgin şekilde güçlendi. 'online muayene' #2’ye yükselirken 'evde doktor' #1 seviyesini korudu. Yeni sıralamaya giren 'online sağlık' keyword’ünün #25 seviyesine ulaşması kategori görünürlüğü açısından olumlu bir sinyal."
         risingRows={PLAY_STORE_RISING}
-        risingInsight="Haftanın en güçlü yükselişi 'online doktor' keyword’ünde gerçekleşti; #160’tan #140’a çıkarak 20 sıra kazandı. 'görüntülü doktor görüşmesi' ve 'doktor randevusu' keyword’leri yeniden sıralamaya girdi."
+        risingInsight="Haftanın açık ara en güçlü ASO hareketi 'online muayene' keyword’ünde gerçekleşti; 127 sıra yükselerek #2’ye ulaştı. 'görüntülü doktor görüşmesi' +34 ve 'doktor randevusu al' +20 ile doktor/randevu kümesinde ek görünürlük kazanımı oluştu."
         stableRows={PLAY_STORE_STABLE}
-        stableInsight="Stabil kalan core keyword'ler: 'evde doktor' #1, 'happ' #3 ve 'evde sağlık' #8 seviyesini korudu."
+        stableInsight="Stabil kalan core keyword: 'evde doktor' #1 pozisyonunu korudu."
         newRows={PLAY_STORE_NEW}
-        newInsight="'görüntülü doktor görüşmesi' Unranked’ten #111’e ve 'doktor randevusu' Unranked’ten #188’e yükselerek yeniden sıralamaya girdi."
+        newInsight="'online sağlık' Unranked’ten #25’e yükselerek yeniden sıralamaya girdi."
         watchlistRows={PLAY_STORE_WATCHLIST}
-        watchlistInsight="En kritik görünürlük kaybı 'doktor randevusu al' keyword’ünde görüldü; #75’ten #154’e gerileyerek 79 sıra kaybetti. 'online muayene' ve 'online diyetisyen' -5’er sıra sınırlı gerilerken 'hastane' -2 ile neredeyse stabil kaldı."
-        risingTitle="Yükselen Keyword'ler (01/12 → 07/12/2026)"
-        dateLabel="07/12/2026"
+        watchlistInsight="Risk tarafında 'dijital sağlık' -41 sıra ile ana watchlist keyword’ü. 'evde sağlık' #6’dan #14’e gerilemiş olsa da halen görünür bir pozisyonda; 'hastane' -11 ile ikinci belirgin kayıp."
+        risingTitle="Yükselen Keyword'ler (14/12 → 20/12/2026)"
+        dateLabel="20/12/2026"
       />
 
       <ASOInsightBox />
