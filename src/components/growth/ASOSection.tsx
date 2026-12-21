@@ -137,46 +137,48 @@ function RisingKeywordsTable({ title, rows, insight, isWatchlist = false, isStab
   );
 }
 
-// App Store keyword snapshot: 01/12/2026 → 07/12/2026
+// App Store keyword snapshot: 14/12/2026 → 20/12/2026
 const APP_STORE_KPIS: ASOKpiCard[] = [
   { label: 'Top 1 Rankings', value: 0 },
   { label: 'Top 10 Rankings', value: 5 },
-  { label: 'Top 30 Rankings', value: 5 },
-  { label: 'Top 100 Rankings', value: 8 },
+  { label: 'Top 30 Rankings', value: 9 },
+  { label: 'Top 100 Rankings', value: 12 },
   { label: 'Ortalama Puan', value: '4.64' },
 ];
 
 const APP_STORE_TOP: KeywordRankRow[] = [
-  { keyword: 'check up',          volume: 5,  prev: 1,  current: 2,  change: -1 },
-  { keyword: 'checkup',           volume: 5,  prev: 2,  current: 2,  change: 0  },
-  { keyword: 'evde doktor',       volume: 9,  prev: 2,  current: 2,  change: 0  },
-  { keyword: 'online muayene',    volume: 9,  prev: 4,  current: 5,  change: -1 },
-  { keyword: 'medical park',      volume: 52, prev: 6,  current: 6,  change: 0  },
-  { keyword: 'check-up',          volume: 5,  prev: 8,  current: 11, change: -3 },
+  { keyword: 'check up',     volume: 5,  prev: 2, current: 2,  change: 0  },
+  { keyword: 'checkup',      volume: 5,  prev: 2, current: 2,  change: 0  },
+  { keyword: 'evde doktor',  volume: 9,  prev: 6, current: 4,  change: 2  },
+  { keyword: 'medical park', volume: 52, prev: 7, current: 6,  change: 1  },
+  { keyword: 'uzman doktor', volume: 5,  prev: 7, current: 7,  change: 0  },
+  { keyword: 'check-up',     volume: 5,  prev: 8, current: 16, change: -8 },
 ];
 
 const APP_STORE_RISING: KeywordRankRow[] = [
-  { keyword: 'park',              volume: 30, prev: 210, current: 157, change: 53 },
-  { keyword: 'kan alma',          volume: 8,  prev: 105, current: 89,  change: 16 },
+  { keyword: 'terapi',       volume: 19, prev: 178, current: 113, change: 65 },
+  { keyword: 'park',         volume: 30, prev: 204, current: 167, change: 37 },
+  { keyword: 'evde doktor',  volume: 9,  prev: 6,   current: 4,   change: 2  },
+  { keyword: 'medical park', volume: 52, prev: 7,   current: 6,   change: 1  },
 ];
 
 const APP_STORE_NEW: KeywordRankRow[] = [
-  { keyword: 'psikolog',          volume: 26, prev: -1, current: 113, change: 0 },
+  { keyword: 'hizmetleri',   volume: 11, prev: -1, current: 248, change: 0 },
 ];
 
 const APP_STORE_WATCHLIST: KeywordRankRow[] = [
-  { keyword: 'medical',           volume: 5,  prev: 29,  current: 241, change: -212 },
-  { keyword: 'diyetisyen',        volume: 15, prev: 46,  current: 204, change: -158 },
-  { keyword: 'hemşire',           volume: 12, prev: 74,  current: 223, change: -149 },
-  { keyword: 'terapi',            volume: 19, prev: 33,  current: 138, change: -105 },
-  { keyword: 'sağlık uygulaması', volume: 5,  prev: 53,  current: 109, change: -56  },
-  { keyword: 'neyim var',         volume: 11, prev: 30,  current: 81,  change: -51  },
-  { keyword: 'nöbetçi eczane',    volume: 5,  prev: 105, current: 151, change: -46  },
-  { keyword: 'hizmet',            volume: 5,  prev: 163, current: 188, change: -25  },
-  { keyword: 'online diyetisyen', volume: 5,  prev: 16,  current: 34,  change: -18  },
-  { keyword: 'online terapi',     volume: 15, prev: 11,  current: 28,  change: -17  },
-  { keyword: 'online psikolog',   volume: 5,  prev: 17,  current: 33,  change: -16  },
-  { keyword: 'doktor',            volume: 23, prev: 108, current: 118, change: -10  },
+  { keyword: 'psikolog',          volume: 26, prev: 29,  current: 134, change: -105 },
+  { keyword: 'nöbetçi eczane',    volume: 5,  prev: 130, current: 226, change: -96  },
+  { keyword: 'hızlı diyet',       volume: 6,  prev: 178, current: 209, change: -31  },
+  { keyword: 'sağlık uygulaması', volume: 5,  prev: 118, current: 146, change: -28  },
+  { keyword: 'doktor',            volume: 23, prev: 124, current: 145, change: -21  },
+  { keyword: 'neyim var',         volume: 11, prev: 79,  current: 97,  change: -18  },
+  { keyword: 'uzman',             volume: 5,  prev: 111, current: 128, change: -17  },
+  { keyword: 'online terapi',     volume: 15, prev: 41,  current: 54,  change: -13  },
+  { keyword: 'sağlık hizmeti',    volume: 5,  prev: 16,  current: 26,  change: -10  },
+  { keyword: 'sağlık hizmetleri', volume: 5,  prev: 18,  current: 27,  change: -9   },
+  { keyword: 'check-up',          volume: 5,  prev: 8,   current: 16,  change: -8   },
+  { keyword: 'happ',              volume: 39, prev: 19,  current: 23,  change: -4   },
 ];
 
 // Google Play keyword snapshot: 01/12/2026 → 07/12/2026
@@ -345,17 +347,17 @@ export default function ASOSection() {
       <StoreSection
         store="appstore"
         kpis={APP_STORE_KPIS}
-        note="7 Aralık itibarıyla iOS ASO tarafında core keyword görünürlüğü korunurken generic ve servis bazlı sorgularda belirgin volatilite görüldü. 'check up', 'checkup' ve 'evde doktor' #2 seviyesinde kalırken 'medical park' #6 pozisyonunu korudu. Haftanın en güçlü pozitif hareketleri 'park' +53 ve 'kan alma' +16 oldu. 'psikolog' keyword’ü de yeniden sıralamaya girerek #113’e ulaştı. En sert kayıplar 'medical' -212, 'diyetisyen' -158, 'hemşire' -149 ve 'terapi' -105 keyword’lerinde gerçekleşti. App Store’da ana Happ Health hizmet keyword’leri güçlü pozisyonlarını büyük ölçüde koruyor; ancak 1–7 Aralık haftasında generic sağlık ve uzmanlık keyword’lerinde önemli görünürlük kayıpları oluştu. Özellikle diyetisyen, hemşire, terapi ve medical keyword’lerindeki sert düşüşlerin bir sonraki haftalık snapshot’ta devam edip etmediği yakından takip edilmeli. Core Check-Up görünürlüğü halen güçlü olsa da 'check-up' keyword’ünün #11’e gerilemesi Top 10 görünürlüğü açısından watchlist’e alınmalı."
+        note="20 Aralık itibarıyla App Store tarafında core hizmet keyword’leri güçlü kalmaya devam ediyor. 'check up' ve 'checkup' #2 seviyesinde stabil kalırken 'evde doktor' #4’e ve 'medical park' #6’ya yükseldi. Generic keyword tarafında volatilite devam ediyor. Haftanın en güçlü yükselişleri 'terapi' +65 ve 'park' +37 olurken en sert kayıplar 'psikolog' -105 ve 'nöbetçi eczane' -96 sorgularında görüldü. 'check-up' keyword’ünün #8’den #16’ya gerileyerek Top 10 dışına çıkması takip edilmeli."
         topRows={APP_STORE_TOP}
-        topInsight="App Store tarafında ana hizmet keyword’leri güçlü konumunu büyük ölçüde koruyor. 'check up', 'checkup' ve 'evde doktor' #2 seviyesinde; 'online muayene' #5 ve 'medical park' #6 seviyesinde. 'check-up' keyword’ü #8’den #11’e gerileyerek Top 10 dışında kaldı."
+        topInsight="App Store’da ana marka ve hizmet görünürlüğü korunuyor; özellikle Check-Up’ın ana yazımları, Evde Doktor ve Medical Park güçlü pozisyonda. Buna karşılık generic sağlık ve uzmanlık sorgularında haftalık dalgalanma yüksek; 'check-up' varyantı #8’den #16’ya gerileyerek Top 10 görünürlüğünü kaybetti."
         risingRows={APP_STORE_RISING}
-        risingInsight="Haftanın en güçlü pozitif hareketi 'park' keyword’ünde gerçekleşti; #210’dan #157’ye yükseldi. 'kan alma' 16 sıra kazanırken 'psikolog' yeniden sıralamaya girerek #113 oldu."
+        risingInsight="Haftanın en güçlü sıralama kazanımı 'terapi' keyword’ünde gerçekleşti; 65 sıra yükselerek #113’e çıktı. 'park' 37 sıra yükselirken core tarafta 'evde doktor' #4 ve 'medical park' #6 seviyesine ilerledi."
         newRows={APP_STORE_NEW}
-        newInsight="'psikolog' Unranked’ten #113’e yükselerek yeniden sıralamaya girdi."
+        newInsight="'hizmetleri' Unranked’ten #248’e yükselerek yeni sıralamaya girdi."
         watchlistRows={APP_STORE_WATCHLIST}
-        watchlistInsight="En sert kayıplar 'medical' -212, 'diyetisyen' -158, 'hemşire' -149 ve 'terapi' -105 keyword’lerinde gerçekleşti. Bu kayıpların kalıcı olup olmadığı bir sonraki takipte öncelikli izleme alanı."
-        risingTitle="Yükselen Keyword'ler (01/12 → 07/12/2026)"
-        dateLabel="07/12/2026"
+        watchlistInsight="En sert kayıplar 'psikolog' -105, 'nöbetçi eczane' -96, 'hızlı diyet' -31 ve 'sağlık uygulaması' -28 keyword’lerinde gerçekleşti. Bu kayıplar bir sonraki snapshot’ta yeniden kontrol edilmeli."
+        risingTitle="Yükselen Keyword'ler (14/12 → 20/12/2026)"
+        dateLabel="20/12/2026"
       />
 
       <StoreSection
