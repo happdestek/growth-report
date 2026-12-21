@@ -3,10 +3,10 @@ import { Lightbulb, Apple, Bot, Smartphone, TrendingUp, TrendingDown, Minus } fr
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım'];
-const MONTH_ABBR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'];
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const MONTH_ABBR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
-type FunnelRow = { ppv: number; dl: number; su: number | null };
+type FunnelRow = { ppv: number; dl: number; su: number | null; partial?: boolean };
 type PlatformKey = 'total' | 'android' | 'ios';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -24,6 +24,7 @@ const DATA: Record<PlatformKey, FunnelRow[]> = {
     { ppv: 12406, dl: 3303, su: 459  },
     { ppv: 16724, dl: 5230, su: 1002 },
     { ppv: 18185, dl: 5080, su: 879  },
+    { ppv: 14814, dl: 3924, su: 745, partial: true },
   ],
   android: [
     { ppv: 15637, dl: 1338, su: 121  },
@@ -37,6 +38,7 @@ const DATA: Record<PlatformKey, FunnelRow[]> = {
     { ppv: 7073,  dl: 1857, su: 141  },
     { ppv: 6705,  dl: 2706, su: 307  },
     { ppv: 8143,  dl: 2522, su: 259  },
+    { ppv: 7191,  dl: 2175, su: 236, partial: true },
   ],
   ios: [
     { ppv: 20461, dl: 226,  su: 226  },
@@ -50,6 +52,7 @@ const DATA: Record<PlatformKey, FunnelRow[]> = {
     { ppv: 5333,  dl: 1446, su: 318  },
     { ppv: 10019, dl: 2524, su: 695  },
     { ppv: 10042, dl: 2558, su: 620  },
+    { ppv: 7623,  dl: 1749, su: 509, partial: true },
   ],
 };
 
@@ -63,16 +66,16 @@ const HEX = '#2563EB';
 
 const INSIGHTS: Record<PlatformKey, { p1: string; p2: string }> = {
   total: {
-    p1: "Kasım ayında mobil store funnelında 18.185 Product Page View'den 5.080 download ve 879 sign-up elde edildi. Ekim'e göre Product Page View %8,8 artarken download %2,9 ve app sign-up %12,3 azaldı. Uçtan uca PPV → Sign-up dönüşümü %6,0'dan %4,8'e geriledi.",
-    p2: "Platform bazında Android'de trafik artışına rağmen conversion zayıflarken, iOS'ta hacim benchmarks seviyesinde kaldı.",
+    p1: "Aralık'ın ilk 18 gününde store → download dönüşümü Kasım'a göre 1,45 puan gerilerken download sonrası kayıt dönüşümü 1,69 puan iyileşti.",
+    p2: "Uçtan uca PPV → Sign-up dönüşümü %5,03 ile Kasım'daki %4,83 seviyesinin hafif üzerinde. Aralık verisi 1–18 günü kapsayan kısmi dönemdir; hacim değerleri Kasım final ile karşılaştırılmaz.",
   },
   android: {
-    p1: "Android'de Product Page View %21,4 artmasına rağmen download %6,8 ve sign-up %15,6 azaldı. PPV → Download dönüşümü %40,4'ten %31,0'a geriledi.",
+    p1: "Android'de 1–18 Aralık döneminde store conversion Kasım seviyesine yakın seyrediyor. PPV → Download %30,25 olurken Download → Sign-up oranı %10,85'e hafif yükseldi.",
     p2: '',
   },
   ios: {
-    p1: "iOS'ta Kasım'da Product Page View ve download hacmi Ekim seviyesinde kaldı; download %1,3 artarken sign-up %10,8 azaldı.",
-    p2: '',
+    p1: "iOS'ta PPV → Download dönüşümü %22,94'e gerilerken download sonrası kayıt dönüşümü güçlendi. Download → Sign-up oranı %24,24'ten %29,10'a yükseldi.",
+    p2: "Bu sayede uçtan uca PPV → Sign-up oranı %6,68 ile Kasım seviyesinin üzerine çıktı.",
   },
 };
 
@@ -105,16 +108,18 @@ function Funnel({
   ppv, dl, su,
   prevPpv, prevDl, prevSu,
   prevMonthAbbr,
+  partial,
 }: {
   ppv: number; dl: number; su: number | null;
   prevPpv?: number; prevDl?: number; prevSu?: number | null;
   prevMonthAbbr?: string;
+  partial?: boolean;
 }) {
   const suWidth = su !== null ? Math.max(18, Math.sqrt(su / ppv) * 100) : 25;
   const steps = [
-    { label: 'Ürün Sayfası Görüntüleme', value: ppv, width: 100,                                   delta: momPct(ppv, prevPpv) },
-    { label: 'İndirme',                  value: dl,  width: Math.max(30, Math.sqrt(dl / ppv) * 100), delta: momPct(dl, prevDl)   },
-    { label: 'Üyelik',                   value: su as any,  width: suWidth, delta: su !== null ? momPct(su, prevSu as number | undefined) : null   },
+    { label: 'Ürün Sayfası Görüntüleme', value: ppv, width: 100,                                   delta: partial ? null : momPct(ppv, prevPpv) },
+    { label: 'İndirme',                  value: dl,  width: Math.max(30, Math.sqrt(dl / ppv) * 100), delta: partial ? null : momPct(dl, prevDl)   },
+    { label: 'Üyelik',                   value: su as any,  width: suWidth, delta: partial ? null : su !== null ? momPct(su, prevSu as number | undefined) : null   },
   ];
 
   const rates = [
@@ -214,7 +219,7 @@ export default function ProductPageFunnelDashboard() {
         </div>
         <div>
           <h2 className="text-base font-bold text-gray-900">Happ Health — App İçi Hizmet Funnel</h2>
-          <p className="text-xs text-gray-400">Ocak–Kasım 2026</p>
+          <p className="text-xs text-gray-400">Ocak–Aralık 2026 · Aralık 1–18 MTD (kısmi dönem)</p>
         </div>
       </div>
 
@@ -282,7 +287,7 @@ export default function ProductPageFunnelDashboard() {
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4">
         <div className="flex items-center justify-between mb-1">
           <p className="text-xs font-semibold text-gray-400">
-            {activePlatform.label} · {MONTHS[monthIdx]} 2026
+            {activePlatform.label} · {MONTHS[monthIdx]} 2026{d.partial ? ' · 1–18 MTD' : ''}
           </p>
           {prev && (
             <p className="text-[10px] text-gray-300 font-medium">
@@ -294,6 +299,7 @@ export default function ProductPageFunnelDashboard() {
           ppv={d.ppv} dl={d.dl} su={d.su}
           prevPpv={prev?.ppv} prevDl={prev?.dl} prevSu={prev?.su}
           prevMonthAbbr={monthIdx > 0 ? MONTH_ABBR[monthIdx - 1] : undefined}
+          partial={d.partial}
         />
       </div>
     </div>
