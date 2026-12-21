@@ -133,9 +133,18 @@ export default function NewMembersChart({ data }: NewMembersChartProps) {
       </div>
 
       {lastIsPartial && (
-        <div className="mb-4 flex items-center gap-1.5 text-[10px] text-amber-600 bg-amber-50 border border-amber-100 rounded-lg px-3 py-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-          {last.partialLabel || 'Final'} — Kasım 2026 final tam ay verisidir.
+        <div className="mb-4 flex flex-col gap-2">
+          <div className="flex items-center gap-1.5 text-[10px] text-amber-600 bg-amber-50 border border-amber-100 rounded-lg px-3 py-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            {last.partialLabel || 'Kısmi dönem'} — Kasım 2026 final tam ay verisidir; Aralık hacmi Kasım ile hacim bazında karşılaştırılmaz.
+          </div>
+          <div className="flex items-start gap-1.5 text-[11px] text-blue-700 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2 leading-relaxed">
+            <span className="shrink-0">•</span>
+            <span>
+              1–18 Aralık döneminde toplam 1.978 yeni kayıt oluştu. Kayıtların %54,8'i Check-up Link, %37,7'si ise mobil uygulama kaynaklı gerçekleşti.
+              App kaynaklı kayıt payı Kasım'daki %27,7 seviyesinden Aralık MTD'de %37,7'ye yükseldi (kanal payı karşılaştırması; hacim kısmi dönem olduğu için karşılaştırılmaz).
+            </span>
+          </div>
         </div>
       )}
 

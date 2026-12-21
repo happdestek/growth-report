@@ -85,6 +85,8 @@ export default function ConversionRate({ newMembers, monthlyTable }: ConversionR
       appDownloads,
       appSignups,
       rate,
+      partial: row.partial,
+      partialLabel: row.partialLabel,
     };
   });
 

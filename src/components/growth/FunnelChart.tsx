@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Filter, Lightbulb, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { Filter, Lightbulb } from 'lucide-react';
 import { FunnelData, FunnelPlatformData } from '../../types/growth';
 
 interface FunnelChartProps {
@@ -28,28 +28,8 @@ const STAGES = [
 
 const TAB_LABELS: Record<Tab, string> = { total: 'Toplam', android: 'Android', ios: 'iOS' };
 
-function MomBadge({ curr, prev }: { curr: number; prev: number | undefined }) {
-  if (prev === undefined || prev === 0) return null;
-  const delta = Math.round(((curr - prev) / prev) * 1000) / 10;
-  const pos = delta > 0, zero = delta === 0;
-  const deltaStr = delta.toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
-  return (
-    <span className={`inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md ml-2 shrink-0 ${
-      pos  ? 'bg-emerald-100 text-emerald-700' :
-      zero ? 'bg-gray-100 text-gray-500' :
-             'bg-red-100 text-red-600'
-    }`}>
-      {pos ? <TrendingUp size={9} /> : zero ? <Minus size={9} /> : <TrendingDown size={9} />}
-      {pos ? '↑' : zero ? '' : '↓'} %{deltaStr} vs Eki
-    </span>
-  );
-}
-
-function FunnelBar({ platform, prev, signupAvailable }: { platform: FunnelPlatformData; prev?: FunnelPlatformData; signupAvailable?: boolean }) {
+function FunnelBar({ platform, signupAvailable }: { platform: FunnelPlatformData; signupAvailable?: boolean }) {
   const topVal = platform.productPageViews || 1;
-  const prevVals: (number | undefined)[] = prev
-    ? [prev.productPageViews, prev.downloads, prev.signups]
-    : [undefined, undefined, undefined];
 
   return (
     <div className="flex flex-col items-center gap-0.5 w-full">
@@ -73,7 +53,6 @@ function FunnelBar({ platform, prev, signupAvailable }: { platform: FunnelPlatfo
                   <p className="text-lg font-bold text-gray-900">
                     {s.key === 'signups' && signupAvailable === false ? 'Veri bekleniyor' : fmt(value)}
                   </p>
-                  {!(s.key === 'signups' && signupAvailable === false) && <MomBadge curr={value} prev={prevVals[i]} />}
                 </div>
                 <p className="text-xs text-gray-400">
                   {s.key === 'signups' && signupAvailable === false ? '—' : `%${globalPct} of top`}
@@ -145,17 +124,15 @@ function ConversionSummary({ platform, prev, signupAvailable }: { platform: Funn
 
 const PLATFORM_INSIGHTS: Record<Tab, string[]> = {
   total: [
-    'Kasım’de app acquisition funnelı hacim olarak Ekim seviyesinin biraz üzerinde gerçekleşti: Product Page View %8,8 arttı, download %2,9 ve app sign-up %12,3 geriledi.',
-    'Android’de trafik artışına rağmen conversion zayıflarken, iOS hacmi Ekim seviyesinde kaldı.',
-    'Toplam PPV → Sign-up dönüşümü %6,0’dan %4,8’e geriledi.',
+    'Aralık’ın ilk 18 gününde store → download dönüşümü Kasım’a göre 1,45 puan gerilerken download sonrası kayıt dönüşümü 1,69 puan iyileşti.',
+    'Uçtan uca PPV → Sign-up dönüşümü %5,03 ile Kasım’daki %4,83 seviyesinin hafif üzerinde.',
   ],
   android: [
-    'Android’de Product Page View %21,4 artmasına rağmen download %6,8 ve sign-up %15,6 azaldı. Kasım performansındaki ana gerileme store conversion efficiency kaybından geldi.',
-    'PPV → Download dönüşümü %40,42’den %30,97’ye gerileyerek -9,45 puan kaybetti. Download → Sign-up dönüşümü de %11,33’ten %10,27’ye indi.',
+    'Android’de 1–18 Aralık döneminde store conversion Kasım seviyesine yakın seyrediyor. PPV → Download %30,25 olurken Download → Sign-up oranı %10,85’e hafif yükseldi.',
   ],
   ios: [
-    'iOS’ta Kasım hacmi Ekim seviyesinde kaldı. Product Page View %0,2 ve download %1,3 artarken sign-up %10,8 geriledi. PPV → Download %25,23’ten %25,47’ye hafif yükseldi.',
-    'Download → Sign-up dönüşümü %27,54’ten %24,24’e -3,30 puan geriledi.',
+    'iOS’ta PPV → Download dönüşümü %22,94’e gerilerken download sonrası kayıt dönüşümü güçlendi. Download → Sign-up oranı %24,24’ten %29,10’a yükseldi.',
+    'Bu sayede uçtan uca PPV → Sign-up oranı %6,68 ile Kasım seviyesinin üzerine çıktı.',
   ],
 };
 
@@ -182,7 +159,7 @@ export default function FunnelChart({ data, prevData, signupAvailable }: FunnelC
         </div>
         <div>
           <p className="text-sm font-semibold text-gray-800">Product Page View → App Download → Sign-up Funnel</p>
-          <p className="text-xs text-gray-400">Kasım 2026 · Final · Platform bazlı dönüşüm analizi · Ekim ile karşılaştırmalı</p>
+          <p className="text-xs text-gray-400">Aralık 2026 · 1–18 MTD · Platform bazlı dönüşüm analizi · Kasım 2026 Final ile karşılaştırmalı</p>
         </div>
       </div>
 
@@ -190,7 +167,7 @@ export default function FunnelChart({ data, prevData, signupAvailable }: FunnelC
         Funnel yalnızca App Store ve Google Play acquisition verilerini kapsar. Web ve Check-up Link üyelikleri dahil değildir.
       </p>
       <p className="text-[11px] text-gray-400 mb-4 ml-10 leading-relaxed">
-        Sağdaki rozetler aylık hacim büyümesini (vs Ekim), alttaki dönüşüm oranları funnel conversion-rate değişimini gösterir.
+        Aralık verisi 1–18 günü kapsayan kısmi dönemdir; hacim değerleri Kasım final ile karşılaştırılmaz, yalnızca dönüşüm oranları karşılaştırılır.
       </p>
 
       {/* Platform tabs */}
@@ -210,7 +187,7 @@ export default function FunnelChart({ data, prevData, signupAvailable }: FunnelC
         ))}
       </div>
 
-      <FunnelBar platform={platformData} prev={prevPlatformData} signupAvailable={signupAvailable} />
+      <FunnelBar platform={platformData} signupAvailable={signupAvailable} />
       <ConversionSummary platform={platformData} prev={prevPlatformData} signupAvailable={signupAvailable} />
 
       {/* Insight box */}

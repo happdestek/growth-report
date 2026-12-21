@@ -68,7 +68,7 @@ export default function MonthlyComparisonTable({ rows }: MonthlyComparisonTableP
         </div>
         <div>
           <p className="text-sm font-semibold text-gray-800">Monthly Comparison</p>
-          <p className="text-xs text-gray-400">App downloads & yeni üye — Mayıs vs Ağustos</p>
+          <p className="text-xs text-gray-400">App downloads by month · Aralık 2026 kısmi dönem (1–18 MTD)</p>
         </div>
       </div>
 
@@ -96,6 +96,7 @@ export default function MonthlyComparisonTable({ rows }: MonthlyComparisonTableP
               const values = row.getValues(rows, []);
               const prev = values[values.length - 2] ?? 0;
               const curr = values[values.length - 1] ?? 0;
+              const lastIsPartial = !!rows[rows.length - 1]?.partial;
 
               const isAppHeader = row.label === 'App Downloads (Total)';
               const isNmHeader = row.label === 'Yeni Üye (Toplam)';
@@ -123,7 +124,11 @@ export default function MonthlyComparisonTable({ rows }: MonthlyComparisonTableP
                     </td>
                   ))}
                   <td className="py-3 pl-4 text-right">
-                    <ChangeChip curr={curr} prev={prev} />
+                    {lastIsPartial ? (
+                      <span className="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md text-amber-600 bg-amber-50">MTD</span>
+                    ) : (
+                      <ChangeChip curr={curr} prev={prev} />
+                    )}
                   </td>
                 </tr>
               );

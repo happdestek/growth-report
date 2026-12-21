@@ -48,23 +48,19 @@ const CHANNEL_LABELS: Record<string, string> = {
 const PLATFORM_INSIGHTS: Record<string, { september: string[]; augustContext: string }> = {
   android: {
     september: [
-      'Eylül Android verisi 7.073 Product Page View ve 1.857 download ile tamamlandı; PPV → Download dönüşümü %26,25 oldu. Ads & Referrals 1.320 download ile %71,1, Browse / Explore 267 download ile %14,4, Not attributed 270 download ile %14,5 pay aldı; Search %0,0 seviyesinde kaldı.',
-      'Ekim’de Android tarafında 6.705 Product Page View’den 2.706 download elde edildi. Ads & Referrals 2.217 download ile %81,9, Browse / Explore 132 download ile %4,9, Not attributed 357 download ile %13,2 pay aldı; Search %0,0 oldu.',
-      'Kasım’de Android tarafında 8.143 Product Page View olmasına rağmen download 2.522’ye geriledi. Product Page View %21,4 artarken download %6,8 azaldı; PPV → Download dönüşümü %40,36’dan %30,97’ye geriledi.',
-      'Kasım’de Ads & Referrals 1.954 download ile %77,5, Browse / Explore 235 download ile %9,3, Not attributed 333 download ile %13,2 pay aldı; Search %0,0 oldu. Browse / Explore’un %4,9’dan %9,3’e yükselmesi olumlu tek gelişim oldu.',
-      'Ekim’de Android acquisition belirgin biçimde Paid & Direct ağırlıklı hale geldi. Ads & Referrals payı %71,1’den %81,9’a yükselirken Browse / Explore payı %14,4’ten %4,9’a geriledi. Not attributed payı ise %13,2 seviyesinde kaldı.',
+      'Kasım final: Android tarafında 8.143 Product Page View ve 2.522 download oluştu. Ads & Referrals 1.954 download ile %77,5, Browse / Explore 235 download ile %9,3, Not attributed 333 download ile %13,2 pay aldı; Search %0,0 oldu.',
+      'Aralık MTD (1–18): Android acquisition mix yeniden Ads & Referrals ağırlıklı hale geldi. Paid/direct payı %83,9’a yükselirken Explore payı %6,9’a geriledi; Search %0,0 kaldı.',
+      'Android store conversion Aralık MTD’de Kasım seviyesine yakın seyrediyor: PPV → Download %30,25 (Kasım %30,97), Download → Sign-up %10,85 (Kasım %10,27).',
     ],
-    augustContext: 'Mayıs–Ağustos döneminde Browse / Explore payı %10,6’dan %27,6’ya kadar yükselirken, Eylül–Kasım arasında bu eğilim tersine döndü. Kasım’da Browse / Explore %9,3’e yükselse de Ads & Referrals %77,5 ile baskın kanal olmaya devam etti. Bu nedenle Kasım download hacmi Paid & Direct acquisition ağırlıklı gerçekleşti; organik Play Store discovery ikincil kaldı.',
+    augustContext: 'Mayıs–Ağustos döneminde Browse / Explore payı %10,6’dan %27,6’ya kadar yükselirken, Eylül–Kasım arasında bu eğilim tersine döndü. Kasım’da Ads & Referrals %77,5 ile baskın kanal oldu; Aralık MTD’de bu ağırlık %83,9’a daha da yükseldi. Kaynak payları kısmi dönem için oran bazında karşılaştırılmıştır.',
   },
   ios: {
     september: [
-      'Eylül ayı 1.446 download ve 5.333 Product Page View ile tamamlandı; PPV → Download oranı %27,11 oldu. Ads & Referrals 1.276 download ile toplam hacmin %88,2\'sini oluştururken Search %9,5, Browse / Explore ise %2,2 pay aldı.',
-      'Ekim ayında iOS tarafında 10.019 Product Page View ve 2.524 download elde edildi. Product Page View hacmi Eylül\'e göre %87,9, download hacmi ise %74,6 arttı.',
-      'Kasım ayında iOS tarafında 10.042 Product Page View ve 2.558 download elde edildi. Product Page View hacmi Ekim\'e göre %0,2, download hacmi ise %1,3 arttı; PPV → Download dönüşümü %25,23’ten %25,47’ye yükseldi.',
-      'Kasım’de Ads & Referrals 2.200 download ile %86,0, Search 287 download ile %11,2, Browse / Explore 70 download ile %2,7 pay aldı. Search payının %7,1’den %11,2’ye yükselmesi olumlu gelişim olurken hacim büyümesi sınırlı kaldı.',
-      'PPV → Download dönüşümü %27,11\'den %25,23\'e sınırlı gerilese de Ekim iOS acquisition hacmi belirgin şekilde büyüdü.',
+      'Kasım final: iOS tarafında 10.042 Product Page View ve 2.558 download oluştu. Ads & Referrals 2.200 download ile %86,0, Search 287 download ile %11,2, Browse / Explore 70 download ile %2,7 pay aldı.',
+      'Aralık MTD (1–18): iOS acquisition mix daha fazla Ads & Referrals ağırlıklı hale geldi. Paid/direct payı %91,4’e yükselirken App Store Search payı %11,2’den %5,8’e geriledi; Browse / Explore %2,6’da kaldı.',
+      'iOS store conversion Aralık MTD’de: PPV → Download %22,94 (Kasım %25,47), Download → Sign-up %29,10 (Kasım %24,24). Uçtan uca PPV → Sign-up oranı %6,68 ile Kasım seviyesinin üzerine çıktı.',
     ],
-    augustContext: 'iOS Ekim–Kasım performansı hacim olarak Ekim seviyesinde kaldı. Kasım’da download 2.558’e ulaşırken store conversion %25,47 ile Ekim’ün hafif üzerinde gerçekleşti. Artan Search payı olumlu ancak büyümenin taşıyıcısı yine Ads & Referrals oldu.',
+    augustContext: 'iOS Kasım final’de store conversion %25,47 ile Ekim’in hafif üzerinde gerçekleşti. Aralık MTD’de download sonrası kayıt dönüşümü belirgin şekilde güçlendi; kaynak payları kısmi dönem için oran bazında karşılaştırılmıştır.',
   },
 };
 
@@ -110,7 +106,7 @@ export default function SourceBreakdownChart({ data }: SourceBreakdownProps) {
         <div className="mb-4 flex items-start gap-2 bg-amber-50 border border-amber-100 rounded-xl px-4 py-2.5">
           <AlertCircle size={13} className="text-amber-500 mt-0.5 shrink-0" />
           <p className="text-[11px] text-amber-700 leading-relaxed">
-            Eylül, Ekim ve Kasım 2026 verileri final tam ay verileridir.
+            Aralık 2026 verisi 1–18 günü kapsayan kısmi dönemdir (MTD); Kasım 2026 final tam ay verisidir.
           </p>
         </div>
       )}

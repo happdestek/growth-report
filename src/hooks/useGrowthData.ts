@@ -15,6 +15,8 @@ import {
 
 const LATEST_MONTH = new Date(2026, 7, 1);
 
+const DEC_LABEL = 'Aralık 2026 · 1–18 MTD';
+
 function pad(n: number) { return String(n).padStart(2, '0'); }
 
 function getMonthBounds(offsetMonths: number = 0): { start: string; end: string; name: string } {
@@ -45,6 +47,7 @@ export function useGrowthData(filters: GrowthFilters) {
   const [newMembers, setNewMembers] = useState<NewMembersMonthly[]>([]);
   const [funnelData, setFunnelData] = useState<FunnelData | null>(null);
   const [prevFunnelData, setPrevFunnelData] = useState<FunnelData | null>(null);
+  const [decFunnelData, setDecFunnelData] = useState<FunnelData | null>(null);
   const [insight, setInsight] = useState<GrowthInsight | null>(null);
   const [monthlyKpis, setMonthlyKpis] = useState<MonthlyKPIData | null>(null);
   const [monthlyTable, setMonthlyTable] = useState<MonthlyTableRow[]>([]);
@@ -71,6 +74,8 @@ export function useGrowthData(filters: GrowthFilters) {
     const octEnd   = '2026-10-31';
     const novStart = '2026-11-01';
     const novEnd   = '2026-11-30';
+    const decStart = '2026-12-01';
+    const decEnd   = '2026-12-18';
 
     const [
       { data: currMonthData },
@@ -88,6 +93,8 @@ export function useGrowthData(filters: GrowthFilters) {
       { data: sourcesOct },
       { data: novMonthData },
       { data: sourcesNov },
+      { data: decMonthData },
+      { data: sourcesDec },
       { data: insightRow },
       { data: newMembersData },
     ] = await Promise.all([
@@ -106,6 +113,8 @@ export function useGrowthData(filters: GrowthFilters) {
       supabase.from('growth_source_breakdown').select('platform, channel, count').gte('date', octStart).lte('date', octEnd),
       supabase.from('growth_daily_metrics').select('*').gte('date', novStart).lte('date', novEnd).order('date'),
       supabase.from('growth_source_breakdown').select('platform, channel, count').gte('date', novStart).lte('date', novEnd),
+      supabase.from('growth_daily_metrics').select('*').gte('date', decStart).lte('date', decEnd).order('date'),
+      supabase.from('growth_source_breakdown').select('platform, channel, count').gte('date', decStart).lte('date', decEnd),
       supabase.from('growth_insights').select('*').eq('period_start', curr.start).maybeSingle(),
       supabase.from('growth_new_members_monthly').select('*').order('month_start'),
     ]);
@@ -117,6 +126,7 @@ export function useGrowthData(filters: GrowthFilters) {
     const sepRows = sepMonthData ?? [];
     const octRows = octMonthData ?? [];
     const novRows = novMonthData ?? [];
+    const decRows = decMonthData ?? [];
 
     setMonthlyKpis({
       currentMonth: sumRows(currRows),
@@ -137,6 +147,7 @@ export function useGrowthData(filters: GrowthFilters) {
       toTableRow(sepRows, 'September', '2026-09-01'),
       toTableRow(octRows, 'October', '2026-10-01'),
       toTableRow(novRows, 'November', '2026-11-01'),
+      { ...toTableRow(decRows, 'December', '2026-12-01'), partial: true, partialLabel: DEC_LABEL },
     ]);
 
     const toDownloadMonth = (rows: DailyMetric[], name: string): DownloadMonth => ({
@@ -152,6 +163,7 @@ export function useGrowthData(filters: GrowthFilters) {
       toDownloadMonth(sepRows, 'September'),
       toDownloadMonth(octRows, 'October'),
       toDownloadMonth(novRows, 'November'),
+      { ...toDownloadMonth(decRows, 'December'), partial: true, partialLabel: DEC_LABEL },
     ]);
 
     let filtered = dailyData ?? [];
@@ -191,6 +203,7 @@ export function useGrowthData(filters: GrowthFilters) {
       { name: 'September', data: sourcesSep ?? [] },
       { name: 'October',   data: sourcesOct ?? [] },
       { name: 'November',  data: sourcesNov ?? [] },
+      { name: 'December',  data: sourcesDec ?? [] },
     ];
     const monthNames = monthlySourceMonths.map(m => m.name);
 
@@ -198,11 +211,13 @@ export function useGrowthData(filters: GrowthFilters) {
       September: 'Eylül 2026',
       October:   'Ekim 2026 · Final',
       November:  'Kasım 2026 · Final',
+      December:  DEC_LABEL,
     };
     const androidPartialLabels: Record<string, string> = {
       September: 'Eylül 2026',
       October:   'Ekim 2026 · Final',
       November:  'Kasım 2026 · Final',
+      December:  DEC_LABEL,
     };
 
     const buildBreakdown = (platform: 'ios' | 'android'): MonthlySourceBreakdown => {
@@ -219,7 +234,11 @@ export function useGrowthData(filters: GrowthFilters) {
 
     setMonthlySourceBreakdown([buildBreakdown('ios'), buildBreakdown('android')]);
     const newMembersRows = newMembersData ?? [];
-    setNewMembers(newMembersRows);
+    setNewMembers(
+      newMembersRows.map(r =>
+        r.month_start === '2026-12-01' ? { ...r, partial: true, partialLabel: DEC_LABEL } : r
+      )
+    );
 
     if (novRows.length > 0) {
       const iosDownloads = novRows.reduce((s, d) => s + d.ios_downloads, 0);
@@ -271,6 +290,29 @@ export function useGrowthData(filters: GrowthFilters) {
       });
     }
 
+    if (decRows.length > 0) {
+      const iosDownloads = decRows.reduce((s, d) => s + d.ios_downloads, 0);
+      const androidDownloads = decRows.reduce((s, d) => s + d.android_downloads, 0);
+      const totalAppDL = iosDownloads + androidDownloads;
+      const decMemberRow = newMembersRows.find(r => r.month_start === '2026-12-01');
+      const iosSignups = decMemberRow ? decMemberRow.ios : 0;
+      const androidSignups = decMemberRow ? decMemberRow.android : 0;
+      const totalSignups = iosSignups + androidSignups;
+      const activations = Math.round(totalSignups * 0.64);
+
+      const iosPPV = 7623;
+      const androidPPV = 7191;
+
+      setDecFunnelData({
+        downloads: totalAppDL,
+        registrations: totalSignups,
+        activations,
+        total: { productPageViews: iosPPV + androidPPV, downloads: totalAppDL, signups: totalSignups },
+        ios: { productPageViews: iosPPV, downloads: iosDownloads, signups: iosSignups },
+        android: { productPageViews: androidPPV, downloads: androidDownloads, signups: androidSignups },
+      });
+    }
+
     setInsight(
       insightRow ?? {
         period_start: curr.start,
@@ -297,5 +339,5 @@ export function useGrowthData(filters: GrowthFilters) {
     setSavingInsight(false);
   };
 
-  return { dailyMetrics, sourceData, monthlySourceBreakdown, newMembers, funnelData, prevFunnelData, insight, monthlyKpis, monthlyTable, downloadMonths, loading, savingInsight, saveInsight, signupAvailable };
+  return { dailyMetrics, sourceData, monthlySourceBreakdown, newMembers, funnelData, prevFunnelData, decFunnelData, insight, monthlyKpis, monthlyTable, downloadMonths, loading, savingInsight, saveInsight, signupAvailable };
 }

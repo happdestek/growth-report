@@ -22,19 +22,23 @@ function AnalystNote() {
         <Info size={14} className="text-slate-300" />
       </div>
       <div className="flex flex-col gap-1.5">
-        <p className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Ekim–Kasım 2026 — Yeni Üye & Sign-up Final</p>
+        <p className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Aralık 2026 · 1–18 MTD — App Growth Özeti</p>
         <ul className="text-sm text-slate-400 flex flex-col gap-2">
           <li className="flex gap-2">
             <span className="text-slate-500 shrink-0">•</span>
-            Kasım ayında toplam sign-up 3.394'ten 3.171'e gerileyerek Ekim'e göre %6,6 azaldı. Büyümenin ana freni app kanalları oldu; iOS sign-up 695'ten 620'ye, Android sign-up ise 307'den 259'a geriledi.
+            1–18 Aralık döneminde Happ Health uygulama mağazalarında toplam 14.814 Product Page View, 3.924 download ve 745 app sign-up elde edildi.
           </li>
           <li className="flex gap-2">
             <span className="text-slate-500 shrink-0">•</span>
-            iOS + Android toplam sign-up hacmi 1.002'den 879'a çıkarak yaklaşık %12,3 geriledi. App kanallarının toplam üyelik içindeki payı %29,5'ten %27,7'ye düşerken Check-up Link'in payı %65,3 seviyesine yükseldi.
+            Toplam PPV → Download dönüşümü %26,49 olurken Download → Sign-up dönüşümü %18,99 seviyesine yükseldi. Uçtan uca PPV → Sign-up oranı %5,03 olarak gerçekleşti.
           </li>
           <li className="flex gap-2">
             <span className="text-slate-500 shrink-0">•</span>
-            Kasım'da acquisition büyümesi yalnızca web tarafında sürdü; web üyeliği Ekim'deki 190'dan 221'e yükselerek %16,3 arttı. Check-up Link 2.071 ile toplam üyeliğin ana kaynağı olmaya devam etti.
+            Android'de conversion Kasım seviyesine yakın kalırken iOS'ta download sonrası kayıt performansı belirgin şekilde güçlendi.
+          </li>
+          <li className="flex gap-2">
+            <span className="text-slate-500 shrink-0">•</span>
+            Source mix tarafında ise her iki platformda Ads & Referrals ağırlığı arttı; Android Explore ve iOS Search payları Kasım seviyelerinin altında kaldı.
           </li>
         </ul>
       </div>
@@ -45,14 +49,14 @@ function AnalystNote() {
 const DEFAULT_FILTERS: GrowthFilters = { dateRange: '30d', platform: 'all', channel: 'all' };
 
 export default function AppGrowthDashboard({ embedded = false }: { embedded?: boolean }) {
-  const { dailyMetrics, monthlySourceBreakdown, newMembers, funnelData, prevFunnelData, insight, monthlyKpis, monthlyTable, downloadMonths, loading, savingInsight, saveInsight, signupAvailable } =
+  const { dailyMetrics, monthlySourceBreakdown, newMembers, funnelData, prevFunnelData, decFunnelData, insight, monthlyKpis, monthlyTable, downloadMonths, loading, savingInsight, saveInsight, signupAvailable } =
     useGrowthData(DEFAULT_FILTERS);
 
   const content = (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-1">
         <h2 className="text-xl font-bold text-gray-900 tracking-tight">App Download Performansı</h2>
-        <p className="text-sm text-gray-400">Aylık indirme, kaynak ve üye kazanım analizi<br />TR Nöbetçi Eczane hariç sitenin geri kalanı %18 büyüdü</p>
+        <p className="text-sm text-gray-400">Aylık indirme, kaynak ve üye kazanım analizi<br />Aralık 2026 · 1–18 MTD — kısmi dönem, hacim Kasım final ile karşılaştırılmaz</p>
       </div>
       <div className="flex flex-col gap-5">
 
@@ -77,7 +81,7 @@ export default function AppGrowthDashboard({ embedded = false }: { embedded?: bo
         {loading ? (
           <SkeletonCard className="h-48" />
         ) : (
-          <FunnelChart data={funnelData} prevData={prevFunnelData} signupAvailable={signupAvailable} />
+          <FunnelChart data={decFunnelData ?? funnelData} prevData={decFunnelData ? funnelData : prevFunnelData} signupAvailable={signupAvailable} />
         )}
 
         {loading ? (
