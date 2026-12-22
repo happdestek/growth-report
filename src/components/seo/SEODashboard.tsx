@@ -2,10 +2,10 @@ import { TrendingUp, TrendingDown, Minus, Search, FileText, BarChart2, Lightbulb
 import { useState } from 'react';
 
 const SEO_KPI = [
-  { label: 'Clicks', current: 7755, prev: 10092, format: (n: number) => n.toLocaleString('tr-TR'), color: 'blue', changeLabel: '−%23' },
-  { label: 'Impressions', current: 657000, prev: 1200000, format: (n: number) => n >= 1000000 ? (n / 1000000).toFixed(2) + 'M' : Math.round(n / 1000) + 'K', color: 'emerald', changeLabel: '−%45' },
-  { label: 'CTR', current: 1.2, prev: 0.8, format: (n: number) => n.toFixed(1) + '%', color: 'amber', changeLabel: '+0.4 pp' },
-  { label: 'Average Position', current: 11.5, prev: 10.3, format: (n: number) => n.toFixed(1), color: 'slate', lowerIsBetter: true, changeLabel: '+1.2 worse' },
+  { label: 'Clicks', current: 7755, prev: 8352, format: (n: number) => n.toLocaleString('tr-TR'), color: 'blue', changeLabel: '−%7' },
+  { label: 'Impressions', current: 657000, prev: 857000, format: (n: number) => n >= 1000000 ? (n / 1000000).toFixed(2) + 'M' : Math.round(n / 1000) + 'K', color: 'emerald', changeLabel: '−%23' },
+  { label: 'CTR', current: 1.2, prev: 1.0, format: (n: number) => n.toFixed(1) + '%', color: 'amber', changeLabel: '+0.2 pp' },
+  { label: 'Average Position', current: 11.5, prev: 10.8, format: (n: number) => n.toFixed(1), color: 'slate', lowerIsBetter: true, changeLabel: '+0.7 worse' },
 ];
 
 const MONTHLY_TREND = [
@@ -129,51 +129,51 @@ type CategoryCard = {
 const CATEGORY_CARDS: CategoryCard[] = [
   {
     name: 'Nöbetçi Eczane', icon: '💊', color: 'blue',
-    clicks: '5.653', clicksDelta: '-%21', impr: '420K', imprDelta: '-%52', ctr: '1.30%', ctrDelta: '+0,5 pp', pos: '10.1', posDelta: '+0,9 worse',
-    ekim: 'Kasım (1–20): Clicks 7.174 · Impr. 867K · CTR 0.80%',
-    sentence: 'Kayıp Türkçe sayfalarda; Arapça sayfalar yerel dil düzeltmeleriyle toparlandı.',
-    breakdown: ['TR 2.213 → 842 (−%62)', 'AR 4.218 → 4.259 (+%1)', 'RU 565 → 474 (−%16)', 'EN 131 → 58 (−%56)'],
+    clicks: '5.653', clicksDelta: '−%5', impr: '420K', imprDelta: '−%24', ctr: '1.30%', ctrDelta: '+0,2 pp', pos: '10.1', posDelta: '+0,5 worse',
+    ekim: '11–30 Kas: Clicks 5.933 · Impr. 551K · CTR 1.10%',
+    sentence: 'Kayıp Türkçe sayfalarda; Arapça sayfalar büyüyor.',
+    breakdown: ['TR 1.298 → 842 (−%35)', 'AR 4.019 → 4.259 (+%6)', 'RU 477 → 474 (−%1)', 'EN 139 → 58 (−%58)'],
   },
   {
     name: 'Blog İçerikleri', icon: '📝', color: 'emerald',
-    clicks: '555', clicksDelta: '-%26', impr: '199K', imprDelta: '-%18', ctr: '0.30%', ctrDelta: '0', pos: '14.3', posDelta: '+0,3 worse',
-    ekim: 'Kasım (1–20): Clicks 755 · Impr. 242K · CTR 0.30%',
-    sentence: 'Türkçe blog büyüdü (489 → 511); düşüş diğer dillerdeki blog sayfalarından.',
+    clicks: '555', clicksDelta: '+%1', impr: '199K', imprDelta: '−%19', ctr: '0.30%', ctrDelta: '+0,1 pp', pos: '14.3', posDelta: '+1,1 worse',
+    ekim: '11–30 Kas: Clicks 550 · Impr. 247K · CTR 0.20%',
+    sentence: 'Tıklama yatay, gösterim azaldı; Türkçe blog 486 → 511.',
   },
   {
     name: 'Check-up', icon: '🩺', color: 'amber',
-    clicks: '85', clicksDelta: '-%11', impr: '3,6K', imprDelta: '-%1', ctr: '2.30%', ctrDelta: '-0,3 pp', pos: '10.2', posDelta: '+1,4 worse',
-    ekim: 'Kasım (1–20): Clicks 96 · Impr. 3,7K · CTR 2.60%',
+    clicks: '85', clicksDelta: '−%17', impr: '3,6K', imprDelta: '−%1', ctr: '2.30%', ctrDelta: '−0,5 pp', pos: '10.2', posDelta: '+1,3 worse',
+    ekim: '11–30 Kas: Clicks 102 · Impr. 3,6K · CTR 2.80%',
     sentence: 'Gösterim yatay; konum ilk sayfanın sonuna kaydı.',
   },
   {
     name: 'Evde Sağlık', icon: '🏠', color: 'teal',
-    clicks: '91', clicksDelta: '-%4', impr: '7,2K', imprDelta: '+%2', ctr: '1.30%', ctrDelta: '-0,1 pp', pos: '13.3', posDelta: '+0,4 worse',
-    ekim: 'Kasım (1–20): Clicks 95 · Impr. 7,0K · CTR 1.40%',
-    sentence: 'Organik yatay; ’evde serum’ Semrush’ta ilk 100 dışından 13. sıraya çıktı, Google Ads desteği Aralık’ta başladı.',
+    clicks: '91', clicksDelta: '−%11', impr: '7,2K', imprDelta: '+%2', ctr: '1.30%', ctrDelta: '−0,2 pp', pos: '13.3', posDelta: '+0,8 worse',
+    ekim: '11–30 Kas: Clicks 102 · Impr. 7,0K · CTR 1.50%',
+    sentence: "Organik yatay; Google Ads desteği Aralık'ta başladı, 'evde serum' Semrush'ta ilk 100 dışından 13. sıraya çıktı.",
   },
   {
     name: 'Online Doktor', icon: '🩺', color: 'blue',
-    clicks: '1.348', clicksDelta: '-%28', impr: '105K', imprDelta: '-%16', ctr: '1.30%', ctrDelta: '-0,2 pp', pos: '10.4', posDelta: '+1,0 worse',
-    ekim: 'Kasım (1–20): Clicks 1.866 · Impr. 125K · CTR 1.50%',
-    sentence: 'Tık ve konum geriledi; en çok dikkat isteyen hizmet sayfası.',
+    clicks: '1.348', clicksDelta: '−%14', impr: '105K', imprDelta: '−%12', ctr: '1.30%', ctrDelta: '0', pos: '10.4', posDelta: '+0,1 worse',
+    ekim: '11–30 Kas: Clicks 1.561 · Impr. 120K · CTR 1.30%',
+    sentence: "Trafiğin %94'ü doktor profil sayfalarından; doktor adıyla aramalar azaldı.",
   },
 ];
 
 const DEC_UPS = [
-  'AR Nöbetçi Eczane tıklama +%1 (4.218 → 4.259), konum 6,1 → 5,9',
-  'AR Bursa sayfası 115 → 208, Mersin 58 → 97, Bağcılar 13 → 46',
-  'Türkçe blog tıklama +%4 (489 → 511)',
-  'Semrush: “en yakın nöbetçi eczane” 81 → 17, “evde serum” 100 dışı → 13',
-  'CTR %0,8 → %1,2',
+  'AR Nöbetçi Eczane tıklama +%6 (4.019 → 4.259)',
+  'AR Bursa 108 → 208 · Bağcılar 12 → 46 · Konya 93 → 118',
+  'AR Kahramanmaraş 93 → 114 · RU Antalya 102 → 119',
+  'Online çocuk sağlığı doktor profili 4 → 25',
+  'CTR %1,0 → %1,2',
 ];
 
 const DEC_DOWNS = [
-  'TR Nöbetçi Eczane tıklama -%62 (2.213 → 842)',
-  'Online Doktor tıklama -%28 (1.866 → 1.348), konum 9,4 → 10,4',
-  'Marka “happ” sorguları 152 → 73; /tr ana sayfa 152 → 71',
-  'Diğer dillerdeki blog sayfaları 266 → 44',
-  'Semrush: “nöbetçi eczane” 25 → 100 dışı, “online doktor” 24 → 53, “check-up” 36 → 81',
+  'TR Nöbetçi Eczane tıklama −%35 (1.298 → 842)',
+  'Online Doktor tıklama −%14 (1.561 → 1.348)',
+  '/tr ana sayfa 121 → 73 · marka "happ" sorguları 112 → 73',
+  'AR hub (/duty-pharmacy/ar) 87 → 53 · AR Seyhan 145 → 108',
+  'Check-Up Medical Park sayfası 63 → 43',
 ];
 
 const DONE_GROUPS: { group: string; items: string[] }[] = [
@@ -359,7 +359,7 @@ function KPICard({ kpi }: { kpi: typeof SEO_KPI[0] }) {
       </div>
       <div className="text-2xl font-bold text-gray-900 tabular-nums">{kpi.format(kpi.current)}</div>
       <div className="flex items-center justify-between">
-        <span className="text-xs text-gray-400">Kasım (1–20): <span className="text-gray-600 font-medium">{kpi.format(kpi.prev)}</span></span>
+        <span className="text-xs text-gray-400">11–30 Kas: <span className="text-gray-600 font-medium">{kpi.format(kpi.prev)}</span></span>
         {change !== null && (
           <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md ${
             isPositive ? 'bg-emerald-50 text-emerald-600' :
@@ -433,7 +433,7 @@ export default function SEODashboard() {
         <div className="mt-3 flex flex-col gap-2">
           <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3">
             <p className="text-xs text-blue-700 leading-relaxed">
-              <span className="font-semibold">Not:</span> Aralık verisi 1–20 Aralık; Kasım’ın aynı günleriyle karşılaştırıldı. Son 20 güne göre (11–30 Kasım) tıklama 8.352 → 7.755, −%7.
+              <span className="font-semibold">Not:</span> Karşılaştırma son 20 gün (1–20 Ara) ile önceki 20 gün (11–30 Kas) arasında. Veri 20 Aralık'a kadar; tam ay güncellemesi Ocak başında.
             </p>
           </div>
         </div>
@@ -520,10 +520,10 @@ export default function SEODashboard() {
             </div>
             <ul className="flex flex-col gap-2.5">
               {[
-                '1–20 Aralık’ta tıklama −%23, gösterim −%45; ortalama konum 10,3 → 11,5. Son 20 güne göre düşüş −%7’ye yavaşladı.',
-                'Kaybın ana kaynağı yine TR Nöbetçi Eczane (2.213 → 842, −%62); “nöbetçi eczane” ana kelimesi ilk 100 dışına çıktı.',
-                'AR Nöbetçi Eczane toparlandı: tık +%1, konum 6,1 → 5,9 (Arapça şehir adları 9 Aralık’ta canlıya alındı).',
-                'Evde Sağlık ve Check-Up’ta gösterim yatay, Online Doktor’da tık −%28 ve konum 9,4 → 10,4.',
+                'Son 20 günde tıklama −%7, gösterim −%23; CTR %1,0 → %1,2; ortalama konum 10,8 → 11,5.',
+                'Kaybın %76\'sı TR Nöbetçi Eczane\'den (1.298 → 842, −456 tık); "nöbetçi eczane" ana kelimesi ilk 100 dışında.',
+                'AR Nöbetçi Eczane büyüyor: 4.019 → 4.259 (+%6); Bursa 108 → 208, Bağcılar 12 → 46. Arapça şehir adları 9 Aralık\'ta canlıya alındı.',
+                'Online Doktor −%14 (1.561 → 1.348); kaybın tamamına yakını doktor profil sayfalarından (doktor adıyla yapılan aramalar).',
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-2 text-xs text-gray-600">
                   <span className="w-4 h-4 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5 font-bold text-[9px]">{i + 1}</span>
@@ -533,12 +533,12 @@ export default function SEODashboard() {
             </ul>
             <div className="mt-4 bg-amber-50 rounded-xl p-3 border border-amber-100">
               <p className="text-xs font-semibold text-amber-700 mb-1">Aralık 2026 · Yönetim değerlendirmesi</p>
-              <p className="text-xs text-amber-700 leading-relaxed">Düşüş yavaşladı ama TR nöbetçi eczanede sürüyor. Aynı dönemde nöbetçi eczane Google Ads tıklamaları İstanbul + Ankara’da 21,2K’dan 64,0K’ya çıktı; reklam organik tıklamanın bir kısmını üstleniyor olabilir. AR tarafı yerel dil düzeltmeleriyle toparlanıyor.</p>
+              <p className="text-xs text-amber-700 leading-relaxed">Düşüş son 20 günde −%7'ye yavaşladı. Kayıp TR nöbetçi eczanede yoğunlaşıyor; Google Ads ile İstanbul ve Ankara'da nöbetçi eczane trafiği reklamla destekleniyor (1–20 Kas → 1–20 Ara: 21,2K → 64,0K reklam tıklaması). AR tarafı yerel dil düzeltmeleriyle büyüyor.</p>
             </div>
             <div className="mt-2 bg-slate-800 rounded-xl p-3 border border-slate-700">
-              <p className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Yönetim Özeti</p>
+              <p className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">YÖNETİM ÖZETİ</p>
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                Organik trafik Kasım’ın aynı günlerine göre −%23, son 20 güne göre −%7. Kayıp TR nöbetçi eczanede yoğunlaşıyor; AR toparlandı. Ocak önceliği: 1–21 Aralık’ta master’a alınan 37 SEO geliştirmesinin canlıya çıkışı ve etkisinin ölçülmesi.
+                Organik trafik son 20 günde −%7. TR nöbetçi eczane kaybı sürerken AR +%6 büyüdü. Ocak önceliği: master'daki 37 SEO geliştirmesinin canlıya çıkışı, nöbetçi eczane hub'ının dolu listesi ve doktor profil sayfalarının güçlendirilmesi.
               </p>
             </div>
           </div>
@@ -619,7 +619,7 @@ export default function SEODashboard() {
           <div>
             <p className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Nöbetçi Eczane — Google Değişikliği</p>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Genel ‘nöbetçi eczane’ kelimesinde ilk 100 dışına çıktık; il kelimelerinde ise toparlanma var (Semrush: Gaziantep 38 → 13, Adana 30 → 15, Ankara 24 → 14, ‘en yakın nöbetçi eczane’ 81 → 17).
+              Takip edilen 26 nöbetçi eczane kelimesinin 25'inde Google AI Overview gösteriyor. Genel 'nöbetçi eczane' kelimesinde ilk 100 dışındayız; il kelimelerinde toparlanma var.
             </p>
           </div>
         </div>
@@ -629,7 +629,7 @@ export default function SEODashboard() {
       <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
         <h2 className="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4 flex items-center gap-2">
           <BarChart2 size={14} className="text-gray-400" />
-          Aralık Özeti · Yükselen / Düşen
+          Aralık Özeti · Yükselen / Düşen · 11–30 Kas → 1–20 Ara
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div>
@@ -674,7 +674,7 @@ export default function SEODashboard() {
         </div>
       </section>
 
-      <div className="rounded-2xl bg-slate-100 border border-gray-200 px-5 py-4 flex items-start gap-3"><Info size={14} className="text-gray-500 shrink-0 mt-0.5" /><p className="text-[10px] text-gray-500 leading-relaxed">Kaynak: Google Search Console, 1–20 Aralık 2026 vs 1–20 Kasım 2026 · Semrush TR, 20 Kas → 20 Ara · Google Ads, 1–20 Aralık · SEO geliştirmeleri: HAPP_NEW commit kayıtları, 1–21 Aralık.</p></div>
+      <div className="rounded-2xl bg-slate-100 border border-gray-200 px-5 py-4 flex items-start gap-3"><Info size={14} className="text-gray-500 shrink-0 mt-0.5" /><p className="text-[10px] text-gray-500 leading-relaxed">Kaynak: Google Search Console, 1–20 Aralık 2026 vs 11–30 Kasım 2026 · Semrush TR, 20 Kas → 20 Ara · Google Ads, 1–20 Aralık.</p></div>
     </div>
   );
 }
