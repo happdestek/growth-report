@@ -202,7 +202,7 @@ const DONE_GROUPS: { group: string; items: string[] }[] = [
   {
     group: 'Yerel içerik ve dil kalitesi',
     items: [
-      'AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede, 81 il + 62 ilçe (09.12) — canlıda',
+      'AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede, 81 il + 62 ilçe (09.12) — canlıda; AR tık 11–30 Kas → 1–20 Ara +%6',
       'İstanbul hub + 12 ilçeye özel giriş metni, mahalle bilgisi ve SSS, 4 dilde (10.12)',
       'Evde sağlık il/ilçe sayfaları yeni tasarım; eczane sayfalarında şablon metin kısaltıldı, SSS 9 → 2–3 soru (03–11.12)',
     ],
@@ -219,15 +219,23 @@ const DONE_GROUPS: { group: string; items: string[] }[] = [
       'Blog/haber görselleri sabit 16:9 (CLS 0); yazar avatarı ~29 KB → ~3 KB (01–18.12)',
     ],
   },
+  {
+    group: 'Ücretli destek',
+    items: [
+      'Google Ads: İstanbul + Ankara nöbetçi eczane kampanyaları (1–20 Ara 64,0K tık)',
+      'Evde Sağlık İstanbul kampanyası başladı (1–20 Ara 201 tık, ₺3.202, 4 dönüşüm; evde uyku testi 22 tık, 1 dönüşüm)',
+    ],
+  },
 ];
 
-const DEC_ITEMS: { text: string; tag: 'Teknik' | 'İçerik' }[] = [
+const DEC_ITEMS: { text: string; tag: 'Teknik' | 'İçerik' | 'Teknik + İçerik' }[] = [
+  { text: 'Nöbetçi eczane hub’ı konum izni olmadan dolu liste göstersin; İstanbul il sayfası ilçe gezginine dönsün', tag: 'Teknik' },
   { text: 'Cloudflare önbelleği temizlensin: /en, /ru, /ar evde sağlık sayfalarında eski noindex HTML', tag: 'Teknik' },
   { text: 'Evde sağlık sitemap’i Search Console’a yeniden gönderilsin; ana sitemap /home/updatesitemap ile yeniden üretilsin', tag: 'Teknik' },
-  { text: 'Evde sağlık kataloğunda RU/AR hizmet kategorileri eksik (Beylikdüzü: tr/en 149, ar 15, ru 5) — sayfalar indekste, öncelikli', tag: 'Teknik' },
-  { text: 'Blog slug geçmişi tutulsun; psikoterapi-ve-norobilim slug’ı düzeltilsin', tag: 'Teknik' },
-  { text: 'Evde sağlık ilçe metinleri ve AR/RU çoğul kalıpları kontrol edilsin', tag: 'İçerik' },
-  { text: 'Deploy sonrası etki Search Console’da ölçülsün (404/5xx raporu, EN/RU/AR evde sağlık indekslenme)', tag: 'Teknik' },
+  { text: 'Evde sağlık kataloğunda RU/AR hizmet kategorileri eksik (Beylikdüzü: tr/en 149, ar 15, ru 5)', tag: 'Teknik' },
+  { text: 'Doktor profil sayfaları: Physician şeması, güncelleme tarihi, hastane adlı title; /online-doktor ana sayfasına branş listesi ve içerik', tag: 'Teknik + İçerik' },
+  { text: 'Evde sağlık ilçe metinleri ve AR/RU çoğul kalıpları kontrol edilsin; 1 Ocak için “bugün eczaneler açık mı” içeriği', tag: 'İçerik' },
+  { text: 'Deploy sonrası etki Search Console’da ölçülsün (404/5xx, EN/RU/AR evde sağlık indekslenme)', tag: 'Teknik' },
 ];
 
 interface CategoryModalProps {
