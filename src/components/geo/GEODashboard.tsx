@@ -91,12 +91,12 @@ const BLOCKERS: Blocker[] = [
 ];
 
 const COMPLETED_ACTIONS = [
-  ['AR/RU nöbetçi eczane il/ilçe adları yerel alfabede (81 il + 62 ilçe)', 'Canlıda doğrulandı'],
-  ['/duty-pharmacy/ar kök sayfasında il kartları Arapça talebe göre sıralandı; konumsuz açılışta yönlendirici başlık', 'Master’da'],
+  ['AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede (81 il + 62 ilçe; title, H1, ItemList ve FAQ şeması dahil)', 'Canlıda doğrulandı'],
+  ['/duty-pharmacy/ar kök sayfasında il kartları Arapça arama talebine göre sıralandı; konumsuz açılışta “bulunamadı” yerine yönlendirici başlık', 'Master’da'],
+  ['Kampanya pop-up’ı, çark ve çerez penceresine data-nosnippet (AI ve arama özetlerinde bu metinler gösterilmeyecek)', 'Master’da'],
   ['/hakkimizda GEO uygulaması — TR/EN/RU/AR, AboutPage + FAQ + Breadcrumb', 'Doğrulandı'],
   ['Organization + MedicalOrganization şeması tüm şablonlarda', 'Tamamlandı'],
   ['Tarih altyapısı — blog ve nöbetçi eczane sayfalarında', 'Tamamlandı'],
-  ['Kampanya popup, çark ve çerez penceresine data-nosnippet', 'Master’da'],
   ['Psikolojik test sayfaları soru-cevap + metinle SEO uyumlu', 'Yapıldı'],
   ['AI agent ile blog üretimi; yeni yazılar AI’da görünür oldu', 'Devam ediyor'],
   ['11 Kasım anomalisi Aralık’ta tekrarlanmadı (52 gösterim)', 'Kapandı'],
@@ -417,6 +417,7 @@ export default function GEODashboard() {
                 <tbody className="divide-y divide-gray-50">{completedActions.map(([action, status]) => <tr key={action} className="hover:bg-gray-50/60 transition-colors"><td className="px-3 py-2 text-[11px] text-gray-700 leading-snug">{action}</td><td className="px-3 py-2 text-right whitespace-nowrap"><span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${status === 'Gözden geçiriliyor' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>{status}</span></td></tr>)}</tbody>
               </table>
             </div>
+            <p className="text-[10px] text-gray-400 leading-relaxed">Diğer 34 teknik SEO geliştirmesi SEO Performance sekmesindeki Aksiyonlar bölümünde.</p>
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2"><span className="text-blue-500 text-sm font-bold">→</span><h4 className="text-xs font-bold text-gray-700">{T.yapilacaklarHeader}</h4></div>
