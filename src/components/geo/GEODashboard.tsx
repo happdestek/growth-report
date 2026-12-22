@@ -91,25 +91,28 @@ const BLOCKERS: Blocker[] = [
 ];
 
 const COMPLETED_ACTIONS = [
-  ['AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede (81 il + 62 ilçe; title, H1, ItemList ve FAQ şeması dahil)', 'Canlıda doğrulandı'],
-  ['/duty-pharmacy/ar kök sayfasında il kartları Arapça arama talebine göre sıralandı; konumsuz açılışta “bulunamadı” yerine yönlendirici başlık', 'Master’da'],
-  ['Kampanya pop-up’ı, çark ve çerez penceresine data-nosnippet (AI ve arama özetlerinde bu metinler gösterilmeyecek)', 'Master’da'],
-  ['/hakkimizda GEO uygulaması — TR/EN/RU/AR, AboutPage + FAQ + Breadcrumb', 'Doğrulandı'],
-  ['Organization + MedicalOrganization şeması tüm şablonlarda', 'Tamamlandı'],
-  ['Tarih altyapısı — blog ve nöbetçi eczane sayfalarında', 'Tamamlandı'],
+  ['AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede — 81 il + 62 ilçe; title, H1, ItemList ve FAQ şeması dahil (9 Ara)', 'Canlıda doğrulandı'],
+  ['/duty-pharmacy/ar kök sayfasında il kartları Arapça arama talebine göre sıralandı; konumsuz açılışta yönlendirici başlık (9–10 Ara)', 'Master’da'],
+  ['Kampanya pop-up’ı, çark ve çerez penceresine data-nosnippet — bu metinler arama ve AI özetlerinde gösterilmeyecek (2 Ara)', 'Master’da'],
+  ['GEO hazırlık skoru yerine 10 maddelik kontrol listesi (7/10 tamam)', 'Tamamlandı'],
+  ['/hakkimizda GEO uygulaması — TR/EN/RU/AR, AboutPage + FAQ (8) + Breadcrumb, 6 Kas canlı', 'Doğrulandı'],
+  ['Organization + MedicalOrganization şeması tüm şablonlarda (legalName, MLPCare bağı, alternateName, sameAs)', 'Tamamlandı'],
+  ['Tarih altyapısı (datePublished/dateModified + görünür tarih) — blog ve nöbetçi eczane sayfalarında', 'Tamamlandı'],
+  ['llms.txt Kasım sürümü (şirket kimliği, MERSİS, 4 dil, hizmet özeti)', 'Güncellendi'],
   ['Psikolojik test sayfaları soru-cevap + metinle SEO uyumlu', 'Yapıldı'],
-  ['AI agent ile blog üretimi; yeni yazılar AI’da görünür oldu', 'Devam ediyor'],
-  ['11 Kasım anomalisi Aralık’ta tekrarlanmadı (52 gösterim)', 'Kapandı'],
+  ['AI agent ile 4 dilde blog üretimi; Aralık’ta yeni yazılar AI’da görünür oldu', 'Devam ediyor'],
+  ['11 Kasım anomalisi için Google’a geri bildirim; Aralık’ta tekrarlanmadı (52 gösterim)', 'Kapandı'],
 ];
 
 const NEXT_ACTIONS = [
-  'AR hub title’ına günün tarihi; hub AI tıkı 52 → 40',
-  'Hizmet sayfalarına (Check-Up, Evde Sağlık, Online Doktor) datePublished/dateModified + görünür tarih',
-  'Ana sayfa gövdesine /hakkimizda linki + "Medical Park ve Liv Hospital grubunun dijital sağlık platformu" tanım cümlesi',
-  'Psikolojik testleri llms.txt’e ekle; AI’da hâlâ görünmüyor',
-  'Blog → hizmet köprüsü: AI’da yükselen yazılara (mide bulantısı, nikotin, açılmış ilaçlar) ilgili hizmete link',
-  'Online Doktor web konumunu toparla (9,4 → 10,4)',
-  'Aralık tam ay verisiyle (1–31 Ara vs 1–30 Kas) Ocak başında güncelle',
+  'AR hub title’ına günün tarihi — AR AI tıkının %60’ı bu sayfalardan; hub AI tıkı 48 → 40, AI gösterimi 1.271 → 807 (11–30 Kas → 1–20 Ara)',
+  'Hizmet sayfalarına (Check-Up, Evde Sağlık, Online Doktor) datePublished/dateModified + görünür güncelleme tarihi; Check-Up AI gösterimi −%21',
+  'Ana sayfa gövdesine /hakkimizda linki + "Medical Park ve Liv Hospital grubunun dijital sağlık platformu" tanım cümlesi (şu an link yalnızca footer’da)',
+  'Blog → hizmet köprüsü: AI’da yükselen yazılara (açılmış ilaçlar, izole ne demek, beyaz ekmek) ilgili hizmete bağlamsal link + kısa FAQ bloğu',
+  'Psikolojik testleri llms.txt’e ekle; AI’da tık yok (16 gösterim)',
+  'AI Overview kaynağı olmak: organikte ilk 20’deki il kelimelerinde (Samsun, Gaziantep, İzmir, Adana) liste üstüne tarih + kaynak satırı ve kısa tanım cümlesi; şu an 69 kelimeden yalnızca 1’inde kaynağız',
+  'Haftalık AI tıklama takibini kategori bazında (AR nöbetçi eczane, blog, hizmetler) haftalık rapora ekle',
+  'Master’daki 2 GEO maddesi deploy olunca durumunu "Canlıda" yap; Ocak başında tam ay verisiyle (1–31 Ara vs 1–30 Kas) güncelle',
 ];
 
 // ─── KASIM 2026 · TAM AY (1–30 Kasım vs 1–31 Ekim) ──────────────────────────
@@ -320,8 +323,8 @@ export default function GEODashboard() {
         durumSubtitle: 'Mevcut durum özeti · Aralık',
         durumDark: 'AR şehir adları canlıda; AR hub title’ında tarih ve hizmet sayfalarında tarih altyapısı hâlâ eksik. AI tıkı dengelendi, AI payı %18,2.',
         aksiyonSubtitle: 'Yapılanlar · Yapılacaklar · Aralık 2026',
-        yapilanlarHeader: 'Yapılanlar (Kasım–Aralık)',
-        yapilacaklarHeader: 'Yapılacaklar (Aralık sonu – Ocak)',
+        yapilanlarHeader: 'Yapılanlar (Ekim–Aralık)',
+        yapilacaklarHeader: 'Yapılacaklar (Ocak)',
         ozetTitle: 'Yönetim Özeti · Aralık 2026',
         ozetParalar: [
           'AI tıklaması -%6 ile web aramaya göre (-%23) çok daha dayanıklı; AI’ın organik tık payı %18,2’ye çıktı.',
