@@ -277,7 +277,7 @@ export default function CRMDashboard() {
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {[
-                    { ay: 'Aralık 2026', kampanya: 1, gonderim: '6.595', opens: '694', clicks: '6', openRate: '%10,5', avgCtr: '%0,1', note: '1–6 Aralık 2026 · MTD' },
+                    { ay: 'Aralık 2026', kampanya: 4, gonderim: '26.243', opens: '2.694', clicks: '23', openRate: '%10,27', avgCtr: '%0,09', note: '1–21 Aralık 2026 · MTD' },
                     { ay: 'Kasım 2026', kampanya: 7, gonderim: '43.147', opens: '4.749', clicks: '39', openRate: '%11,01', avgCtr: '%0,09', note: null },
                     { ay: 'Ekim 2026', kampanya: 8, gonderim: '46.549', opens: '5.175', clicks: '49', openRate: '%11,12', avgCtr: '%0,11', note: null },
                     { ay: 'Eylül 2026', kampanya: 3, gonderim: '16.045', opens: '1.725', clicks: '20', openRate: '%10,75', avgCtr: '%0,12', note: null },
@@ -331,7 +331,9 @@ export default function CRMDashboard() {
                 'Kasım ayında 7 mailing kampanyasında toplam 43.147 teslimat ve 4.749 açılma elde edildi. Aylık weighted open rate %11,01 seviyesinde gerçekleşti; toplam 39 click üretildi.',
                 'Kasım içerik sinyali: en güçlü mailing performansı HIV farkındalık içeriğinden geldi. İçerik %13,1 open rate, 868 open ve 13 click ile ayın hem açılma hem tıklama lideri oldu. Antibiyotik farkındalık içeriği %11,4 open rate ile ikinci güçlü performansı oluşturdu.',
                 '8 Kasım’da gönderilen kış sağlığı içeriği %7,9 open rate ile ayın en düşük açılma performansını üretti. Bu kalıcı bir nedensellik kuralı değildir.',
-                'Aralık ayının ilk mailingi 6.595 kişiye ulaştı ve %10,5 open rate ile 694 açılma elde etti. Aralık henüz tek mailing içerdiği için aylık performans değerlendirmesi yapmak için erken.'
+                'Aralık MTD içerik sinyali: Aralığın ilk 21 gününde en güçlü open rate performansı \'Soğuk hava tansiyonu ve kalbi nasıl etkiliyor?\' mailinden geldi. İçerik %12,4 open rate ve 821 open ile ayın lideri oldu.',
+                '\'Öksürüğün neden bir türlü geçmiyor?\' mailingi 10 click ve %0,2 click-through ile tıklama performansında öne çıktı.',
+                '21 Aralık\'ta gönderilen \'Bu yıl biraz da kendin için\' mailingi %7,7 open rate ile şu ana kadar ayın en düşük açılma oranını üretti.'
               ].map((text, i) => (
                 <li key={i} className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
                   <CheckCircle size={11} className="text-amber-500 shrink-0 mt-0.5" />
@@ -341,13 +343,21 @@ export default function CRMDashboard() {
             </ul>
             <div className="bg-amber-50 rounded-xl px-3 py-2.5 border border-amber-100 mt-auto">
               <p className="text-[11px] text-amber-800 leading-relaxed">
-                Kasım CRM mailing performansı %11,01 weighted open rate ile tamamlandı. Sağlık farkındalığı odaklı HIV içeriği %13,1 open rate ve 13 click ile ayın en güçlü mailingi oldu. Aralık’ın ilk mailingi %10,5 open rate ile başladı; ay henüz tamamlanmadığı için trend değerlendirmesi için sonraki gönderimler beklenmeli.
+                Kasım CRM mailing performansı %11,01 weighted open rate ile tamamlandı. Sağlık farkındalığı odaklı HIV içeriği %13,1 open rate ve 13 click ile ayın en güçlü mailingi oldu. Aralığın ilk 21 gününde mailing performansı %10,27 weighted open rate ile devam ediyor. Soğuk hava / kalp içeriği açılma, öksürük içeriği ise click performansında öne çıktı.
               </p>
             </div>
             <div className="bg-blue-50 rounded-xl px-3 py-2 border border-blue-100">
               <p className="text-[10px] text-blue-700 leading-relaxed flex items-start gap-1.5">
                 <Info size={11} className="shrink-0 mt-0.5" />
-                Kasım verisi FINAL’dir (1–30 Kasım 2026). Aralık verisi 1–6 Aralık 2026 MTD dönemidir; tek kampanya içerdiği için tamamlanmış aylarla doğrudan karşılaştırılmamalıdır.
+                Kasım verisi FINAL’dir (1–30 Kasım 2026). Aralık verisi 1–21 Aralık 2026 MTD dönemidir; ay henüz tamamlanmadığı için Aralık toplam hacmi Kasım finaliyle doğrudan kıyaslanmamalı.
+              </p>
+            </div>
+            <div className="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+              <p className="text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1">
+                <Info size={10} className="shrink-0" />Rate comparison only
+              </p>
+              <p className="text-[10px] text-slate-600 leading-relaxed">
+                Aralık MTD open rate %10,27 ile Kasım finalindeki %11,01 seviyesinin 0,74 puan altında; click rate ise yaklaşık %0,09 ile benzer seviyede. Hacim metrikleri kısmi dönem nedeniyle karşılaştırılmamıştır.
               </p>
             </div>
           </div>
@@ -399,7 +409,10 @@ export default function CRMDashboard() {
                   { name: 'Diyabetin belirtilerini biliyor musun? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '14 Kas 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6013, opens: 670, openRate: 11.1, clicks: 6, ctr: 0.1, outlier: false },
                   { name: 'Bu kış daha az hasta olmak için nelere dikkat edebilirsin? ❄️', period: 'Kasım 2026', ay: 'Kasım', date: '08 Kas 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 4928, opens: 388, openRate: 7.9, clicks: 2, ctr: 0.0, outlier: false },
                   { name: 'Ekim’de Happ Health’te neler oldu? 💙', period: 'Kasım 2026', ay: 'Kasım', date: '06 Kas 2026 · 18:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 5670, opens: 578, openRate: 10.2, clicks: 5, ctr: 0.1, outlier: false },
-                  { name: 'Soğuk hava tansiyonu ve kalbi nasıl etkiliyor?', period: 'Aralık 2026', ay: 'Aralık', date: '06 Ara 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6595, opens: 694, openRate: 10.5, clicks: 6, ctr: 0.1, outlier: false },
+                  { name: 'Bu yıl biraz da kendin için 💙', period: 'Aralık 2026', ay: 'Aralık', date: '21 Ara 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6541, opens: 503, openRate: 7.7, clicks: 5, ctr: 0.1, outlier: false },
+                  { name: 'Kış güneşi gerçekten masum mu? ☀️', period: 'Aralık 2026', ay: 'Aralık', date: '20 Ara 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6544, opens: 618, openRate: 9.4, clicks: 2, ctr: 0.0, outlier: false },
+                  { name: 'Öksürüğün neden bir türlü geçmiyor? 🤧', period: 'Aralık 2026', ay: 'Aralık', date: '13 Ara 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6563, opens: 752, openRate: 11.5, clicks: 10, ctr: 0.2, outlier: false },
+                  { name: 'Soğuk hava tansiyonu ve kalbi nasıl etkiliyor?', period: 'Aralık 2026', ay: 'Aralık', date: '06 Ara 2026 · 15:00', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6595, opens: 821, openRate: 12.4, clicks: 6, ctr: 0.1, outlier: false },
                   { name: 'Daha uzun yaşamak mı, daha uzun süre sağlıklı kalmak mı?', period: 'Ekim 2026', ay: 'Ekim', date: '25 Eki 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6072, opens: 678, openRate: 11.2, clicks: 3, ctr: 0.0, outlier: false },
                   { name: 'Anında Doktor Artık 550 TL 💙', period: 'Ekim 2026', ay: 'Ekim', date: '23 Eki 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 6060, opens: 662, openRate: 10.9, clicks: 6, ctr: 0.1, outlier: false },
                   { name: 'Soğuk algınlığında evde ne iyi gelir? 🤧', period: 'Ekim 2026', ay: 'Ekim', date: '18 Eki 2026', segment: 'Login_2025and26.06.2026 (5066)', delivered: 5705, opens: 615, openRate: 10.8, clicks: 5, ctr: 0.1, outlier: false },
@@ -505,7 +518,7 @@ export default function CRMDashboard() {
             </p>
             <p className="text-[10px] text-rose-600 leading-relaxed flex items-start gap-1.5">
               <Info size={11} className="shrink-0 mt-0.5" />
-              Kasım verisi FINAL’dir (1–30 Kasım 2026). Aralık verisi 1–6 Aralık 2026 MTD dönemidir; Aralık henüz tek mailing içerdiği için aylık performans değerlendirmesi yapmak için erken olduğundan tamamlanmış aylarla doğrudan karşılaştırılmamalıdır.
+              Kasım verisi FINAL’dir (1–30 Kasım 2026). Aralık verisi 1–21 Aralık 2026 MTD dönemidir; 4 mailing içerir ancak ay henüz tamamlanmadığı için tamamlanmış aylarla hacim bazında doğrudan karşılaştırılmamalıdır.
             </p>
           </div>
         </div>
