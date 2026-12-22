@@ -563,8 +563,11 @@ export default function SEODashboard() {
           {CATEGORY_CARDS.map(cat => {
             const c = catColorMap[cat.color];
             const deltaColor = (delta: string) => {
-              if (delta.startsWith('+') && delta !== '0') return 'text-emerald-500';
-              if (delta.startsWith('-')) return 'text-red-500';
+              if (delta.includes('worse')) return 'text-red-500';
+              if (delta.startsWith('iyileşti')) return 'text-emerald-500';
+              const d = delta.replace(/−/g, '-');
+              if (d.startsWith('+') && d !== '+0' && delta !== '0') return 'text-emerald-500';
+              if (d.startsWith('-')) return 'text-red-500';
               return 'text-gray-400';
             };
             return (
@@ -604,7 +607,7 @@ export default function SEODashboard() {
                   <div className="flex flex-col">
                     <span className="text-[10px] text-gray-400 uppercase tracking-wider font-medium">Avg. Pos.</span>
                     <span className={`text-sm font-bold ${c.text}`}>{cat.pos}</span>
-                    <span className={`text-[10px] font-semibold ${cat.posDelta.startsWith('iyileşti') ? 'text-emerald-500' : deltaColor(cat.posDelta)}`}>{cat.posDelta}</span>
+                    <span className={`text-[10px] font-semibold ${deltaColor(cat.posDelta)}`}>{cat.posDelta}</span>
                   </div>
                 </div>
                 <p className="text-[10px] text-gray-400">{cat.ekim}</p>
