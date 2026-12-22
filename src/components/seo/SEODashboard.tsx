@@ -176,25 +176,58 @@ const DEC_DOWNS = [
   'Semrush: “nöbetçi eczane” 25 → 100 dışı, “online doktor” 24 → 53, “check-up” 36 → 81',
 ];
 
-const DONE_ITEMS = [
-  'AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede (81 il + 62 ilçe, canlıda)',
-  '/duty-pharmacy/ar il kartları Arapça talebe göre sıralandı',
-  'Evde sağlık il/ilçe sayfaları EN/RU/AR’de indekse açıldı, yeni tasarım',
-  'İstanbul hub + 12 ilçeye özel metin ve SSS',
-  'Eczane detay 500 hatası ve 10 adet 404 → 301 düzeltmesi',
-  'Tek H1/H2 ve title marka ekleri',
-  'Mega menü ve nöbetçi eczane → evde sağlık iç linkleri',
-  'Blog görselleri 16:9 (CLS 0)',
-  'Google Ads: Evde Sağlık İstanbul kampanyası başladı (1–20 Ara: 201 tık, ₺3.202, 4 dönüşüm; evde uyku testi 22 tık, 1 dönüşüm)',
+const DONE_GROUPS: { group: string; items: string[] }[] = [
+  {
+    group: 'İndeksleme ve sitemap',
+    items: [
+      'Evde sağlık il/ilçe sayfaları EN/RU/AR’de indekse açıldı; hreflang tr/en/ru/ar/x-default (21.12)',
+      '/duty-pharmacy/ru ve /ar kök sayfaları ana sitemap’e eklendi; doktor ve editör sitemap’leri yalnızca açılan adresleri bildiriyor (04–10.12)',
+      'Nöbetçi eczane ilçe sitemap’i sabitlendi; Eyüpsultan, Kahramankazan, Aksu eklendi (02.12)',
+    ],
+  },
+  {
+    group: '404 / 5xx ve yönlendirmeler (10 düzeltme)',
+    items: [
+      'Eczane detay sayfalarındaki 500 hatası giderildi (08.12)',
+      'Biten kampanya, eski Check-Up, doktor, blog ve editör adresleri 404 yerine doğru sayfaya 301; zincir yönlendirmeler kaldırıldı (02–18.12)',
+    ],
+  },
+  {
+    group: 'Başlık ve sayfa yapısı',
+    items: [
+      'Tek H1 (ana sayfa 4 dil, doktor detay); nöbetçi eczanede tekrarlayan H2 kaldırıldı (07–10.12)',
+      'Evde sağlık ve Bizden Haberler title’larına marka eki; Online Doktor’da “24 branş” yerine gerçek sayı (28) (02–15.12)',
+    ],
+  },
+  {
+    group: 'Yerel içerik ve dil kalitesi',
+    items: [
+      'AR/RU nöbetçi eczanede il/ilçe adları yerel alfabede, 81 il + 62 ilçe (09.12) — canlıda',
+      'İstanbul hub + 12 ilçeye özel giriş metni, mahalle bilgisi ve SSS, 4 dilde (10.12)',
+      'Evde sağlık il/ilçe sayfaları yeni tasarım; eczane sayfalarında şablon metin kısaltıldı, SSS 9 → 2–3 soru (03–11.12)',
+    ],
+  },
+  {
+    group: 'İç linkleme',
+    items: [
+      'Mega menü başlıkları ana hizmet sayfalarına link; nöbetçi eczane il/ilçe sayfalarına evde sağlık yönlendirme kutusu (02–11.12)',
+    ],
+  },
+  {
+    group: 'Görsel ve performans',
+    items: [
+      'Blog/haber görselleri sabit 16:9 (CLS 0); yazar avatarı ~29 KB → ~3 KB (01–18.12)',
+    ],
+  },
 ];
 
-const DEC_ITEMS = [
-  'Cloudflare önbelleği temizlensin (/en /ru /ar evde sağlık hâlâ eski noindex HTML)',
-  'Evde sağlık sitemap’i Search Console’a yeniden gönderilsin, ana sitemap yeniden üretilsin',
-  'Evde sağlık RU/AR hizmet kategorileri eksik (Beylikdüzü: tr/en 149, ar 15, ru 5)',
-  'Nöbetçi eczane hub’ı konumsuz açılışta dolu liste',
-  'Online Doktor sayfalarında title, tarih ve iç link',
-  'Deploy sonrası etki Search Console’da ölçülsün',
+const DEC_ITEMS: { text: string; tag: 'Teknik' | 'İçerik' }[] = [
+  { text: 'Cloudflare önbelleği temizlensin: /en, /ru, /ar evde sağlık sayfalarında eski noindex HTML', tag: 'Teknik' },
+  { text: 'Evde sağlık sitemap’i Search Console’a yeniden gönderilsin; ana sitemap /home/updatesitemap ile yeniden üretilsin', tag: 'Teknik' },
+  { text: 'Evde sağlık kataloğunda RU/AR hizmet kategorileri eksik (Beylikdüzü: tr/en 149, ar 15, ru 5) — sayfalar indekste, öncelikli', tag: 'Teknik' },
+  { text: 'Blog slug geçmişi tutulsun; psikoterapi-ve-norobilim slug’ı düzeltilsin', tag: 'Teknik' },
+  { text: 'Evde sağlık ilçe metinleri ve AR/RU çoğul kalıpları kontrol edilsin', tag: 'İçerik' },
+  { text: 'Deploy sonrası etki Search Console’da ölçülsün (404/5xx raporu, EN/RU/AR evde sağlık indekslenme)', tag: 'Teknik' },
 ];
 
 interface CategoryModalProps {
@@ -614,21 +647,30 @@ export default function SEODashboard() {
         </div>
 
         <div className="mt-5 pt-4 border-t border-gray-100">
-          <p className="text-xs font-bold text-gray-700 mb-3">5 — Aksiyonlar</p>
+          <p className="text-xs font-bold text-gray-700">5 — Aksiyonlar</p>
+          <p className="text-[10px] text-gray-400 mt-1 mb-3">1–21 Aralık 2026 · 37 SEO geliştirmesi · Kaynak: HAPP_NEW deposu master dalı commit kayıtları · Canlıya çıkış deploy takvimine bağlı</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2"><span className="text-emerald-500 text-sm font-bold">✓</span><h4 className="text-xs font-bold text-gray-700">Yapılanlar (1–21 Aralık · 37 SEO geliştirmesi, master’da; canlıya çıkış deploy takvimine bağlı)</h4></div>
+              <div className="flex items-center gap-2"><span className="text-emerald-500 text-sm font-bold">✓</span><h4 className="text-xs font-bold text-gray-700">Yapılanlar</h4></div>
               <div className="rounded-xl border border-gray-100 bg-gray-50/40 px-4 py-3 flex flex-col gap-2">
-                {DONE_ITEMS.map((item, index) => <div key={index} className="flex items-start gap-2.5"><span className="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">✓</span><p className="text-[11px] text-gray-700 leading-relaxed">{item}</p></div>)}
+                {DONE_GROUPS.map(({ group, items }, gIndex) => (
+                  <div key={gIndex} className={gIndex > 0 ? 'pt-1.5' : ''}>
+                    <p className="text-[11px] font-bold text-gray-800 mb-1">{group}</p>
+                    <div className="flex flex-col gap-1">
+                      {items.map((item, index) => <div key={index} className="flex items-start gap-2.5"><span className="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">✓</span><p className="text-[11px] text-gray-700 leading-relaxed">{item}</p></div>)}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2"><span className="text-blue-500 text-sm font-bold">→</span><h4 className="text-xs font-bold text-gray-700">Ocak</h4></div>
               <div className="rounded-xl border border-gray-100 bg-gray-50/40 px-4 py-3 flex flex-col gap-2">
-                {DEC_ITEMS.map((item, index) => <div key={index} className="flex items-start gap-2.5"><span className="w-5 h-5 rounded-lg bg-blue-600 text-white flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">{index + 1}</span><p className="text-[11px] text-gray-700 leading-relaxed">{item}</p></div>)}
+                {DEC_ITEMS.map((item, index) => <div key={index} className="flex items-start gap-2.5"><span className="w-5 h-5 rounded-lg bg-blue-600 text-white flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">{index + 1}</span><p className="text-[11px] text-gray-700 leading-relaxed flex-1">{item.text}</p><span className="text-[9px] font-semibold text-gray-400 bg-gray-100 rounded-full px-2 py-0.5 shrink-0 mt-0.5">{item.tag}</span></div>)}
               </div>
             </div>
           </div>
+          <p className="text-[10px] text-gray-400 mt-3">Liste commit kayıtlarından derlenmiştir; trafik etkisi deploy sonrasında Search Console verisiyle ölçülecek.</p>
         </div>
       </section>
 
